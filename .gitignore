@@ -1,0 +1,17 @@
+# Local environment and editor files
+.DS_Store
+Thumbs.db
+.env
+.env.*
+.openai/
+.vscode/
+.idea/
+node_modules/
+*.log
+
+# Local renders and browser test output
+/*.wav
+/*.pcm
+/*.mp4
+/test-results/
+/playwright-report/
