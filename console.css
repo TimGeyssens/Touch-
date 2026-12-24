@@ -1,0 +1,217 @@
+/* Touché — studio controls. Instrument faceplates live in their own shadow roots. */
+:root {
+  --ink:#24221f;
+  --metal:repeating-linear-gradient(0deg,#fff1 0 1px,#53442506 1px 2px,transparent 2px 4px),
+          linear-gradient(104deg,#d9d2c3,#f3ebda 27%,#dfd7c8 67%,#eee6d6);
+  --stripes:linear-gradient(90deg,#ffb638 0 33.333%,#ff812e 33.333% 66.667%,#ee5020 66.667%);
+  --key:linear-gradient(#3a3937,#2e2e2d);
+  --raised:inset 0 1px #ffffff18,0 1px 2px #0005;
+  --radius:9px;
+}
+body { background:linear-gradient(180deg,#1d1d1c,transparent 220px),var(--bg) }
+header,#fx { background:var(--metal);color:var(--ink);--a:#b43e14 }
+header { border-bottom-color:#b4ab99;box-shadow:inset 0 1px #fff9,inset 0 -2px #a0968355,0 3px 8px #0004 }
+.logo { flex:none;gap:.22em }
+.logo img { width:1.55em }
+.logo b { letter-spacing:-.075em }
+.top .vr { background:#43382f45;box-shadow:1px 0 #fff8;height:32px }
+#project { height:42px;text-align:left;gap:6px;max-width:100% }
+.projectLabel { display:grid;min-width:0;gap:3px }
+.projectLabel small { color:#665b4e;font: .65rem Mono,monospace;text-transform:uppercase;letter-spacing:.13em }
+#projectName { letter-spacing:-.035em }
+#project i svg,.actions .icon { color:var(--ink) }
+#project:hover,#project:hover i svg { color:#9c340d }
+.actions .icon:hover:not(:disabled) { background:#20180f17;color:#13100b }
+#export,#export:hover:not(:disabled) { border-radius:6px;color:#fff9ed;background:var(--ink);box-shadow:0 2px 2px #2c241d55,inset 0 1px #fff3 }
+#export i { color:#ff9959 }
+#export:hover:not(:disabled) { background:#40392f }
+
+/* Four physical transport keys with a recessed tempo display. */
+.controls { gap:3px;background:#1c1b19;padding:3px 3px 5px;border-radius:7px;box-shadow:0 1px #fffc,0 -1px 1px #766f62 }
+.controls .icon,#play {
+  background:linear-gradient(#41403e,#2c2b2a);border-radius:4px;
+  color:#eee9dc;box-shadow:0 2px 0 #0f0f0e,inset 0 1px 1px #fff4,inset 0 -1px 0 #0009;
+  width:40px;height:36px;margin:0;
+}
+.controls .icon:hover:not(:disabled) { background:linear-gradient(#565452,#3a3835) }
+.controls .icon:active:not(:disabled) { transform:translateY(2px);box-shadow:inset 0 1px 3px #0006 }
+.controls .icon:focus-visible,.tempo :focus-visible { outline-color:#ad3408;outline-offset:6px }
+#play { background:linear-gradient(#ff9653,#fb6224);color:#281609;width:55px }
+#play:hover:not(:disabled) { background:#ff9147;color:#20150b }
+#play svg { width:21px;height:21px }
+#repeat[aria-pressed=true] { color:#ff9d59 }
+#repeat[aria-pressed=true] svg { filter:drop-shadow(0 0 4px #ff601c55) }
+.tempo {
+  height:44px;background:linear-gradient(#191714,#292521);border:1px solid #554b3d;
+  border-radius:6px;box-shadow:inset 0 2px 6px #000a,0 1px #fff;
+}
+.tempo label { display:grid;grid-template-columns:auto auto;gap:0 6px;align-items:end;color:#ffaf5d }
+#bpm { font:1.32rem/1 Mono,monospace;letter-spacing:-.06em;grid-row:span 2;text-shadow:0 0 8px #ff982357 }
+.tempo span { font:.6rem Mono,monospace;letter-spacing:.1em;color:#e3c2a2 }
+.tempo .icon { color:#f1ddc2 }
+#beats { align-self:center;display:flex;gap:2px }
+#beats b { width:6px;height:3px;background:#665143;border-radius:.5px }
+#beats[data-beat="1"] b:first-child,#beats[data-beat="2"] b:nth-child(2),
+#beats[data-beat="3"] b:nth-child(3),#beats[data-beat="4"] b:last-child {
+  background:#ffac50;box-shadow:0 0 5px #ff8e27;
+}
+
+/* Arrangement and channel strips */
+main .btn,main .picker,.modes,.navigator { border-radius:5px }
+main .btn:not(.main):not([aria-pressed=true]),main .picker:not(.sampleText *) { box-shadow:var(--raised) }
+.modes button { border-radius:3px }
+#arrHead>.line:first-child>i { color:var(--accent) }
+#arrHead h1,.panelTitle h2 { letter-spacing:-.045em }
+.panel { box-shadow:0 3px 8px #0004,inset 0 1px #ffffff0f }
+.time { box-shadow:inset 0 -1px 1px #0005;background:#1e1e1d }
+#clock,.time .meterTime { color:#ffaf69 }
+#sections button { background:linear-gradient(#373634,#2e2d2b);color:#e8e1d6 }
+#sections button:hover { background:#464442 }
+#sections button[aria-pressed=true] { color:#28190d;background:#ff9854 }
+#ruler button.hot { color:#ff9f60;background:#432b1f }
+#ruler button.chosen { color:var(--a);background:color-mix(in srgb,var(--a) 13%,#1d1d1c) }
+#playhead { background:#ff8047;box-shadow:0 0 0 1px #1c120d88,0 0 5px #fb672785;width:2px }
+#playhead:before { left:-4px }
+#playhead[style*="left: 0%;"]:before { left:0;clip-path:polygon(0 0,100% 0,0 100%) }
+#tracklist { background:linear-gradient(95deg,#292928,#20201f) }
+#tracklist .selected { background:linear-gradient(100deg,color-mix(in srgb,var(--a) 12%,#232321),#242321) }
+.emblem { border-radius:6px }
+.selected .emblem { color:#1e1c18;background:var(--a);box-shadow:inset 0 1px #ffffff55,0 1px 2px #0003 }
+.track .ms { border-color:#4e4c47;border-radius:4px;background:var(--key);box-shadow:var(--raised);color:#e4e0d8 }
+.track .ms[aria-pressed=true] { box-shadow:inset 0 1px 2px #0004 }
+.track .fader { --fill:color-mix(in srgb,var(--a) 68%,#242320) }
+.track .fader:hover,.track.selected .fader { --fill:var(--a) }
+.fader {
+  --cap:linear-gradient(90deg,transparent 43%,#25231f 43% 57%,transparent 57%),
+        linear-gradient(#f6f1e7,#bcb7ad);
+}
+.fader::-webkit-slider-thumb { width:12px;height:11px;border-radius:2px;background:var(--cap);box-shadow:0 1px 3px 1px #0009;margin-top:-3.5px }
+.fader::-moz-range-thumb { width:12px;height:11px;border-radius:2px;background:var(--cap);box-shadow:0 1px 3px 1px #0009 }
+.clip { border-radius:3px }
+#filterPower,#sweepOn { border-radius:5px }
+
+/* Editor, sampler and slice pads */
+#editor .panelTitle { border-radius:var(--radius) var(--radius) 0 0;background:linear-gradient(#2c2c2b,#252524) }
+.waveBox,.trimView { border-radius:4px;box-shadow:inset 0 2px 6px #0007,0 1px #ffffff0f }
+.piece.current,.piece.audition { background:#ffbe5726;box-shadow:inset 0 -3px #ffbf57 }
+.pad { border-radius:5px;background:linear-gradient(#41413e,#302f2e);box-shadow:inset 0 1px #fff2,0 3px #0e0e0d,0 4px 4px #0004 }
+.pad.current,.pad.audition,.pad:active { background:var(--a);box-shadow:0 1px #0007,inset 0 1px 3px #0005 }
+.pad:is(.current,.audition,:active):after { background:#4d2a0f }
+.sleeve { border-radius:3px }
+@media(min-width:1181px) {
+  .sampler .sampleInfo:has(.sleeve) { position:relative }
+  .sampler .sampleInfo:has(.sleeve):before {
+    content:'';position:absolute;left:15px;width:44px;height:44px;border-radius:50%;
+    background:radial-gradient(circle,#ff884a 0 30%,transparent 31%),
+      repeating-radial-gradient(circle,#0004 0 1px,transparent 1px 2px),
+      conic-gradient(from 25deg,#151515,#525050 9%,#111 20% 47%,#474747 53%,#121212 60%);
+    box-shadow:0 1px 3px #000a,inset 0 0 0 1px #ffffff22;
+  }
+  .sampler .sleeve { margin-right:12px }
+}
+
+/* Master FX plate */
+#fx {
+  border-color:#c3b9a8;--border:#52483548;
+  box-shadow:inset 0 1px #fff9,inset 0 -2px #8f847170,0 4px 8px #0006;
+}
+#fx .panelTitle { box-shadow:0 1px #ffffff80 }
+#fx .panelTitle .line>i { color:inherit }
+#fx .panelTitle .line:after { content:'';display:block;height:16px;width:24px;transform:skewX(-19deg);background:var(--stripes);margin-left:3px }
+#power {
+  position:relative;width:32px;height:30px;border-radius:5px;
+  color:#bfbab2;background:#32302c;box-shadow:0 1px 2px #0006,inset 0 1px #0006;margin:0;
+}
+#power[aria-pressed=true] { color:#ff9553 }
+#power[aria-pressed=true] svg { filter:drop-shadow(0 0 2px #ff622b66) }
+#power:hover { background:#171614 }
+#fxRack { --dial:clamp(62px,5.25vw,80px) }
+#fx .knob { color:inherit;gap:3px;font-weight:600;letter-spacing:-.02em }
+#fx .knob span { margin-top:-1px }
+#fx .knob output { color:#67442d;font-size:.81rem;letter-spacing:0 }
+#fx .knob:is(:hover,:focus-visible) output { color:#a8320e;text-decoration:underline;text-underline-offset:2px }
+#fx .dial circle { stroke-width:3.2px }
+#fx .dial circle:first-child { stroke:#938b7d }
+#fx .dial .arc { stroke:#dc501a }
+#fx .dial .face {
+  background:repeating-conic-gradient(#10101088 0 3deg,transparent 3deg 8deg),linear-gradient(155deg,#5b5a56,#111 75%);
+  box-shadow:0 1px 1px 1px #161513,0 4px 5px #29201173,inset 0 1px #fffeee70;
+}
+#fx .dial .face:after {
+  inset:10%;background:radial-gradient(circle at 34% 16%,#4a4945,#252422 74%);
+  box-shadow:0 0 0 1px #1119,inset 0 1px 1px #ffffff38;
+}
+#fx .dial b:after { background:#fff3dc;border-radius:1px;width:3px;height:32%;margin-top:0 }
+#fx .master { box-shadow:inset 0 1px #ffffff80;height:52px }
+#fx .master label { font-weight:600 }
+#fx .master .fader {
+  --fill:#c64314;
+  --cap:linear-gradient(90deg,transparent 43%,#fff5dc 43% 57%,transparent 57%),
+        linear-gradient(#46433d,#161514);
+}
+#fx .master .fader::-webkit-slider-thumb { width:14px;height:16px;margin-top:-6px;box-shadow:0 1px 2px #0007 }
+#fx .master .fader::-moz-range-thumb { width:14px;height:16px;box-shadow:0 1px 2px #0007 }
+.levels { background:#25221f;padding:5px 6px;border-radius:3px;box-shadow:inset 0 1px 2px #0009,0 1px #fff }
+.levels b { background:#51493f }
+
+/* Keep the score, transport and editor accessible at laptop sizes. */
+@media(min-width:896px) {
+  :root { --lane:clamp(50px,5.75vh,72px);--gap:16px }
+  .top { height:72px }
+  #arrHead { margin:15px 0 12px }
+  .panelTitle { height:53px }
+}
+@media(min-width:896px) and (max-width:1180px) {
+  .top { grid-template-columns:minmax(0,1.25fr) auto minmax(max-content,1fr) }
+  #fxRack { --dial:62px }
+  .controls .icon { width:34px }
+  #play { width:46px }
+  .brandGroup,.transport { gap:10px }
+  .logo { font-size:1.55rem }
+}
+@media(min-width:896px) and (max-height:959px) {
+  :root { --lane:clamp(48px,5.55vh,54px);--gap:14px }
+  main { padding-bottom:10px }
+  #arrHead { margin:12px 0 11px }
+  .sampler { padding-block:12px 14px }
+  .sampler .sampleTop,.playLine { margin-bottom:10px }
+}
+@media(min-width:896px) and (max-height:820px) {
+  .top { height:64px }
+  :root { --gap:12px;--lane:48px }
+  #arrHead { margin:10px 0 }
+  #fxRack { --dial:60px;row-gap:12px }
+}
+@media(max-width:650px) {
+  .top { gap:8px;padding-block:9px 11px }
+  .transport { justify-content:center;gap:clamp(6px,5vw,25px) }
+  .controls .icon { width:37px }
+  #play { width:47px }
+  #project { gap:2px }
+  .projectLabel small { font-size:.58rem }
+  .projectLabel { gap:2px }
+  .track.selected strong { text-decoration:underline;text-underline-offset:3px }
+  .tempo .icon { width:24px }
+  .brandGroup { gap:12px }
+}
+@media(max-width:480px) {
+  .projectLabel small,#export span { display:none }
+  #projectName { display:-webkit-box;white-space:normal;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere }
+  #export { width:35px;padding:0 }
+  #export svg { width:18px;height:18px }
+}
+@media(max-width:420px) {
+  .brandGroup { gap:8px }
+  .controls .icon { width:34px }
+  #play { width:42px }
+}
+@media(max-width:359px) {
+  .controls .icon { width:30px }
+  #play { width:37px }
+  .tempo label { gap:0 2px }
+  .tempo .icon { width:21px }
+  .transport { gap:6px }
+}
+@media(prefers-reduced-motion:reduce) {
+  #beats { visibility:hidden }
+}

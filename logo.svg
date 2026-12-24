@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 48">
+  <title>Touché</title>
+  <g transform="translate(26 24) skewX(-12)">
+    <circle r="23" fill="#22211f"/>
+    <g fill="none" stroke-width="3.3" transform="rotate(-49)">
+      <path d="M-20 0a20 20 0 0 1 40 0" stroke="#f55024"/>
+      <path d="M-15 0a15 15 0 0 1 30 0" stroke="#ff8828"/>
+      <path d="M-10 0a10 10 0 0 1 20 0" stroke="#ffbe47"/>
+    </g>
+    <circle r="6.8" fill="#f3dfb9"/><circle r="2" fill="#22211f"/>
+    <path d="M-4 17a17.5 17.5 0 0 0 21-14m-18 9a12 12 0 0 0 12-8" fill="none" stroke="#93897b" stroke-width="1.25"/>
+  </g>
+</svg>

@@ -1,0 +1,64 @@
+# Touché · French Touch Studio
+
+Chop a disco loop into eight slices, put a 909 kick underneath it and open the filter over eight bars. **Touché** is a browser studio for making French touch tracks, built with AI assistance by [Tim Geyssens](https://github.com/TimGeyssens).
+
+[![Touché playing Pronto, Amore with the arrangement, eight sample slices, filter automation and master effects](docs/screenshots/studio.jpg)](docs/screenshots/studio.jpg)
+
+## Run locally
+
+Clone the project and serve its root with Python 3. The studio needs no build step, account or API key.
+
+```sh
+git clone https://github.com/TimGeyssens/Touch-.git
+cd Touch-
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [the studio](http://127.0.0.1:8000/) in a desktop browser. Press **Space** to play. The controls are in Dutch. For hosting, serve the same files over HTTPS so the browser can load the audio processor and request microphone access.
+
+## Try Pronto, Amore
+
+1. Open [the SP-1200 demo](http://127.0.0.1:8000/#sp-1200) on your local server, or click the project name and choose **Pronto, Amore · SP-1200**.
+2. The sampler opens at **bar 17**. Press **Solo maat** to loop just the sampler. Play the eight pads with **1–8**. Bank **B** shortens the slices and **C** plays them backwards.
+3. Pick a pad, then click a step to place it. Click that step again to clear it. **Speel mix** plays the arrangement from the selected bar.
+4. Return to **Studio** and click the gold **Filter FX** lane. Draw below the centre line to cut highs or above it to cut bass. **Luister lus** repeats the selection with the rest of the mix.
+
+The other projects in the menu include *Lady (Hear Me Tonight)*, *I Feel For You*, *Minuit Express* and the original *Pronto, Amore*. Choose **Nieuwe track** to start with a blank arrangement.
+
+## Instrument panels
+
+Select a track and click **Geavanceerd**. The compact editor and the full panel edit the same bar. Click any screenshot to inspect the controls.
+
+| [SP-1200](1200/) · Sampler | [TR-909](909/) · Drums |
+| --- | --- |
+| [![SP-1200 with a waveform, eight faders, four pad banks and a step sequencer](docs/screenshots/sp-1200.jpg)](docs/screenshots/sp-1200.jpg) | [![TR-909 with eleven drum voices, kick controls and a sixteen-step pattern](docs/screenshots/tr-909.jpg)](docs/screenshots/tr-909.jpg) |
+| Trim, tune or reverse individual pads. Record a pattern and switch between clean and 12-bit playback. | Shape the kick with **BD Punch**, tune each voice and add shuffle, flam or accents. |
+| **[Juno-106](106/) · Chords** | **[TB-303](303/) · Bass** |
+| [![Juno-106 showing the oscillator, filter, envelopes, chorus, keyboard and chord sequence](docs/screenshots/juno-106.jpg)](docs/screenshots/juno-106.jpg) | [![TB-303 with resonant filter, scope, step buttons and pitch keyboard](docs/screenshots/tb-303.jpg)](docs/screenshots/tb-303.jpg) |
+| Play six voices, start with one of 16 patches and save your own sounds in the U bank. | Set pitch, accent and slide per step. Adjust cutoff and resonance while the pattern loops. |
+
+## Filter automation
+
+[![Pronto, Amore showing the eight-bar filter sweep and Master FX controls](docs/screenshots/filter-fx.jpg)](docs/screenshots/filter-fx.jpg)
+
+Open [the eight-bar sweep](http://127.0.0.1:8000/#pronto-filter) and press **Luister lus**. Between bars 49 and 56 the filter opens, then cuts the low end. The kick and vocal stay dry because the route is set to **Sample + synths**. Click **Wah** to compare the preset, then use **Ongedaan maken** to restore the sweep.
+
+## From a loop to a track
+
+- **Arrangement** · Each block is one bar. Click to edit, Shift-click to toggle it, or use **Aan/uit** to paint several bars. Click a section name to loop it. **Volg** follows the playhead.
+- **Disco Sampler** · Import a file, trim a loop and reorder its slices. **Loop** edits the shared pattern and **Maat** changes one bar. The YouTube button opens a separate tab for browser-approved tab audio capture in desktop Chrome.
+- **Vocal** · Record with the microphone or import a take. Assign phrases to bars and blend the dry vocal with a 16-band vocoder following a melody or the Juno chords.
+- **Master FX** · Adjust filter, resonance, sidechain, drive, delay and reverb. Hold **Shift** while dragging a knob for finer control.
+- **Save and export** · The disk icon saves the project and imported audio in this browser’s IndexedDB. Reopen it from the project menu on the same origin. **Export WAV** renders the mix or a section in 44.1 kHz, 16-bit stereo. Each instrument panel also exports the selected bar.
+
+## Audio and credits
+
+The four panels are independent software interpretations of the E-mu SP-1200 and Roland TR-909, Juno-106 and TB-303. The studio uses the Web Audio API. [Live playback](processor.js) and [WAV export](bounce.js) share the same [audio engine](music.js).
+
+*Pronto, Amore* pairs Pino D’Angiò’s *Perdoni tenente* with Jocelyn Brown’s *Love’s Gonna Get You*. The *Lady* demo uses excerpts from Chic’s *Soup for One* and Modjo’s *Lady (Hear Me Tonight)*. The Bob Sinclar demo uses excerpts from *I Feel For You*. Open **?** in the studio for source details. Use audio you have permission to share when publishing a mix.
+
+The [samples](samples/) and [fonts](fonts/) are included locally. Each typeface has a matching Open Font License file.
+
+## Tests
+
+With Node.js 22 or newer, run `npm test` from the repository root. The tests cover the instruments, bar editing, sample timing, filter automation, demo arrangements and WAV rendering. No npm dependencies are required.

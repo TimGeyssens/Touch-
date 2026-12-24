@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#171615">
+  <title>Touché — French Touch Studio</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="console.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brandGroup">
+   <div class="logo"><img src="logo.svg" alt=""><b>Touché</b></div>
+   <div class="vr"></div>
+   <button id="project" class="bare" title="Project beheren"><span class="projectLabel"><small aria-hidden="true">Project</small><strong id="projectName">Lady (Hear Me Tonight)</strong></span><i data-i="down"></i></button>
+  </div>
+  <div class="transport">
+   <div class="controls">
+    <button id="start" class="icon" title="Terug naar het begin" aria-label="Terug naar het begin"><i data-i="prev"></i></button>
+    <button id="play" class="main icon" title="Afspelen (spatie)" aria-label="Afspelen"><i data-i="play"></i></button>
+    <button id="stop" class="icon" title="Stop (Esc)" aria-label="Stop"><i data-i="stop"></i></button>
+    <button id="repeat" class="icon active" title="Track herhalen" aria-pressed="true" aria-label="Track herhalen"><i data-i="loop"></i></button>
+   </div>
+   <div class="tempo shell"><button id="slower" class="icon" aria-label="Langzamer"><i data-i="minus"></i></button>
+    <label><input id="bpm" inputmode="numeric" type="number" min="75" max="165" value="124" aria-label="Tempo in BPM"><span>BPM</span><span id="beats" aria-hidden="true"><b></b><b></b><b></b><b></b></span></label>
+    <button id="faster" class="icon" aria-label="Sneller"><i data-i="plus"></i></button></div>
+  </div>
+  <div class="actions">
+   <button id="undo" class="icon" title="Ongedaan maken" aria-label="Ongedaan maken" disabled><i data-i="undo"></i></button>
+   <button id="redo" class="icon" title="Opnieuw" aria-label="Opnieuw" disabled><i data-i="redo"></i></button>
+   <div class="vr"></div>
+   <button id="save" class="icon" title="Project in deze browser opslaan" aria-label="Opslaan"><i data-i="save"></i></button>
+   <button id="export" class="main btn" aria-label="Export WAV" title="Export WAV"><i data-i="download"></i><span>Export</span><span class="wide"> WAV</span></button>
+  </div>
+ </div>
+</header>
+<main>
+ <div id="arrHead">
+  <div class="line"><i data-i="tracks"></i><h1>Arrangement</h1>
+   <label class="picker length"><select id="duration" aria-label="Tracklengte"><option value="1">16 bars</option><option value="2" selected>32 bars</option><option value="4">64 bars</option><option value="6">96 bars</option><option value="6.625">106 bars</option><option value="7">112 bars</option></select><i data-i="down"></i></label>
+   <div id="jumpBox"></div>
+   <button id="hook" class="btn" title="Start de mix aan het begin van de zang"><i data-i="play"></i>Vanaf zang</button>
+  </div>
+  <div class="line options">
+   <div class="modes" role="group" aria-label="Gereedschap">
+    <button id="editMode" aria-pressed="true" title="Kies een maat om te bewerken" aria-label="Bewerk"><i data-i="cursor"></i><span>Bewerk</span></button>
+    <button id="paintMode" aria-pressed="false" title="Klik of sleep om blokken aan of uit te zetten" aria-label="Aan of uit"><i data-i="pencil"></i><span>Aan/uit</span></button>
+   </div>
+   <button id="follow" class="bare" aria-pressed="false" title="Laat de editor het afspelen volgen" aria-label="Volg afspeelkop"><i data-i="follow"></i><span>Volg</span></button>
+   <div class="vr"></div>
+   <button id="auto" class="bare" aria-pressed="true" title="Automatische samplefilters, masterfilter en drumfills"><i data-i="automation"></i>Auto FX<span class="switch"></span></button>
+   <div class="vr"></div><button id="help" class="icon" title="Hoe werkt het?" aria-label="Hoe werkt het?"><i data-i="help"></i></button>
+  </div>
+ </div>
+ <section class="timeline panel" aria-label="Arrangement">
+  <div class="time"><i data-i="clock"></i><span id="clock">00:00</span><em>/</em><span id="total">01:02</span><span class="meterTime" title="Maat en tel">01.1</span></div>
+  <div id="tracklist"></div>
+  <div id="scrollBars" aria-label="Tijdlijn per maat">
+   <div id="barSheet">
+    <div class="rulers"><div id="sections"></div><div id="ruler"></div></div>
+    <div class="lanes">
+     <div id="clips"></div>
+     <div id="filterStrip"></div>
+     <div id="playhead"></div>
+    </div>
+   </div>
+  </div>
+ </section>
+ <div class="desk">
+  <section id="editor" class="panel" aria-label="Instrument"></section>
+  <section id="fx" class="panel">
+   <div class="panelTitle"><div class="line"><i data-i="sliders"></i><h2>Master FX</h2></div>
+    <button id="power" class="icon" title="Effecten aan of uit" aria-label="Effecten aan of uit" aria-pressed="true"><i data-i="power"></i></button></div>
+   <div id="fxRack"></div>
+   <div class="master"><i data-i="vol"></i><label for="master">Master</label><input type="range" min="0" max="100" step="1" id="master" class="fader"><div class="levels"><b></b><b></b></div></div>
+  </section>
+ </div>
+</main>
+<dialog id="hardware" aria-label="Geavanceerd instrument"><nav id="hardwareNav"></nav><div id="workbench"><div id="surface"></div></div></dialog>
+<dialog id="dialog"></dialog>
+<div id="toast" role="status"></div>
+<input type="file" id="file" accept="audio/*,video/mp4,video/webm,.wav,.mp3,.ogg,.flac,.aiff,.m4a,.mp4,.webm" hidden>
+</body></html>
