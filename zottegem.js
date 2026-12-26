@@ -11,6 +11,28 @@ export const isDust=s=>s.arrangement==='den-dust'
 export const hasTakes=v=>v.id==='zottegemblues'&&v.bars===8
 export const takeBars=v=>hasTakes(v)?4:v.bars
 export const takeOffset=(v,part)=>hasTakes(v)&&part>=4?4:0
+// These pickups use only the two existing Miele takes. Times are fractions
+// of a bar so the cuts stay in time when changing tempo or copying a clip.
+function placeVocalCuts(s){
+ const put=(i,part,cut)=>{
+  Object.assign(s.bars[i].vocal,{part,cut})
+  s.clips[4][i]=1
+ }
+ // Start on the second "oh" and release the third before the next word.
+ // Alternate downbeats with answers on beat three.
+ for(const [i,take,at,gain] of [
+  [6,0,.125,.79], [23,4,.5,.87], [30,0,0,.88], [39,4,.5,.84],
+  [46,0,.125,.74], [60,4,0,.92], [106,0,.5,.72]
+ ]){
+  put(i,take,{kind:'oh',from:.235,at,until:at+.35,gain})
+ }
+ // Let the last syllable of "geboren" ring out just past the source
+ // bar line. Both clips share the same offset for a seamless join.
+ for(const [i,take,gain] of [[12,4,.91],[42,0,.88],[90,4,.97]]){
+  put(i,take,{kind:'born',from:.235,at:.125,until:1,gain})
+  put(i+1,take+1,{kind:'tail',from:.11,at:0,until:1,gain})
+ }
+}
 export function placeHook(s){
  const n=takeBars(s.vocal),hooks=hooksFor(s)
  let pass=0
@@ -18,9 +40,11 @@ export function placeHook(s){
   if(i===hooks[pass+1])pass++
   const step=i-hooks[pass],active=step>=0&&step<n
   const offset=hasTakes(s.vocal)?pass%2*n:0
+  delete b.vocal.cut
   b.vocal.part=(active?step:i%n)+offset
   s.clips[4][i]=+active
  })
+ if(s.refrains&&hasTakes(s.vocal))placeVocalCuts(s)
 }
 
 function dustSession(extended){

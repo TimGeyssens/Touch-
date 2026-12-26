@@ -1,10 +1,13 @@
 import {$,all,colors,picker,icon,clamp,pad} from './view.js'
 import {cutoff,drawPoint,shape} from './sweep.js'
 
-const routes=[['music','Sample + synths'],['sample','Disco Sample'],['vocal','Vocal'],['mix','Hele mix']]
+export const routes=[['music','Sample + synths'],['sample','Disco Sample'],['drums','TR-909'],['juno','Juno-106'],['acid','TB-303'],['vocal','Vocal'],['mix','Hele mix']]
 const presets=[['open','Openen',[-88,0]],['close','Sluiten',[0,-88]],['thin','Bas weg',[0,82]],['bass','Bas terug',[82,0]],['wah','Wah',[-78,0,-78,0,-78]]]
 const routeName=cfg=>routes.find(([id])=>id===cfg.target)[1]
 let length=8,strokeID=0
+export const lengths=[1,2,4,8,16].map(k=>[k,k===1?'1 maat':k+' maten'])
+export const loopLength=()=>length
+export function setLoopLength(n){if(lengths.some(([k])=>k===n))length=n}
 export const range=(s,bar)=>Math.min(length,s.span*16-bar)
 const flat=[0,0,0,0,0]
 const y=v=>100-v*.88
@@ -40,6 +43,12 @@ export function strip(s,bar,active){
   const b=el.children[1+i]
   b.classList.toggle('range',active&&i>=bar&&i<bar+range(s,bar))
   b.classList.toggle('first',active&&i===bar)
+  const hits=s.bars[i].poleSteps
+  if(b.dataset.hits!==(hits?.join('')||'')){
+   b.dataset.hits=hits?.join('')||''
+   b.innerHTML=hits?hits.map((v,k)=>v?'<i style="left:'+k*6.25+'%"></i>':'').join(''):''
+   b.title='Filter FX · maat '+(i+1)+(hits?.some(Boolean)?' · 4-Pole triggers op '+hits.flatMap((v,k)=>v?[k+1]:[]).join(', '):'')
+  }
  }
  stripArt(s)
 }
@@ -47,6 +56,7 @@ function stripArt(s){
  const n=s.span*16,el=$('#filterStrip')
  el.style.setProperty('--a',colors[5])
  el.classList.toggle('bypass',!s.filterFX.on)
+ el.classList.toggle('poleActive',!!(s.filterFX.on&&s.filterFX.four?.on))
  const hasData=s.bars.some((b,i)=>i<n&&b.sweep?.some(Boolean))
  $('.stripArt',el).innerHTML=hasData?plot(s,0,n):'<span>Kies een maat om een filter te tekenen</span>'
 }
@@ -62,12 +72,11 @@ function presetButton([id,name,points]){
 export function showFilter({editor,s,bar,edit,resize,toggle,pin,fader,listen,play}){
  const n=range(s,bar),cfg=s.filterFX,beats=4*n
  const choices=Array.from({length:s.span*16},(_,k)=>[k,'Maat '+pad(k+1)])
- const lengths=[1,2,4,8,16].map(k=>[k,k===1?'1 maat':k+' maten'])
  const ruler=Array.from({length:n},(_,k)=>'<span>'+pad(k+1+bar)+'</span>').join('')
  editor.innerHTML=`<div class="panelTitle sweepTitle">
    <div class="line"><i>${icon('automation')}</i><h2>Filter FX</h2>
    <button id="sweepOn" class="icon" title="Filter FX aan of uit" aria-label="Filter FX aan of uit">${icon('power')}</button></div>
-   <div class="line tools">${picker('sweepTarget',routes,cfg.target,'Filter toepassen op')}</div>
+   <div class="line tools"><button class="btn" id="advanced" title="Waldorf MiniWorks 4-Pole">${icon('sliders')} Geavanceerd</button>${picker('sweepTarget',routes,cfg.target,'Filter toepassen op')}</div>
   </div>
   <div class="barTools sweepTools">
    <div class="navigator">
@@ -93,6 +102,7 @@ export function showFilter({editor,s,bar,edit,resize,toggle,pin,fader,listen,pla
     <div class="sweepRuler">${ruler}</div>
    </div>
    <div class="sweepPresets">${presets.map(presetButton).join('')}<button class="bare" data-shape="clear">Wis</button></div>
+   ${cfg.four?'<div class="poleSummary"><button id="poleToggle" class="bare"><span class="switch"></span>MiniWorks 4-Pole</button><span>Program '+pad(cfg.four.program)+' · '+cfg.four.mix+'% wet</span></div>':''}
    <p class="sweepHint" id="sweepHint">Teken per tel of kies een preset. Sleep omhoog om bas weg te nemen en omlaag om het hoog te dempen.</p>
   </div>`
  const graph=$('#sweepGraph')
@@ -100,6 +110,7 @@ export function showFilter({editor,s,bar,edit,resize,toggle,pin,fader,listen,pla
  const point=k=>k===beats?(s.bars[bar+n-1].sweep||flat)[4]:(s.bars[bar+Math.floor(k/4)].sweep||flat)[k%4]
  function update(){
   $('#filterPower').setAttribute('aria-pressed',cfg.on)
+  $('#poleToggle')?.setAttribute('aria-pressed',!!(cfg.on&&cfg.four?.on))
   $('#sweepOn').setAttribute('aria-pressed',cfg.on)
   const value=point(cursor),desc=label(value)
   $('#sweepValue').textContent=cfg.on?desc:'Uit'
@@ -110,10 +121,17 @@ export function showFilter({editor,s,bar,edit,resize,toggle,pin,fader,listen,pla
    `<i class="sweepDot ${k===cursor?'focus':''}" style="left:${100*k/beats}%;top:${y(point(k))/2}%"></i>`).join('')
  }
  update()
+ const pole=$('#poleToggle')
+ if(pole){
+  pole.onclick=()=>{
+   edit(()=>{cfg.four.on=!(cfg.four.on&&cfg.on);if(cfg.four.on)cfg.on=true})
+   update();stripArt(s)
+  }
+ }
  $('#sweepOn').onclick=toggle
  $('#listenFilter').onclick=listen
  $('#fromFilter').onclick=play
- $('#sweepLength').onchange=e=>{length=+e.target.value;resize()}
+ $('#sweepLength').onchange=e=>{setLoopLength(+e.target.value);resize()}
  $('#sweepTarget').onchange=e=>{
   edit(()=>cfg.target=e.target.value)
   $('#filterRoute').textContent=routeName(cfg)

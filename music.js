@@ -1,5 +1,6 @@
 import {SPVoice,active as spActive} from './1200/voice.js'
-import {Sweep,amount} from './sweep.js'
+import {amount} from './sweep.js'
+import {FilterRack} from './4pole/filter.js'
 import {upgrade,Vocoder,sectionsFor} from './addons.js'
 import {BassVoice,defaults} from './303/voice.js'
 import {Juno106,manual} from './106/synth.js'
@@ -186,7 +187,7 @@ export class Studio {
  constructor(sr,kit){
   this.sr=sr;this.kit=kit||makeKit(sr);this.pos=0;this.run=false;this.region=-1;this.preview=null;this.serial=0
   this.disco=new SPVoice(sr)
-  this.sweep=new Sweep(sr)
+  this.sweep=new FilterRack(sr)
   this.vocoder=new Vocoder(sr)
   this.gain=new Float64Array(5);this.target=new Float64Array(5)
   this.vp=new Float64Array(4);this.vf=new Float64Array(4);this.vs=new Float64Array(4)
@@ -214,6 +215,7 @@ export class Studio {
   if(m.audio)this.audio=m.audio
   if(m.voice)this.vox=m.voice
   if(m.seek!==undefined)this.seek(m.seek)
+  if(m.pole)this.sweep.pole.event(m.pole)
  }
  // Monitor input is deliberately outside the transport. Playing a note can
  // never restart the song, move a bar or add a stray note to the export.
@@ -261,6 +263,7 @@ export class Studio {
   for(let i=0;i<5;i++)this.target[i]=(s.mute[i]||solo&&!s.solo[i])?0:(s.level[i]/100)**1.35
   if(this.route!==s.filterFX?.target)this.sweep.clear()
   this.route=s.filterFX?.target
+  this.sweep.pole.configure(s.filterFX?.four,s.bpm)
   this.s=s
   this.jRel=Math.exp(-1/((.047+s.juno.release*.0046)*this.sr))
   this.aRel=Math.exp(-1/((.027+s.acid.decay*.0022)*this.sr))
@@ -287,7 +290,16 @@ export class Studio {
   const first=preview?.bar??area?.start??0
   const stop=first+(preview?preview.bars||preview.vocalLoop||1:area?.bars??this.s.span*16)
   const part=this.voPart=preview?.phrase?cell-first+(preview.takeOffset||0):b.vocal.part
-  const joins=(k,p)=>preview?.phrase||((preview&&!preview.mix||this.s.clips[4][k])&&this.s.bars[k]?.vocal.part===p)
+  const cut=this.voCut=preview?.phrase?null:b.vocal.cut
+  const joins=(k,p)=>{
+   if(preview?.phrase)return true
+   if((!preview||preview.mix)&&!this.s.clips[4][k])return false
+   const other=this.s.bars[k]?.vocal
+   if(other?.part!==p)return false
+   if(!cut&&!other.cut)return true
+   const [left,right]=k<cell?[other.cut,cut]:[cut,other.cut]
+   return left?.kind==='born'&&right?.kind==='tail'
+  }
   this.fadeVIn=!(cell>first&&part>0&&joins(cell-1,part-1))
   this.fadeVOut=!(cell+1<stop&&part+1<v.bars&&joins(cell+1,part+1))
   this.vocoder.pitch(this.s.vocal,b,Math.floor(this.pos)%16,notesAt(b.juno,Math.floor(this.pos)%16))
@@ -312,6 +324,7 @@ export class Studio {
  trigger(step){
   const s=this.s,k=step%16,bar=Math.floor(step/16),{juno:j,acid:a}=s.bars[bar]
   this.tick=step;this.targets()
+  if(s.filterFX?.on&&s.filterFX.four?.on&&!this.preview?.full&&s.bars[bar].poleSteps?.[k])this.sweep.pole.step()
   const guide=this.preview?.beat,delay=k%2?Math.round(this.sr*15/s.bpm*s.tr.shuffle/300):0
   for(let i=0;i<11;i++){
    const h=guide?i===0&&k%4===0||i===2&&k%8===4||i===4&&k%4===2?2:0:drumHit(s,i,k,bar)
@@ -361,7 +374,8 @@ export class Studio {
    if(step!==this.tick)this.trigger(step)
    if(!(this.frame&15)&&(filter||sweep.wet)){
     const value=filter?amount(s.bars[this.cell].sweep,this.pos/16-this.cell):0
-    sweep.tune(value,filter?.res??0,!this.frame)
+    sweep.curve.tune(value,filter?.res??0,!this.frame)
+    if(filter?.four?.on||sweep.pole.wet)sweep.pole.control(filter?.four?.on,this.pos,this.frame>0)
    }
    G[0]+=(this.t0-G[0])*.009;G[1]+=(this.t1-G[1])*.009;G[2]+=(this.t2-G[2])*.009;G[3]+=(this.t3-G[3])*.009
    G[4]+=(this.t4-G[4])*.009
@@ -393,15 +407,24 @@ export class Studio {
     this.discoL=this.discoL2=left;this.discoR=this.discoR2=right;this.discoRate=1
    }
    if(sweep.wet&&route==='sample'){sweep.process(left,right);left=sweep.left;right=sweep.right}
-   const drums=this.rhythm.sample()*G[1]*.83
+   let drums=this.rhythm.sample()*G[1]*.83,drumsR=drums
+   if(sweep.wet&&route==='drums'){sweep.process(drums,drums);drums=sweep.left;drumsR=sweep.right}
    let vocals=0
    if(G[4]>1e-14&&this.vox){
-    const t=this.pos/16-this.cell,head=(this.voPart+t)*this.vox.length/s.vocal.bars
+    const t=this.pos/16-this.cell,cut=this.voCut
+    const u=cut?t-cut.at+cut.from:t
+    const head=(this.voPart+u)*this.vox.length/s.vocal.bars
     const ix=head|0,f=head-ix,x=(this.vox[ix]||0)*(1-f)+(this.vox[ix+1]||0)*f
-    const edge=Math.min(1,Math.min(this.fadeVIn?t:1,this.fadeVOut?1-t:1)*16/(delta*sr*.002))
+    let edge
+    if(cut){
+     const attack=this.fadeVIn?(t-cut.at)/.012:1
+     const release=this.fadeVOut?(cut.until-t)/.035:1
+     edge=cut.gain*Math.max(0,Math.min(1,attack,release))
+    }else edge=Math.min(1,Math.min(this.fadeVIn?t:1,this.fadeVOut?1-t:1)*16/(delta*sr*.002))
     vocals=this.vocoder.run(x*edge)*G[4]*1.04
    }
-   if(sweep.wet&&route==='vocal'){sweep.process(vocals,vocals);vocals=sweep.left}
+   let vocalR=vocals
+   if(sweep.wet&&route==='vocal'){sweep.process(vocals,vocals);vocals=sweep.left;vocalR=sweep.right}
    this.duck*=this.pumpRel
    if((this.frame&15)===0){
     if(this.classic){
@@ -423,6 +446,8 @@ export class Studio {
     this.mA=1/(1+w*(w+k));this.mB=w*this.mA;this.mC=w*this.mB
    }
    this.frame++
+   const keysOnly=route==='juno'&&sweep.wet,dryL=left,dryR=right
+   if(keysOnly)left=right=0
    if(this.poly){
     this.poly.next()
     left+=G[2]*this.poly.left
@@ -447,6 +472,7 @@ export class Studio {
     right+=G[2]*(dry+this.ch[(c+nc*2-Math.floor(sr*.025)+this.cDepth)%nc]*wet)
     this.cPos=(c+1)%nc
    }
+   if(keysOnly){sweep.process(left,right);left=dryL+sweep.left;right=dryR+sweep.right}
    if(this.aGate-->0)this.aAmp+=(this.aPeak-this.aAmp)*.013
    else this.aAmp*=.9986
    this.aEnv*=this.aRel
@@ -454,7 +480,8 @@ export class Studio {
    this.ap=(this.ap+this.af)%1
    if(this.classic&&this.aGate<=0)this.classic.held=false
    const bass=this.classic?G[3]*this.classic.next()*.79:G[3]*.71*soft(this.ladder.run(this.af?saw(this.ap,this.af):0)*1.47)*this.aAmp
-   left+=bass;right+=bass
+   if(sweep.wet&&route==='acid'){sweep.process(bass,bass);left+=sweep.left;right+=sweep.right}
+   else{left+=bass;right+=bass}
    if(sweep.wet&&route==='music'){sweep.process(left,right);left=sweep.left;right=sweep.right}
    if(s.fxOn){
     const vol=1-this.duck*fx.pump*.0103
@@ -463,15 +490,15 @@ export class Studio {
     left=y*vol+vocals
     x=right-this.lpR;v=this.mA*this.bpR+this.mB*x;y=this.lpR+this.mB*this.bpR+this.mC*x
     this.lpR=2*y-this.lpR;this.bpR=2*v-this.bpR
-    right=y*vol+vocals
+    right=y*vol+vocalR
     const ep=this.ePos,ed=(ep+sr-this.echoSpan)%sr,deL=this.echoL[ed],deR=this.echoR[ed]
     this.echoL[ep]=left+deR*.44;this.echoR[ep]=right+deL*.44
     this.ePos=(ep+1)%sr
     const a=this.room[0].get(left),b=this.room[1].get(right),c=this.room[2].get(left),d=this.room[3].get(right)
     left+=deL*fx.delay*.007+(a+b-c+d)*fx.verb*.0019
     right+=deR*fx.delay*.007+(a-b+c+d)*fx.verb*.0019
-    left+=drums;right+=drums
-   }else{left+=drums+vocals;right+=drums+vocals}
+    left+=drums;right+=drumsR
+   }else{left+=drums+vocals;right+=drumsR+vocalR}
    if(sweep.wet&&route==='mix'){sweep.process(left,right);left=sweep.left;right=sweep.right}
    if(s.fxOn){
     left=soft(left*this.dr)/Math.sqrt(this.dr)

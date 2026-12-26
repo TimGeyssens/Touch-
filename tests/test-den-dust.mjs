@@ -27,18 +27,33 @@ for(const [pass,start] of hookBars.entries()){
  assert.deepEqual(s.bars.slice(start,start+4).map(b=>b.vocal.part),pass%2?[4,5,6,7]:[0,1,2,3])
  assert.ok(s.clips[4].slice(start,start+4).every(Boolean))
 }
-assert.equal(s.clips[4].filter(Boolean).length,16)
+const cutsOf=kind=>s.bars.flatMap((b,i)=>b.vocal.cut?.kind===kind?[i]:[])
+assert.deepEqual(cutsOf('oh'),[6,23,30,39,46,60,106])
+assert.deepEqual(cutsOf('born'),[12,42,90])
+assert.deepEqual(cutsOf('tail'),[13,43,91])
+assert.equal(s.clips[4].filter(Boolean).length,29)
+assert.ok(s.clips[4].slice(64,80).every(x=>!x))
+for(const [i,b] of s.bars.entries()){
+ if(!b.vocal.cut)continue
+ assert.equal(s.clips[4][i],1)
+ assert.ok(!hookBars.some(start=>i>=start&&i<start+4))
+}
+const moved=structuredClone(s)
+writeBar(moved,4,8,barPattern(moved,4,23))
+assert.deepEqual(moved.bars[8].vocal,s.bars[23].vocal)
+assert.notEqual(moved.bars[8].vocal.cut,s.bars[23].vocal.cut)
 for(const bars of [1,2,4,8]){
  const x=structuredClone(s)
  x.vocal={...x.vocal,id:'custom',bars}
  placeHook(x)
+ assert.ok(x.bars.every(b=>!b.vocal.cut))
  assert.equal(x.clips[4].filter(Boolean).length,4*bars)
  for(const i of hookBars)assert.deepEqual(x.bars.slice(i,i+bars).map(m=>m.vocal.part),Array.from({length:bars},(_,k)=>k))
 }
 assert.deepEqual(upgradeDust(expandProject(JSON.parse(JSON.stringify(s)))),s)
 const old=shortDust()
 assert.equal(upgradeDust(structuredClone(old)).span,2)
-assert.ok(!old.bars.some(b=>b.acid.motion))
+assert.ok(!old.bars.some(b=>b.acid.motion||b.vocal.cut))
 let glides=0
 for(const [i,b] of s.bars.entries()){
  assert.ok(s.clips.some(r=>r[i]))
@@ -83,6 +98,20 @@ for(let lane=0;lane<5;lane++){
  x.mute[lane]=true
  assert.equal(energy(hear(x,96)),0)
  assert.ok(energy(hear(x,96,{lane,bar:96}))>.00001)
+}
+const dry={...s,fxOn:false,solo:[false,false,false,false,true]}
+for(const bar of cutsOf('oh')){
+ const out=hear(dry,bar),{at,until}=s.bars[bar].vocal.cut
+ assert.deepEqual(hear(dry,bar,{lane:4,bar}),out)
+ assert.ok(energy(out.slice(at*sr*2,until*sr*2))>.0001)
+ if(at)assert.equal(energy(out.slice(0,at*sr*2)),0)
+ assert.ok(energy(out.slice(Math.ceil(until*sr*2)+400))<1e-10)
+}
+for(const bar of cutsOf('born')){
+ const a=s.bars[bar].vocal,b=s.bars[bar+1].vocal
+ assert.equal(a.part+1,b.part)
+ assert.ok(Math.abs(a.cut.from-a.cut.at-b.cut.from)<1e-8)
+ assert.ok(energy(hear(dry,bar))>.0001&&energy(hear(dry,bar+1))>.0001)
 }
 const flat=structuredClone(s)
 delete flat.bars[64].acid.motion

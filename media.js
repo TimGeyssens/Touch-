@@ -40,7 +40,7 @@ export function ready(callback){
     if(!engine.run&&!engine.keys)return
     const playing=engine.run
     engine.render(e.outputBuffer.getChannelData(0),e.outputBuffer.getChannelData(1))
-    if(playing)receive([engine.pos,engine.meterL,engine.meterR,engine.run,engine.serial])
+    if(playing)receive([engine.pos,engine.meterL,engine.meterR,engine.run,engine.serial,engine.sweep.pole.meter()])
    }
   }
   node.connect(audio.destination)

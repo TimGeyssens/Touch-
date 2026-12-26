@@ -16,6 +16,25 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open [the studio](http://127.0.0.1:8000/) in a desktop browser. Press **Space** to play. The controls are in Dutch. For hosting, serve the same files over HTTPS so the browser can load the audio processor and request microphone access.
 
+## Waldorf MiniWorks 4-Pole
+
+Select **Filter FX → Geavanceerd** or [open the 4-Pole on Den Dust](http://127.0.0.1:8000/#4-pole). The filter runs after the curve you draw in the compact editor. Both use the same **Input**. Choose one track, **Sample + synths** or **Hele mix** for the whole mix.
+
+[![MiniWorks 4-Pole with Paris Sweep on the disco sample and offbeat triggers on steps 3, 7, 11 and 15](docs/screenshots/4-pole.jpg)](docs/screenshots/4-pole.jpg)
+
+1. **Hear the sweep.** In the linked demo, press **Luister lus** to repeat bars 9–16. **01 · Paris Sweep** filters just the disco sample. Toggle **4-Pole** to hear the drawn curve on its own. The **Filter FX** switch at the top bypasses both filters.
+2. **Shape the sound.** Click a row or press **Mode**, then drag a knob up or down. Try **Cutoff** and **Resonance** first. **Shift** selects the orange functions. The 24 dB/octave low-pass filter has separate filter and volume envelopes and a tempo-syncable LFO. Use **Mix** to blend the panned, filtered signal with the original stereo input.
+3. **Play the offbeat.** Choose **19 · Déclencheur**, set **Lus** to **1 maat** and select **Patroon… → Offbeat**. Steps 3, 7, 11 and 15 trigger the envelopes between the kicks. Toggle steps to change the rhythm. Each bar has its own triggers and the whole track shares one sound.
+
+<details>
+<summary>Save a sound, connect MIDI or export a pattern</summary>
+
+- **Programs** · Slots 01–20 start as editable copies of the 20 Touché presets in 21–40. Use **Shift + Compare** to check an edit against the saved sound. Press **Shift + Store**, select a user slot with the arrows and press **Shift + Store** again. Save the studio project to keep your changes.
+- **MIDI** · Choose **MIDI → Verbind MIDI** in a browser with Web MIDI support. The same panel imports and exports a single program or a 20-slot bank as a `.syx` file. Save the project to keep sync, gain, trigger level, mix and steps.
+- **WAV** · Use **Manual Trigger** or **T** to audition the envelopes. Program the steps for export. The render includes the programmed triggers and leaves out live MIDI and manual presses.
+
+</details>
+
 ## Try Pronto, Amore
 
 1. Choose **Pronto, Amore** in the project menu or open [the arrangement](http://127.0.0.1:8000/#pronto-amore). The SP-1200 is active. Its **Bypass** button lets you hear the original loop.
@@ -25,7 +44,17 @@ Open [the studio](http://127.0.0.1:8000/) in a desktop browser. Press **Space** 
 
 ## Try Den Dust · Zottegem
 
-Open [the 3:44 acid mix](http://127.0.0.1:8000/#den-dust). The 112-bar arrangement runs at 120 BPM. The sampler, TR-909, Juno-106, TB-303 and vocal are independently editable. **Vanaf zang** starts the first of four vocal passages.
+Open [the 3:44 acid mix](http://127.0.0.1:8000/#den-dust). The 112-bar arrangement runs at 120 BPM. The sampler, TR-909, Juno-106, TB-303 and vocal are independently editable.
+
+Press **Vanaf zang** to start at bar 7 or [open the vocal editor](http://127.0.0.1:8000/#den-dust-vocal). Choose **Korte zang…** to hear a cut in the mix, then **Speel zang** to hear it on its own. The two Miele takes appear in three forms.
+
+| Vocal | Starting bars |
+| --- | --- |
+| Short “Oh oh oh” | 7, 24, 31, 40, 47, 61, 107 |
+| Two-bar phrase ending on “geboren” | 13, 43, 91 |
+| Full chorus (**Refrein** 1–4) | 17, 53, 81, 97 |
+
+[![Den Dust vocal editor at bar 7 with the short vocal menu, four chorus buttons and the sliced Miele takes](docs/screenshots/den-dust-vocal.jpg)](docs/screenshots/den-dust-vocal.jpg)
 
 Use **Vanaf acid** to hear the 16-bar bass solo, or [open the TB-303 at bar 65](http://127.0.0.1:8000/#den-dust-acid) and press **Space**. With **Auto FX** on, **Begin** and **Einde** set the filter movement relative to the Cutoff knob for each bar. **Vlak** clears that bar’s sweep. The [short mix](http://127.0.0.1:8000/#den-dust-kort) is still available by direct link.
 
@@ -59,7 +88,7 @@ Open [the eight-bar sweep](http://127.0.0.1:8000/#pronto-filter) and press **Lui
 
 ## Audio and credits
 
-The four panels are independent software interpretations of the E-mu SP-1200 and Roland TR-909, Juno-106 and TB-303. The studio uses the Web Audio API. [Live playback](processor.js) and [WAV export](bounce.js) share the same [audio engine](music.js).
+The five hardware panels are independent software interpretations of the E-mu SP-1200, Roland TR-909, Juno-106 and TB-303, and [Waldorf MiniWorks 4-Pole](4pole/). The studio uses the Web Audio API. [Live playback](processor.js) and [WAV export](bounce.js) share the same [audio engine](music.js).
 
 *Den Dust* pairs Gianni Riso’s *Disco Shy* with two vocal takes from Miele’s *Zottegem blues*. *Pronto, Amore* pairs Pino D’Angiò’s *Perdoni tenente* with Jocelyn Brown’s *Love’s Gonna Get You*. The *Lady* demo uses excerpts from Chic’s *Soup for One* and Modjo’s *Lady (Hear Me Tonight)*. The Bob Sinclar edit combines a sampled riff from *I Feel For You* with additional instrumentation. Open **?** in the studio for source details. Use audio you have permission to share when publishing a mix.
 
@@ -67,4 +96,4 @@ The Disco Sampler and SP-1200 share four record-based loops. Older synthetic loo
 
 ## Tests
 
-With Node.js 22 or newer, run `npm test` from the repository root. The tests cover the instruments, bar editing, sample timing, filter automation, demo arrangements and WAV rendering. No npm dependencies are required.
+With Node.js 22 or newer, run `npm test` from the repository root. The tests cover the instruments, bar editing, sample timing, filter automation, 4-Pole routing and triggers, MIDI and SysEx, vocal cuts, demo arrangements and WAV rendering. No npm dependencies are required.

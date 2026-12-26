@@ -1,3 +1,5 @@
+import {mount4Pole} from './4pole/panel.js'
+import {enable as enablePole} from './4pole/programs.js'
 import {zottegem,shortDust,isDust,upgradeDust,placeHook,hasTakes,takeBars,takeOffset,hooksFor} from './zottegem.js'
 import {mount1200} from './1200/panel.js'
 import {spDemo as pronto} from './1200/demo.js'
@@ -15,7 +17,7 @@ import {voiceWave,$,all,textSafe,clamp,pretty,pad,icon,fillIcons,picker,fillSamp
 import {recordMic,loadAudio,preset,context,ready,post,storage,hear,stopPreview,modal,closeModal,youtube,trim} from './media.js'
 
 fillIcons()
-const projectLinks=new Map([['#den-dust',zottegem],['#den-dust-acid',zottegem],['#den-dust-kort',shortDust],['#sp-1200',pronto],['#pronto-amore',pronto],['#pronto-filter',pronto],['#i-feel-for-you',sinclar],['#lady-vocal',lady]])
+const projectLinks=new Map([['#4-pole',()=>{const demo=zottegem();enablePole(demo);return demo}],['#den-dust',zottegem],['#den-dust-acid',zottegem],['#den-dust-vocal',zottegem],['#den-dust-kort',shortDust],['#sp-1200',pronto],['#pronto-amore',pronto],['#pronto-filter',pronto],['#i-feel-for-you',sinclar],['#lady-vocal',lady]])
 let s=(projectLinks.get(location.hash)||lady)(),voice,source,selected=isDust(s)?1:0,region=-1,repeat=true,run=false,pos=0,starting=false,loadTag=0
 let undo=[],redo=[],lastEdit=0,lastKey='',toastTimer,tLast=0,meters=[0,0]
 const editor=$('#editor'),dialog=$('#dialog'),defaultState=initial()
@@ -41,13 +43,32 @@ const hw=$('#hardware'),surface=$('#surface').attachShadow({mode:'open'})
 let panel=null
 const full=()=>selected===0&&sliceScope==='loop'
 const voiceOffset=()=>takeOffset(s.vocal,s.bars[bar].vocal.part)
-const cueBar=()=>full()?0:selected===4&&phrase?Math.max(0,Math.min(bar-s.bars[bar].vocal.part+voiceOffset(),count()-takeBars(s.vocal))):bar
+function voicePreview(){
+ const {part,cut}=s.bars[bar].vocal
+ if(!cut){
+  const n=takeBars(s.vocal),take=voiceOffset()
+  return {bar:clamp(bar-part+take,0,count()-n),phrase:true,vocalLoop:n,takeOffset:take}
+ }
+ // Selecting either half of a continuous phrase auditions both halves.
+ const first=bar-(cut.kind==='tail'?1:0)
+ const a=s.bars[first]?.vocal,b=s.bars[first+1]?.vocal
+ if(first+1<count()&&a?.cut?.kind==='born'&&b?.cut?.kind==='tail'&&a.part+1===b.part){
+  return {bar:first,vocalLoop:2}
+ }
+ return {bar,vocalLoop:1}
+}
+const cueBar=()=>full()?0:selected===4&&phrase?voicePreview().bar:bar
 const cueStart=()=>cueBar()*16
 const count=()=>s.span*16
 const clampBar=n=>clamp(n,0,count()-1)
 const currentBar=()=>clampBar(Math.floor(pos/16))
 const startPos=()=>region<0?0:(sectionsFor(s)[region]?.start||0)*16
-const monitor=()=>!cue?null:selected===5?{mix:true,bar,bars:range(s,bar)}:{lane:selected,bar:cueBar(),phrase:selected===4&&phrase,full:full(),beat:selected===0&&beat,vocalLoop:selected===4&&phrase?takeBars(s.vocal):1,takeOffset:selected===4&&phrase?voiceOffset():0}
+function monitor(){
+ if(!cue)return null
+ if(selected===5)return {mix:true,bar,bars:range(s,bar)}
+ if(selected===4&&phrase)return {lane:4,...voicePreview()}
+ return {lane:selected,bar:cueBar(),full:full(),beat:selected===0&&beat}
+}
 const auditionLabel=()=>cue?'Stop solo':'Solo maat'
 function restore(from,to){
  if(!from.length)return
@@ -83,9 +104,10 @@ function hud(){
  }
  mixer()
 }
-function tick([p,l,r,playing,id]){
+function tick([p,l,r,playing,id,pole]){
  if(!run||id!==undefined&&id!==serial)return
  pos=p;tLast=performance.now();meters=[l,r]
+ if(hw.open&&selected===5)panel?.meter?.(pole)
  if(!playing){run=false;cue=null;meters=[0,0];hud()}
 }
 function seek(p,extra={}){
@@ -937,7 +959,7 @@ $('#export').onclick=()=>{
  }
 }
 $('#help').onclick=()=>modal('Touché · French Touch Studio',`
- <p><b>Den Dust · Zottegem</b> · De TR-909 speelt de drums, de Juno-106 de akkoorden en de TB-303 de bas. Kies een maat en klik op Solo maat of Geavanceerd. In de lange versie hoor je Miele op maat 17, 53, 81 en 97. Met Vanaf acid spring je naar de TB-303-solo op maat 65. Filter FX regelt Disco Shy van Gianni Riso.</p>
+ <p><b>Den Dust · Zottegem</b> · De TR-909 speelt de drums, de Juno-106 de akkoorden en de TB-303 de bas. Kies een maat en klik op Solo maat of Geavanceerd. De volledige refreinen van Miele starten op maat 17, 53, 81 en 97. Via Korte zang op het Vocal-spoor spring je naar ‘Oh oh oh’ of de zin tot ‘geboren’. Met Vanaf acid spring je naar de TB-303-solo op maat 65. Filter FX regelt Disco Shy van Gianni Riso.</p>
  <p><b>Spatie</b> speelt of pauzeert. <b>Esc</b> stopt. Klik op een maatnummer om te springen. Klik op een sectienaam om dat deel te herhalen. Klik opnieuw voor de hele track.</p>
  <p><b>Arrangement</b> · Elk blok is één maat. Kies een blok of gebruik de pijltjestoetsen. Met Volg loopt de editor mee tijdens het afspelen. Kies Aan/uit om blokken aan of uit te tekenen. Je kunt ook Shift ingedrukt houden en klikken.</p>
  <p><b>Solo maat</b> · Druk op L om één maat van het gekozen instrument te herhalen, ook als het spoor gedempt is of de maat uitstaat. Wissel van maat of spoor tijdens het luisteren. Stop solo brengt je terug naar de mix. M dempt het spoor in de mix. S zet het hele spoor solo.</p>
@@ -952,6 +974,7 @@ $('#help').onclick=()=>modal('Touché · French Touch Studio',`
  <p><b>Vocal</b> · Neem op of importeer je zang. Klik op een fragment om het aan de gekozen maat toe te wijzen. Vocoder volgt de acht noten per maat of de Juno-akkoorden. Met Mix meng je de originele stem en de vocoder.</p>
  <p><b>Kick Punch</b> · Geef de basdrum meer gewicht met de schuif op de TR-909. In Geavanceerd vind je dezelfde instelling bij BD Punch. Ze geldt voor de hele track.</p>
  <p><b>Filter FX</b> · Klik in het gele spoor onder Vocal. Kies de lengte en teken een curve of klik op een preset. Boven het midden verdwijnt het laag (HP), eronder het hoog (LP). De middenlijn laat het geluid door. Houd Alt ingedrukt om naar het midden terug te keren. Kies met de pijltjes links en rechts de tel en pas die met omhoog en omlaag aan.</p>
+ <p><b>MiniWorks 4-Pole</b> · Open Filter FX → Geavanceerd. 4-Pole schakelt de resonante laagdoorlaat na je getekende curve in. Kies een programma, klik een rij aan en sleep de vier knoppen. Shift toont de oranje functies. De triggers onder het apparaat gelden per maat. De klank geldt voor het hele spoor.</p>
  <p><b>Luister lus</b> · Herhaal je selectie in de mix. Met Vanaf hier hoor je ook wat erna komt. De aan-uitknop van Filter FX werkt onafhankelijk van Auto FX en Master FX. Het doel en de resonantie gelden voor het hele filterspoor.</p>
  <p><b>TB-303 · Cutoff per maat</b> · Begin en Einde geven aan hoeveel punten de filter afwijkt van de Cutoff-knop. Met Vlak volg je de knop. Schakel Auto FX uit om de filterbewegingen tijdelijk over te slaan.</p>
  <p><b>Filter per maat</b> · Kies een maat in de Disco Sampler. Stel met Begin en Einde in hoe ver de filter opengaat. Alleen de sample verandert. De volledige loop hoor je zonder deze filter. Zet Auto FX aan om de bewegingen te horen in de mix.</p>
@@ -989,7 +1012,7 @@ function frame(){
  if(beatLeds.dataset.beat!==beat)beatLeds.dataset.beat=beat
  if(hw.open)panel?.tick(run&&bar===cell?step%16:-1,false,run&&bar===cell?out%16:-1)
  if(selected===5)filterFrame(out,bar,range(s,bar),run)
- if(selected===4)all('.vpart').forEach((el,i)=>el.classList.toggle('now',run&&(cue||s.clips[4][cell])&&i===(cue&&phrase?cell-cueBar()+voiceOffset():s.bars[cell].vocal.part)))
+ if(selected===4)all('.vpart').forEach((el,i)=>el.classList.toggle('now',run&&(cue||s.clips[4][cell])&&i===(cue&&phrase&&!s.bars[bar].vocal.cut?cell-cueBar()+voiceOffset():s.bars[cell].vocal.part)))
  $('#playhead').style.left=out/songSteps(s)*100+'%'
  $('#clock').textContent=pretty(out*15/s.bpm)
  $('.meterTime').textContent=pad(cell+1)+'.'+(1+Math.floor(step/4)%4)
@@ -1034,6 +1057,7 @@ async function openProjectLink(event){
   const next=projectLinks.get(hash)()
   if(!await openProject({state:next})||hash!==location.hash)return
  }
+ if(hash==='#4-pole'){jump(8,5);openHardware();return}
  if(hash==='#den-dust-acid')return jump(s.acidStart,3)
  if(hash==='#sp-1200')return openSPDemo()
  if(hash==='#pronto-filter'){
@@ -1041,7 +1065,7 @@ async function openProjectLink(event){
   jump(48,5)
   return
  }
- if(location.hash==='#lady-vocal'){
+ if(hash==='#lady-vocal'||hash==='#den-dust-vocal'){
   if(hw.open)hw.close()
   const start=s.clips[4].slice(0,count()).findIndex(Boolean)
   if(start>=0)jump(start,4)
@@ -1064,7 +1088,7 @@ async function boot(){
 }
 boot()
 
-// All four front panels write into the same bars as the compact sequencers.
+// All front panels write into the same bars as the compact sequencers.
 function hitDrum(i,h=2){
  kit??=makeKit(44100)
  const player=new Rhythm(44100,kit)
@@ -1085,29 +1109,32 @@ function hardwareStatus(){
  $('#hwPaste').disabled=!clipboards[selected]||selected===0&&clipboards[0].value.length!==8/s.sample.bars
  $('#hwWav').disabled=!source||!voice||!!$('#hwWav').dataset.busy
  $('#hwMix').textContent=run&&!cue?'Pauze mix':'Speel mix'
- $('#hwSolo').textContent=cue?'Stop solo':'Solo maat'
+ $('#hwSolo').textContent=selected===5?(cue?'Stop lus':'Luister lus'):cue?'Stop solo':'Solo maat'
  toggle($('#hwSolo'),cue)
- toggle($('#hwIn'),s.clips[selected][bar])
+ toggle($('#hwIn'),selected===5?s.filterFX.on:s.clips[selected][bar])
+ toggle($('#hwPole'),selected===5)
  toggle($('#hwSP'),selected===0);toggle($('#hwTB'),selected===3);toggle($('#hwJuno'),selected===2);toggle($('#hwTR'),selected===1)
 }
 function openHardware(){
  panel?.destroy?.()
+ panel=null
+ const filter=selected===5
  if(selected===0){sliceScope='bar';tapIndex=-1;if(cue)seek(cueStart());renderEditor()}
  pin()
  if(!hw.open){hw.append($('#toast'));hw.showModal()}
  hw.style.setProperty('--a',colors[selected])
  $('#hardwareNav').innerHTML=`<button id="leave" class="btn">${icon('left')} Studio</button>
- <div class="modes"><button id="hwSP">SP-1200</button><button id="hwTR">TR-909</button><button id="hwJuno">Juno-106</button><button id="hwTB">TB-303</button></div>
+ <div class="modes"><button id="hwSP">SP-1200</button><button id="hwTR">TR-909</button><button id="hwJuno">Juno-106</button><button id="hwTB">TB-303</button><button id="hwPole">4-Pole</button></div>
  <div class="navigator"><button class="icon" id="hwPrev" aria-label="Vorige maat">${icon('left')}</button>
  ${picker('hwBar',Array.from({length:count()},(_,i)=>[i,'Maat '+pad(i+1)]),bar,'Maat bewerken')}
  <button class="icon" id="hwNext" aria-label="Volgende maat">${icon('right')}</button></div>
  <button id="hwSolo" class="btn"></button><button class="btn" id="hwMix"></button>
- <button id="hwIn" class="bare"><span class="switch"></span>In track</button>
+ <button id="hwIn" class="bare"><span class="switch"></span>${filter?'Filter FX':'In track'}</button>
  <div class="line hwEdit">${[['hwCopy','copy','Maat kopiëren'],['hwPaste','paste','Maat plakken'],['hwUndo','undo','Ongedaan maken'],['hwRedo','redo','Opnieuw']].map(([id,k,n])=>'<button class="icon" id="'+id+'" title="'+n+'" aria-label="'+n+'">'+icon(k)+'</button>').join('')}</div>
- <button class="btn" id="hwWav" title="Exporteer deze maat als WAV">${icon('download')} WAV</button>`
+ <button class="btn" id="hwWav" title="${filter?'Exporteer één maat van de mix met Filter FX':'Exporteer deze maat als WAV'}">${icon('download')} WAV</button>`
  const api={
-  read:()=>s,bar:()=>bar,pattern:()=>barPattern(s,selected,bar),
-  change(fn,key){edit(()=>fn(s,bar),key);refreshCell(selected,bar);hardwareStatus();$('#bpm').value=s.bpm},
+  read:()=>s,bar:()=>bar,pattern:()=>filter?structuredClone({sweep:s.bars[bar].sweep,poleSteps:s.bars[bar].poleSteps}):barPattern(s,selected,bar),
+  change(fn,key){edit(()=>fn(s,bar),key);if(!filter)refreshCell(selected,bar);hardwareStatus();$('#bpm').value=s.bpm},
   solo(){if(cue)endCue();else return launch(true)},playing:()=>!!cue,run:()=>run,
   source:()=>source,tempo,save:saveAs,upload:()=>upload(false),load:loadFactory,
   trim(){if(source){stop(false);trim(source,s.sample.name,s.bpm,(m,a)=>sampleReady(m,a,true),s.sample)}},
@@ -1118,15 +1145,16 @@ function openHardware(){
   hit:hitDrum,hear:a=>hear([a,a]),
   // Keep note-on and note-off ordered while the audio thread starts up.
   async startKeys(){const ctx=context();await ctx.resume();await ready(tick)},
-  keys:keys=>post({keys})
+  keys:keys=>post({keys}),
+  pole:pole=>post({pole}),range:()=>range(s,bar),go
  }
- panel=([mount1200,mount909,mount106,mount303][selected])(surface,api)
+ panel=(filter?mount4Pole:[mount1200,mount909,mount106,mount303][selected])(surface,api)
  function go(n){
   changeBar(n);panel.sync();hardwareStatus()
  }
  $('#hwPrev').onclick=()=>go(bar-1);$('#hwNext').onclick=()=>go(bar+1)
  $('#hwBar').onchange=e=>go(+e.target.value)
- $('#hwSP').onclick=()=>swap(0);$('#hwTR').onclick=()=>swap(1);$('#hwJuno').onclick=()=>swap(2);$('#hwTB').onclick=()=>swap(3)
+ $('#hwSP').onclick=()=>swap(0);$('#hwTR').onclick=()=>swap(1);$('#hwJuno').onclick=()=>swap(2);$('#hwTB').onclick=()=>swap(3);$('#hwPole').onclick=()=>swap(5)
  function swap(i){
   if(selected===i)return
   stopPreview();choose(i,bar);openHardware()
@@ -1137,20 +1165,21 @@ function openHardware(){
   endCue();region=-1;seek(bar*16,{region})
   if(!run)launch(false);else hud()
  }
- $('#hwIn').onclick=()=>{setClip(selected,bar,+!s.clips[selected][bar]);hardwareStatus()}
+ $('#hwIn').onclick=()=>{if(filter){toggleFilter();panel.sync()}else setClip(selected,bar,+!s.clips[selected][bar]);hardwareStatus()}
  $('#hwCopy').onclick=()=>{
-  clipboards[selected]={from:bar,value:api.pattern(),...copySample(s,bar)}
+  clipboards[selected]={from:bar,value:api.pattern(),...(filter?{}:copySample(s,bar))}
   hardwareStatus();$('#hwPaste').title='Plak maat '+(bar+1)
   $('#hwCopy').animate([{color:colors[selected],background:'#fff4'},{background:'transparent'}],500)
  }
  $('#hwPaste').onclick=()=>{
-  api.change((state,n)=>{writeBar(state,selected,n,clipboards[selected].value);if(selected===0)pasteSample(state,n,clipboards[0]);state.clips[selected][n]=1})
+  if(filter)api.change((state,n)=>Object.assign(state.bars[n],structuredClone(clipboards[selected].value)))
+  else api.change((state,n)=>{writeBar(state,selected,n,clipboards[selected].value);if(selected===0)pasteSample(state,n,clipboards[0]);state.clips[selected][n]=1})
   panel.sync()
  }
  $('#hwUndo').onclick=()=>restore(undo,redo);$('#hwRedo').onclick=()=>restore(redo,undo)
  $('#hwWav').onclick=e=>{
   const button=e.currentTarget,worker=new Worker(new URL('./bounce.js',import.meta.url),{type:'module'})
-  const name=names[selected]+'-maat-'+(bar+1)+'-'+s.bpm+'bpm.wav'
+  const name=(filter?'Filter-FX':names[selected])+'-maat-'+(bar+1)+'-'+s.bpm+'bpm.wav'
   button.disabled=true;button.dataset.busy='1'
   worker.onmessage=({data})=>{
    if(!data.file)return
@@ -1159,7 +1188,7 @@ function openHardware(){
    setTimeout(()=>URL.revokeObjectURL(url),60000);button.disabled=false;delete button.dataset.busy;worker.terminate()
   }
   worker.onerror=()=>{worker.terminate();button.disabled=false;delete button.dataset.busy;button.textContent='Probeer opnieuw'}
-  worker.postMessage({state:s,audio:source,voice,preview:{lane:selected,bar},region:-1})
+  worker.postMessage({state:s,audio:source,voice,preview:filter?{mix:true,bar,bars:1}:{lane:selected,bar},region:-1})
  }
  $('#leave').onclick=()=>hw.close()
  hardwareStatus();panel.tick(-1);$('#workbench').scrollTop=0;$('#leave').focus()
@@ -1172,6 +1201,8 @@ function hardwareKey(e){
   if(k){e.preventDefault();$('#'+k).click()}
   return
  }
+ if(selected===5&&e.composedPath()[0].matches?.('input,select'))return
+ if(selected===5&&e.composedPath()[0].matches?.('button')&&(e.code==='Space'||e.code==='Enter'))return
  if(e.code==='Space'){e.preventDefault();if(!e.repeat)$('#hwSolo').click();return}
  if(!e.altKey)panel?.keys?.(e)
 }
@@ -1202,21 +1233,29 @@ function voiceReady(m,a,keepPattern=false){
 function showVoice(){
  const v=s.vocal,p=s.bars[bar].vocal
  const options=voiceLibrary.map(x=>[x.id,x.name])
+ const cuts=[]
+ if(hasTakes(v))s.bars.slice(0,count()).forEach(({vocal},i)=>{
+  const kind=vocal.cut?.kind
+  if(kind==='oh'||kind==='born')cuts.push([i,(kind==='oh'?'Oh oh oh':'Tot ‘geboren’')+' · maat '+(i+1)])
+ })
+ const detail=p.cut?(p.cut.kind==='oh'?'Oh oh oh':'Oh oh oh … geboren')+' · Miele, take '+(p.part<4?1:2)+' · Speel zang laat dit fragment apart horen':''
  if(v.id==='custom')options.unshift(['custom',v.name])
  const tags=hasTakes(v)?order().map(i=>'Take '+(i<4?1:2)+' · maat '+(i%4+1)):v.id==='prontovox'?['Hele zin','Uithaal · begin','Uithaal · einde','Dubbele inzet','Antwoord met echo','Opmaat','Radiofilter','Korte uithaal']:null
  const keys=Array.from({length:37},(_,i)=>[i+41,note(i+41)])
  editor.innerHTML=heading('Vocal','<button class="btn" id="mic">'+icon('mic')+' Opnemen</button><button class="btn" id="vImport">'+icon('upload')+' Import</button>')+`
  <div class="vocal machine">
- <div class="line voiceTop">${picker('voiceSource',options,v.id,'Zang kiezen')}<button class="icon" title="Zang knippen" id="vTrim" aria-label="Zang knippen">${icon('scissors')}</button><button class="btn" id="vocalCue"></button></div>
+ <div class="line voiceTop">${picker('voiceSource',options,v.id,'Zang kiezen')}<button class="icon" title="Zang knippen" id="vTrim" aria-label="Zang knippen">${icon('scissors')}</button><button class="btn" id="vocalCue"></button>${cuts.length?picker('vJumpCuts',[['','Korte zang…'],...cuts],'','Korte zang in de mix'):''}</div>
  ${isDust(s)?'<div class="line voiceTop">'+hooksFor(s).filter(n=>n<count()).map((n,i)=>'<button class="btn" data-chorus="'+n+'">'+icon('play')+' Refrein '+(i+1)+' · maat '+(n+1)+'</button>').join('')+'</div>':''}
  <div class="vWave">${order().slice(0,v.bars).map(i=>'<button class="vpart" '+(tags?'title="'+tags[i]+'" ':'')+'aria-label="Zangfragment '+(i+1)+(tags?' · '+tags[i]:'')+'" aria-pressed="'+(i===p.part)+'"><canvas></canvas><b>'+(i+1)+'</b></button>').join('')}</div>
- <div class="tip">Kies een zangfragment voor maat ${bar+1}. ${hasTakes(v)?'Take '+(p.part<4?1:2)+' van Miele · Speel zang laat deze take apart horen':v.id==='custom'?'Eigen opname':v.phrase?'Speel zang laat de hele zin horen':v.id==='ladyhook'?'Modjo · echo’s':v.id==='feelvox'?'I Feel For You · hook en antwoord':tags?'Jocelyn Brown · '+tags[p.part]:'Synthetische stem'} · ${takeBars(v)} ${takeBars(v)===1?'maat':'maten'}</div>
+ <div class="tip">${detail?'Maat '+(bar+1)+' · '+detail:`Kies een zangfragment voor maat ${bar+1}. ${hasTakes(v)?'Take '+(p.part<4?1:2)+' van Miele · Speel zang laat deze take apart horen':v.id==='custom'?'Eigen opname':v.phrase?'Speel zang laat de hele zin horen':v.id==='ladyhook'?'Modjo · echo’s':v.id==='feelvox'?'I Feel For You · hook en antwoord':tags?'Jocelyn Brown · '+tags[p.part]:'Synthetische stem'} · ${takeBars(v)} ${takeBars(v)===1?'maat':'maten'}`}</div>
  <div class="line vHead"><button id="vPower" class="bare" aria-pressed="${v.on}"><span class="switch"></span>Vocoder</button><small>16 banden</small>${picker('vMode',[['lead','Melodie'],['octave','Melodie + octaaf'],['chord','Juno · '+s.bars[bar].juno.chord]],v.mode,'Bron van de vocoder')}</div>
  ${v.mode==='chord'?'<div class="tip">De vocoder volgt het akkoord van de Juno-106, ook als je de Juno dempt.</div>':'<div class="vNotes">'+p.notes.map((n,k)=>picker('vNote'+k,keys,n,'Vocoder noot '+(k+1))).join('')+'</div>'}
  <div class="instRack">${rack('vocal',{blend:'Mix',release:'Release',air:'Air',spread:'Spread'})}</div>
  </div>`
  paintVoice()
- all('[data-chorus]',editor).forEach(btn=>btn.onclick=()=>{jump(+btn.dataset.chorus,4);if(!run)launch(false)})
+ const playFrom=i=>{jump(i,4);if(!run)launch(false)}
+ all('[data-chorus]',editor).forEach(btn=>btn.onclick=()=>playFrom(+btn.dataset.chorus))
+ if(cuts.length)$('#vJumpCuts').onchange=e=>{if(e.target.value!=='')playFrom(+e.target.value)}
  $('#mic').onclick=()=>{stop(false);recordMic(importData)}
  $('#vImport').onclick=()=>upload(true)
  $('#vTrim').onclick=()=>{if(voice){stop(false);trim([voice,voice],v.name,s.bpm,(m,a)=>voiceReady(m,a,true),v,true,isDust(s))}}
@@ -1233,7 +1272,8 @@ function showVoice(){
   }catch{show('Deze zang kon niet worden geladen.')}
  }
  all('.vpart').forEach((el,i)=>el.onclick=()=>{
-  pin();edit(()=>{p.part=i;s.clips[4][bar]=1});redrawBar()
+  if(cue&&phrase)endCue()
+  pin();edit(()=>{p.part=i;delete p.cut;s.clips[4][bar]=1});redrawBar()
   if(!run&&voice)hear([voice,voice],i/v.bars,(i+1)/v.bars,false,voice.length/44100*s.bpm/(v.bars*240))
  })
  $('#vPower').onclick=()=>{edit(()=>v.on=!v.on);renderEditor()}

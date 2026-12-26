@@ -113,8 +113,11 @@ export function drawClips(s,audio,scope=document){
   if(!canvas.clientWidth||!canvas.clientHeight)return
   const [i,cell]=canvas.parentElement.dataset.clip.split('-').map(Number)
   if(i===4){
-   const part=s.bars[cell].vocal.part
-   if(speech)paintWave(canvas,[speech],part/s.vocal.bars,(part+1)/s.vocal.bars,false,false,null,colors[4])
+   const {part,cut}=s.bars[cell].vocal
+   const start=part+(cut?.from??0),length=cut?cut.until-cut.at:1
+   canvas.style.left=cut?cut.at*100+'%':''
+   canvas.style.width=cut?length*100+'%':''
+   if(speech)paintWave(canvas,[speech],start/s.vocal.bars,(start+length)/s.vocal.bars,false,false,null,colors[4])
    return
   }
   if(i===0){

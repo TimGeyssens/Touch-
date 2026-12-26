@@ -313,7 +313,7 @@ export function arrangeExtended(s){
  Object.assign(s.juno,{model:'106',attack:4,cutoff:46,res:25,env:54,decay:34,sustain:45,release:25,level:84,sub:10,pwm:56,hpf:2,chorus:75,mode:2})
  Object.assign(s.acid,{model:'303',waveform:'saw',cutoff:35,res:84,env:70,decay:32,accent:78,drive:.44,gate:.59,tuning:50})
  s.bars.forEach((b,i)=>{
-  const slice=disco(s,i),singing=s.clips[4][i]
+  const slice=disco(s,i),singing=s.clips[4][i]&&!b.vocal.cut
   drums(b,i)
   keys(b,i,slice,singing)
   bass(b.acid,i,slice,singing)

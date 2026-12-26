@@ -752,3 +752,16 @@ body:has(#hardware[open]){overflow:hidden}
 }
 @media(min-width:1066px) and (max-width:1185px){#hardwareNav{gap:5px}#hardwareNav .modes button{padding-inline:6px}#hardwareNav .btn{padding-inline:7px}}
 @media(max-width:445px){#hardwareNav .modes button{padding-inline:5px;font-size:.73rem}}
+
+/* Keep room for the Filter FX machine selector on compact screens. */
+#editor .sweepTitle{height:auto;min-height:55px;padding-block:10px;flex-wrap:wrap;gap:10px}
+#editor .sweepTitle .tools{flex-wrap:wrap;gap:7px}
+.poleSummary{display:flex;align-items:center;gap:12px;margin-top:12px;color:var(--a);font:.8rem Mono,monospace}
+#poleToggle[aria-pressed=true] .switch{background:var(--a)}
+#hardware:has(#hwPole[aria-pressed=true]){background:radial-gradient(ellipse at 42% 42%,#454b51,#282b2e 60%,#19191a)}
+@media(max-width:1275px){#hardwareNav{gap:6px;padding:9px 5px}#hardwareNav .modes button{padding-inline:6px}#hardwareNav .btn{padding-inline:8px}}
+@media(max-width:640px){#hardwareNav{display:flex;gap:5px}#hardwareNav .modes button{font-size:.73rem;padding-inline:5px}#hardwareNav .btn{padding-inline:6px}}
+@container(max-width:495px){#editor .sweepTitle .tools{width:100%;justify-content:space-between}#editor .sweepTitle .btn{font-size:.81rem;padding-inline:9px}}
+
+#filterStrip button i{position:absolute;top:3px;width:5%;min-width:1px;height:7px;pointer-events:none;background:#d9a64a75}
+#filterStrip.poleActive button i{background:#ffbf61;box-shadow:0 0 3px #ffbf6140}
