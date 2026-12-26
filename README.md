@@ -16,6 +16,31 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open [the studio](http://127.0.0.1:8000/) in a desktop browser. Press **Space** to play. The controls are in Dutch. For hosting, serve the same files over HTTPS so the browser can load the audio processor and request microphone access.
 
+## DigiTech Vocalist VHM5
+
+Select **Vocal → Geavanceerd** in any project, or [open the Vocalist at bar 17 of Den Dust](http://127.0.0.1:8000/#vocalist). This demo loads **002 · Paris Choir** on Miele’s first full chorus. The regular [Den Dust project](http://127.0.0.1:8000/#den-dust) still opens with the vocal effect bypassed.
+
+[![DigiTech Vocalist VHM5 on bar 17 of Den Dust with Paris Choir, three level faders and a Juno-106 chord on the keyboard](docs/screenshots/vocalist.jpg)](docs/screenshots/vocalist.jpg)
+
+Press **Speel zang** to loop the phrase. Switch between the four buttons under the display while it plays. **Vocal** controls the original voice, **Effect** controls the added voices and **Bypass** lets you compare the result with the dry take. Press **Speel mix** to hear it with the other tracks.
+
+| Paris Choir variation | What you hear |
+| --- | --- |
+| **1 · Vocoder** | Up to four copies of the vocal follow the Juno-106 notes. |
+| **2 · Chordal** | The harmonies move above and below the singer within the current chord. |
+| **3 · Detune** | Small pitch differences spread the backing voices across the stereo field. |
+| **4 · 16 banden** | The original Touché vocoder shapes a synth chord with the vocal for a robotic sound. |
+
+<details>
+<summary>Play your own chords, edit voices and save programs</summary>
+
+- In **Vocoder** mode, click up to four keys on the panel to set a chord for the selected bar. Choose **Juno-106** under **Bron** to follow the synth again. The sound applies to the whole track. Use **Solo maat** to repeat one bar.
+- For scale-based harmonies try **Scalic**. **Chromatic** shifts voices by fixed semitone intervals. **Pitch Correct** moves the lead towards the selected scale. Use the **Parameter** pad to step through settings and change their values.
+- Each of the 12 [Touché programs](vocalist/programs.js) has four variations. **Store** saves all four together in one of 128 user slots. Save the project in the studio to keep the bank.
+- **Utility → Verbind MIDI** connects a keyboard in browsers with Web MIDI support. Live MIDI notes are temporary. Use the panel keys to keep a chord in the arrangement and the WAV export.
+
+</details>
+
 ## Waldorf MiniWorks 4-Pole
 
 Select **Filter FX → Geavanceerd** or [open the 4-Pole on Den Dust](http://127.0.0.1:8000/#4-pole). The filter runs after the curve you draw in the compact editor. Both use the same **Input**. Choose one track, **Sample + synths** or **Hele mix** for the whole mix.
@@ -82,13 +107,13 @@ Open [the eight-bar sweep](http://127.0.0.1:8000/#pronto-filter) and press **Lui
 
 - **Arrangement** · Each block is one bar. Click to edit, Shift-click to toggle it, or use **Aan/uit** to paint several bars. Click a section name to loop it. **Volg** follows the playhead.
 - **Disco Sampler** · Import a file, trim a loop and reorder its slices. **Loop** edits the shared pattern and **Maat** changes one bar. The YouTube button opens a separate tab for browser-approved tab audio capture in desktop Chrome.
-- **Vocal** · Record with the microphone or import a take. Assign phrases to bars and blend the dry vocal with a 16-band vocoder following a melody or the Juno chords.
+- **Vocal** · Record with the microphone or import a take. Assign phrases to bars, shape a synth with the 16-band vocoder or add up to four harmonies in the [Vocalist](#digitech-vocalist-vhm5).
 - **Master FX** · Adjust filter, resonance, sidechain, drive, delay and reverb. Hold **Shift** while dragging a knob for finer control.
 - **Save and export** · The disk icon saves the project and imported audio in this browser’s IndexedDB. Reopen it from the project menu on the same origin. **Export WAV** renders the mix or a section in 44.1 kHz, 16-bit stereo. Each instrument panel also exports the selected bar.
 
 ## Audio and credits
 
-The five hardware panels are independent software interpretations of the E-mu SP-1200, Roland TR-909, Juno-106 and TB-303, and [Waldorf MiniWorks 4-Pole](4pole/). The studio uses the Web Audio API. [Live playback](processor.js) and [WAV export](bounce.js) share the same [audio engine](music.js).
+The six hardware panels are independent software interpretations of the E-mu SP-1200, Roland TR-909, Roland Juno-106, Roland TB-303, [DigiTech Vocalist VHM5](vocalist/) and [Waldorf MiniWorks 4-Pole](4pole/). The studio uses the Web Audio API. [Live playback](processor.js) and [WAV export](bounce.js) share the same [audio engine](music.js).
 
 *Den Dust* pairs Gianni Riso’s *Disco Shy* with two vocal takes from Miele’s *Zottegem blues*. *Pronto, Amore* pairs Pino D’Angiò’s *Perdoni tenente* with Jocelyn Brown’s *Love’s Gonna Get You*. The *Lady* demo uses excerpts from Chic’s *Soup for One* and Modjo’s *Lady (Hear Me Tonight)*. The Bob Sinclar edit combines a sampled riff from *I Feel For You* with additional instrumentation. Open **?** in the studio for source details. Use audio you have permission to share when publishing a mix.
 
@@ -96,4 +121,4 @@ The Disco Sampler and SP-1200 share four record-based loops. Older synthetic loo
 
 ## Tests
 
-With Node.js 22 or newer, run `npm test` from the repository root. The tests cover the instruments, bar editing, sample timing, filter automation, 4-Pole routing and triggers, MIDI and SysEx, vocal cuts, demo arrangements and WAV rendering. No npm dependencies are required.
+With Node.js 22 or newer, run `npm test` from the repository root. The tests cover the instruments, bar editing, sample timing, filter automation, 4-Pole routing and triggers, MIDI and SysEx, vocal cuts, demo arrangements and WAV rendering. The [Vocalist tests](tests/test-vocalist.mjs) check all 48 variations, pitch tracking at three sample rates, compatibility with existing projects and sample-by-sample agreement between playback and WAV export. No npm dependencies are required.

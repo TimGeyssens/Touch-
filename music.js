@@ -1,7 +1,8 @@
 import {SPVoice,active as spActive} from './1200/voice.js'
 import {amount} from './sweep.js'
 import {FilterRack} from './4pole/filter.js'
-import {upgrade,Vocoder,sectionsFor} from './addons.js'
+import {Vocalist} from './vocalist/engine.js'
+import {upgrade,sectionsFor} from './addons.js'
 import {BassVoice,defaults} from './303/voice.js'
 import {Juno106,manual} from './106/synth.js'
 import {Rhythm} from './909/sound.js'
@@ -188,7 +189,7 @@ export class Studio {
   this.sr=sr;this.kit=kit||makeKit(sr);this.pos=0;this.run=false;this.region=-1;this.preview=null;this.serial=0
   this.disco=new SPVoice(sr)
   this.sweep=new FilterRack(sr)
-  this.vocoder=new Vocoder(sr)
+  this.vocoder=new Vocalist(sr)
   this.gain=new Float64Array(5);this.target=new Float64Array(5)
   this.vp=new Float64Array(4);this.vf=new Float64Array(4);this.vs=new Float64Array(4)
   this.ch=new Float32Array(Math.ceil(sr*.05));this.echoL=new Float32Array(sr);this.echoR=new Float32Array(sr)
@@ -215,6 +216,7 @@ export class Studio {
   if(m.audio)this.audio=m.audio
   if(m.voice)this.vox=m.voice
   if(m.seek!==undefined)this.seek(m.seek)
+  if(m.vocalKeys)this.vocoder.play(m.vocalKeys)
   if(m.pole)this.sweep.pole.event(m.pole)
  }
  // Monitor input is deliberately outside the transport. Playing a note can
@@ -409,7 +411,7 @@ export class Studio {
    if(sweep.wet&&route==='sample'){sweep.process(left,right);left=sweep.left;right=sweep.right}
    let drums=this.rhythm.sample()*G[1]*.83,drumsR=drums
    if(sweep.wet&&route==='drums'){sweep.process(drums,drums);drums=sweep.left;drumsR=sweep.right}
-   let vocals=0
+   let vocals=0,vocalR=0
    if(G[4]>1e-14&&this.vox){
     const t=this.pos/16-this.cell,cut=this.voCut
     const u=cut?t-cut.at+cut.from:t
@@ -422,9 +424,9 @@ export class Studio {
      edge=cut.gain*Math.max(0,Math.min(1,attack,release))
     }else edge=Math.min(1,Math.min(this.fadeVIn?t:1,this.fadeVOut?1-t:1)*16/(delta*sr*.002))
     vocals=this.vocoder.run(x*edge)*G[4]*1.04
-   }
-   let vocalR=vocals
-   if(sweep.wet&&route==='vocal'){sweep.process(vocals,vocals);vocals=sweep.left;vocalR=sweep.right}
+    vocalR=this.vocoder.right*G[4]*1.04
+   }else if(!this.vocoder.idle)this.vocoder.resetGap()
+   if(sweep.wet&&route==='vocal'){sweep.process(vocals,vocalR);vocals=sweep.left;vocalR=sweep.right}
    this.duck*=this.pumpRel
    if((this.frame&15)===0){
     if(this.classic){

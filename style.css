@@ -765,3 +765,13 @@ body:has(#hardware[open]){overflow:hidden}
 
 #filterStrip button i{position:absolute;top:3px;width:5%;min-width:1px;height:7px;pointer-events:none;background:#d9a64a75}
 #filterStrip.poleActive button i{background:#ffbf61;box-shadow:0 0 3px #ffbf6140}
+
+#hardware:has(#hwVocalist[aria-pressed=true]){background:radial-gradient(ellipse at 42% 34%,#4a464d,#2e2c30 62%,#19191b)}
+#hardwareNav #hwVocalist[aria-pressed=true]{background:#4b343f}
+#editor .vHead .picker{margin-left:0}
+#editor .vHead .picker:last-child,#editor .vHead small{margin-left:auto}
+@media(min-width:1186px) and (max-width:1330px){#hardwareNav{gap:6px}#hardwareNav .modes button{padding-inline:7px}}
+@media(max-width:1065px){#hardwareNav{display:flex;gap:6px}}
+@media(max-width:630px){#hardwareNav .modes{order:-1;width:100%;justify-content:center;gap:2px}#hardwareNav .modes button{font-size:.75rem;padding-inline:6px}}
+@media(max-width:400px){#hardwareNav .modes button{font-size:.73rem;padding-inline:3px}#hardwareNav .modes{gap:1px;padding:2px}}
+@container(max-width:510px){.panelTitle:has(#vImport){flex-wrap:wrap;gap:7px}.panelTitle:has(#vImport) .tools{flex-wrap:wrap;gap:6px}.panelTitle:has(#vImport) .btn{font-size:.77rem;padding-inline:7px}}
