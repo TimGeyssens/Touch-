@@ -1,5 +1,5 @@
 import {active as spActive,position as spPosition} from './1200/voice.js'
-import {drumHit,notesAt,sliceAt} from './music.js'
+import {drumHit,notesAt,sliceAt,library} from './music.js'
 export const $=(q,root=document)=>root.querySelector(q),all=(q,root=document)=>Array.from(root.querySelectorAll(q))
 export const clamp=(n,min,max)=>Math.max(min,Math.min(max,n))
 export const pad=n=>String(n).padStart(2,'0')
@@ -55,6 +55,23 @@ export function icon(name){
 }
 export function fillIcons(){all('i[data-i]').forEach(i=>i.innerHTML=icon(i.dataset.i))}
 export const picker=(id,options,value,label)=>'<label class="picker"><select id="'+id+'" aria-label="'+label+'">'+options.map(o=>'<option value="'+textSafe(o[0])+'" '+(o[0]==value?'selected':'')+'>'+textSafe(o[1])+'</option>').join('')+'</select><i>'+icon('down')+'</i></label>'
+// Both the compact sampler and the SP-1200 use this menu. An archived
+// loop can still play in its own project, but is never a selectable preset.
+export function fillSamples(select,m){
+ const {id,name}=m
+ if(select.dataset.source===id&&select.value===id&&
+   (id!=='custom'||select.selectedOptions[0]?.textContent===name))return
+ const options=library.map(item=>new Option(item.name,item.id))
+ if(id==='custom')options.unshift(new Option(name,id))
+ else if(!library.some(item=>item.id===id)){
+  const current=new Option('Projectsample',id)
+  current.hidden=current.disabled=true
+  options.unshift(current)
+ }
+ select.replaceChildren(...options)
+ select.value=id
+ select.dataset.source=id
+}
 export function sized(canvas){
  const {width:w,height:h}=canvas.getBoundingClientRect()
  const dpr=Math.max(1,Math.min(2,window.devicePixelRatio))

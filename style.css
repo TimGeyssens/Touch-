@@ -240,6 +240,8 @@ dialog::backdrop{background:#09090ac9;backdrop-filter:blur(4px)}
 #recMsg:empty,#bounceStatus:empty{display:none}
 #recMsg{font-size:.88rem;color:#ffc288}
 #capture.recording{background:#ff7268;color:#161616}
+/* Loading browser saves may extend the list. Keep the buttons above it in place. */
+#dialog:has(#savedList){margin-block-start:max(5dvh,50dvh - 330px);max-height:min(90dvh,660px)}
 .projectList{display:grid;gap:6px}
 .projectList button{padding:12px;white-space:normal;text-align:left;background:#30302f;border-radius:8px;justify-content:flex-start;overflow-wrap:anywhere}
 .projectList button:hover{background:#3d3c3a}

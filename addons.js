@@ -1,4 +1,4 @@
-export const voiceLibrary=[{id:'tonight',name:'Lady · Synth',bars:8},{id:'radio',name:'Feel the Groove',bars:4},{id:'ladyline',name:'Modjo · Lady',bars:2,phrase:true},{id:'ladyhook',name:'Modjo · Echo’s',bars:4},{id:'feelvox',name:'I Feel For You · Hook',bars:8},{id:'prontovox',name:'Jocelyn Brown · Pronto',bars:8}]
+export const voiceLibrary=[{id:'tonight',name:'Lady · Synth',bars:8},{id:'radio',name:'Feel the Groove',bars:4},{id:'ladyline',name:'Modjo · Lady',bars:2,phrase:true},{id:'ladyhook',name:'Modjo · Echo’s',bars:4},{id:'feelvox',name:'I Feel For You · Hook',bars:8},{id:'prontovox',name:'Jocelyn Brown · Pronto',bars:8},{id:'zottegemblues',name:'Miele · Zottegem blues',bars:8,phrase:true}]
 export function upgrade(s){
  const old=s.bars.length
  while(s.bars.length<112)s.bars.push(structuredClone(s.bars[s.bars.length%old]))

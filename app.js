@@ -1,8 +1,8 @@
+import {zottegem,shortDust,isDust,upgradeDust,placeHook,hasTakes,takeBars,takeOffset,hooksFor} from './zottegem.js'
 import {mount1200} from './1200/panel.js'
-import {spDemo} from './1200/demo.js'
+import {spDemo as pronto} from './1200/demo.js'
 import {active as spActive,hasSteps,putSteps,copySample,pasteSample,position as spPosition,label as spLabel,strike} from './1200/voice.js'
 import {filterHead,strip,range,showFilter,filterFrame} from './filter-ui.js'
-import {pronto} from './pronto.js'
 import {sinclar} from './sinclar.js'
 import {lady} from './lady.js'
 import {sectionsFor,voiceLibrary} from './addons.js'
@@ -11,12 +11,12 @@ import {mount106} from './106/panel.js'
 import {mount909} from './909/panel.js'
 import {Rhythm} from './909/sound.js'
 import {makeKit,notesAt,expandProject,barPattern,writeBar,sliceAt,initial,initSample,order,library,songSteps,voices,note,chords} from './music.js'
-import {voiceWave,$,all,textSafe,clamp,pretty,pad,icon,fillIcons,picker,colors,names,symbols,paintWave,drawClips,dial,knob} from './view.js'
+import {voiceWave,$,all,textSafe,clamp,pretty,pad,icon,fillIcons,picker,fillSamples,colors,names,symbols,paintWave,drawClips,dial,knob} from './view.js'
 import {recordMic,loadAudio,preset,context,ready,post,storage,hear,stopPreview,modal,closeModal,youtube,trim} from './media.js'
 
 fillIcons()
-const projectLinks=new Map([['#sp-1200',spDemo],['#pronto-amore',pronto],['#pronto-filter',pronto],['#i-feel-for-you',sinclar],['#lady-vocal',lady]])
-let s=(projectLinks.get(location.hash)||lady)(),voice,source,selected=0,region=-1,repeat=true,run=false,pos=0,starting=false,loadTag=0
+const projectLinks=new Map([['#den-dust',zottegem],['#den-dust-acid',zottegem],['#den-dust-kort',shortDust],['#sp-1200',pronto],['#pronto-amore',pronto],['#pronto-filter',pronto],['#i-feel-for-you',sinclar],['#lady-vocal',lady]])
+let s=(projectLinks.get(location.hash)||lady)(),voice,source,selected=isDust(s)?1:0,region=-1,repeat=true,run=false,pos=0,starting=false,loadTag=0
 let undo=[],redo=[],lastEdit=0,lastKey='',toastTimer,tLast=0,meters=[0,0]
 const editor=$('#editor'),dialog=$('#dialog'),defaultState=initial()
 const fxs={filter:'Filter',res:'Resonance',pump:'Sidechain',drive:'Drive',delay:'Delay',verb:'Reverb'}
@@ -40,13 +40,14 @@ let clipboards=[],sliceScope='loop',beat=false,tapIndex=-1,importVoice=false,phr
 const hw=$('#hardware'),surface=$('#surface').attachShadow({mode:'open'})
 let panel=null
 const full=()=>selected===0&&sliceScope==='loop'
-const cueBar=()=>full()?0:selected===4&&phrase?Math.max(0,Math.min(bar-s.bars[bar].vocal.part,count()-s.vocal.bars)):bar
+const voiceOffset=()=>takeOffset(s.vocal,s.bars[bar].vocal.part)
+const cueBar=()=>full()?0:selected===4&&phrase?Math.max(0,Math.min(bar-s.bars[bar].vocal.part+voiceOffset(),count()-takeBars(s.vocal))):bar
 const cueStart=()=>cueBar()*16
 const count=()=>s.span*16
 const clampBar=n=>clamp(n,0,count()-1)
 const currentBar=()=>clampBar(Math.floor(pos/16))
 const startPos=()=>region<0?0:(sectionsFor(s)[region]?.start||0)*16
-const monitor=()=>!cue?null:selected===5?{mix:true,bar,bars:range(s,bar)}:{lane:selected,bar:cueBar(),phrase:selected===4&&phrase,full:full(),beat:selected===0&&beat,vocalLoop:selected===4&&phrase?s.vocal.bars:1}
+const monitor=()=>!cue?null:selected===5?{mix:true,bar,bars:range(s,bar)}:{lane:selected,bar:cueBar(),phrase:selected===4&&phrase,full:full(),beat:selected===0&&beat,vocalLoop:selected===4&&phrase?takeBars(s.vocal):1,takeOffset:selected===4&&phrase?voiceOffset():0}
 const auditionLabel=()=>cue?'Stop solo':'Solo maat'
 function restore(from,to){
  if(!from.length)return
@@ -167,9 +168,15 @@ function renderSections(){
  $('#jumpBox').innerHTML=picker('jump',[['-1','Ga naar…'],...sections.map(p=>[p.start,p.name+' · '+(p.start+1)])],'-1','Ga naar een deel')
  $('#jump').onchange=e=>{if(+e.target.value>=0)jump(+e.target.value);e.target.value='-1'}
  $('#hook').hidden=!s.clips[4].slice(0,count()).some(Boolean)
+ $('#acidCue').hidden=!(s.acidStart>=0&&s.acidStart<count())
 }
 function jump(n,lane=selected){
  endCue();region=-1;seek(n*16,{region});choose(lane,n);hud()
+}
+$('#acidCue').onclick=()=>{
+ if(!(s.acidStart>=0&&s.acidStart<count()))return
+ jump(s.acidStart,3)
+ if(!run)launch(false)
 }
 $('#hook').onclick=()=>{
  const n=s.clips[4].slice(0,count()).findIndex(Boolean)
@@ -179,8 +186,8 @@ $('#hook').onclick=()=>{
 }
 $('#auto').onclick=()=>{
  edit(()=>s.auto=!s.auto);hud();drawClips(s,source)
- if(selected===1||selected===0)renderEditor()
- show(s.auto?'Automatische samplefilters, masterfilter en drumfills aan':'Automatische samplefilters, masterfilter en drumfills uit')
+ if(selected===1||selected===0||selected===3)renderEditor()
+ show(s.auto?'Automatische filters en drumfills aan':'Automatische filters en drumfills uit')
 }
 $('#follow').onclick=()=>{
  const next=!follow
@@ -469,9 +476,11 @@ function sampleReady(m,a,keepPattern=false){
 async function loadFactory(id){
  const tag=++loadTag
  try{
+  const record=library.find(x=>x.id===id)
+  if(!record)return
   const a=await preset(id)
   if(tag!==loadTag)return
-  sampleReady({...initSample(),...library.find(x=>x.id===id)},a)
+  sampleReady({...initSample(),...record},a)
  }catch{show('Sample laden mislukt. Kies een bestand of vernieuw de pagina.',7000)}
 }
 function upload(v=false){importVoice=v===true;stop(false);$('#file').click()}
@@ -484,7 +493,7 @@ async function importData(file,name,v=false){
  try{
   const a=await loadAudio(await file.arrayBuffer())
   if(tag!==loadTag||canceled)return
-  trim(a,name,s.bpm,v?voiceReady:sampleReady,null,v)
+  trim(a,name,s.bpm,v?voiceReady:sampleReady,null,v,isDust(s)&&v)
  }catch{
   if(!canceled){closeModal();show('Geen leesbare audio. Probeer een WAV-, MP3- of M4A-bestand.',6500)}
  }
@@ -503,8 +512,6 @@ document.addEventListener('drop',e=>{
 })
 function showSample(){
  const m=s.sample
- const opts=library.map(x=>[x.id,x.name])
- if(m.id==='custom')opts.unshift(['custom',m.name])
  const chunks=order().map((i)=>'<button class="piece" draggable="true" data-piece="'+i+'" title="Beluister slice '+(i+1)+'" aria-label="Beluister slice '+(i+1)+'"><b>'+(i+1)+'</b></button>').join('')
  const local=sliceScope==='bar'
  const curve=s.bars[bar].sampleFilter?.slice()||[100,100]
@@ -531,8 +538,8 @@ function showSample(){
  editor.innerHTML=heading('Disco Sampler'+(spActive(m)?'<small class="spTag">SP-1200</small>':''),'<button class="btn" id="upload">'+icon('upload')+' Import</button><button class="btn yt" id="youtube">'+icon('yt')+' YouTube</button><button class="icon" id="large" title="Sampler vergroten of verkleinen" aria-label="Sampler vergroten of verkleinen">'+icon(document.body.classList.contains('large')?'shrink':'expand')+'</button>')+`
  <div class="sampler">
   <div class="sampleTop">
-   <div class="sampleInfo">${cover()}<div class="sampleText">${picker('sound',opts,m.id,'Kies sample')}
-    <div class="meta">${m.id==='custom'?'Eigen audio':['soleil','chic'].includes(m.id)?'126 BPM <b>·</b> B♭ min':m.id==='elysees'?'130 BPM <b>·</b> E♭ min':m.id==='tenente'?'124 BPM <b>·</b> A9':'124 BPM'} <b>·</b> ${m.bars} ${m.bars===1?'bar':'bars'}</div></div>
+   <div class="sampleInfo">${cover()}<div class="sampleText">${picker('sound',[],m.id,'Kies sample')}
+    <div class="meta">${m.id==='custom'?'Eigen audio':['soleil','chic'].includes(m.id)?'126 BPM <b>·</b> B♭ min':m.id==='elysees'?'130 BPM <b>·</b> E♭ min':m.id==='tenente'?'124 BPM <b>·</b> A9':m.id==='discoshy'?'120 BPM':'124 BPM'} <b>·</b> ${m.bars} ${m.bars===1?'bar':'bars'}</div></div>
    </div>
    <div class="line sampleTools">
     ${picker('pitch',pitch,m.pitch,'Pitch in halve tonen')}
@@ -557,6 +564,7 @@ function showSample(){
   ${filterControls}
   <div class="tip">${tapIndex>=0?'Vul vak '+(tapIndex+1)+' van '+orderNow.length+' via de golfvorm of de toetsen 1–8.':'Klik op de golfvorm of druk op 1–8 om te luisteren. Sleep een fragment naar een vak of kies Inspelen.'}</div>
  </div>`
+ fillSamples($('#sound'),m)
  paintWave($('#wave'),source,0,1,false,true)
  if(local){
   const outputs=all('.sampleFilter output',editor)
@@ -707,6 +715,45 @@ function rowKeys(arr,name,type=''){
 function machineTitle(label){
  return heading(label,'<button class="btn" id="resetInst" title="Herstel deze maat">'+icon('undo')+' Reset</button><button class="btn" id="clearInst" title="Wis alleen deze maat">'+icon('trash')+' Wis</button>')
 }
+function acidMovement(){
+ const controls=['Begin','Einde'].map(label=>
+  '<label>'+label+'<input type="range" min="-50" max="50" class="fader" aria-label="Cutoff '+label.toLowerCase()+' maat '+(bar+1)+'"><output></output></label>'
+ ).join('')
+ return '<div class="sampleFilter acidMotion"><strong title="Verschil met de Cutoff-knop, in punten">'+(s.auto?'Cutoff · maat '+(bar+1):'Auto FX uit')+'</strong>'+controls+
+  '<button class="bare" id="flatAcid" title="Volg in deze maat alleen de Cutoff-knop">Vlak</button></div>'
+}
+function bindAcidMovement(m){
+ const row=$('.acidMotion',editor)
+ all('input',row).forEach((el,i)=>{
+  const paint=value=>{
+   const label=(value>0?'+':'')+value
+   el.value=value
+   el.title=label+' t.o.v. Cutoff'
+   el.setAttribute('aria-valuetext',el.title)
+   el.style.setProperty('--pct',(value+50)+'%')
+   $('output',el.parentElement).value=label
+  }
+  paint(m.motion?.[i]??0)
+  el.oninput=()=>{
+   pin()
+   const value=+el.value
+   edit(()=>{
+    m.motion??=[0,0]
+    m.motion[i]=value
+    s.bars[bar].acid.motion=m.motion.slice()
+    if(!s.auto){
+     s.auto=true;toggle($('#auto'),true)
+     $('strong',row).textContent='Cutoff · maat '+(bar+1)
+     drawClips(s,source);show('Auto FX aan voor de TB-303',1500)
+    }
+   },'acidMotion-'+bar+'-'+i)
+   paint(value)
+  }
+ })
+ $('#flatAcid').onclick=()=>{
+  pin();edit(()=>delete s.bars[bar].acid.motion);redrawBar()
+ }
+}
 let acidStep=0
 function showMachine(){
  const drums=selected===1,juno=selected===2,group=['','drums','juno','acid'][selected]
@@ -729,6 +776,7 @@ function showMachine(){
   const opts=m.pitch.map((n,k)=>'<button data-k="'+k+'" class="step pitch '+(k===acidStep?'focusStep':'')+'" data-v="'+(n==null?0:1)+'" aria-label="Toon stap '+(k+1)+'">'+(n===null?'–':note(m.root+n))+'</button>')
   content='<div class="acidLine"><strong>Stap '+pad(acidStep+1)+'</strong>'+picker('notePitch',pitchOpts,m.pitch[acidStep]??'rest','Toonhoogte')+'<strong class="rootLabel">Grondtoon</strong>'+picker('acidRoot',rootOpts,m.root,'Grondtoon maat '+(bar+1))+'</div>'+
    '<div class="pattern acid">'+gridRow('Note',opts)+gridRow('Accent',rowKeys(m.accent,'Accent','accent'))+gridRow('Slide',rowKeys(m.slide,'Slide','slide'))+'</div>'+
+   (s.acidStart!=null||m.motion?acidMovement():'')+
    '<div class="instRack" title="Klank voor alle maten">'+rack(group,{cutoff:'Cutoff',res:'Resonance',env:'Env mod',decay:'Decay'})+'</div>'
  }
  const scroll=$('.pattern',editor)?.scrollLeft||0
@@ -764,6 +812,7 @@ function showMachine(){
  }
  if(juno)$('#chord').onchange=e=>{m.chord=e.target.value;savePattern(true)}
  if(group==='acid'){
+  if($('.acidMotion',editor))bindAcidMovement(m)
   $('#notePitch').onchange=e=>{
    m.pitch[acidStep]=e.target.value==='rest'?null:+e.target.value
    savePattern(true)
@@ -825,24 +874,23 @@ async function openProject(item){
   const tag=++loadTag
   stop()
   try{
-   const next=expandProject(item.state)
+   const next=upgradeDust(expandProject(item.state))
    const [nextSource,nextVoice]=await Promise.all([item.audio||preset(next.sample.id),item.voice||preset(next.vocal.id).then(a=>a[0])])
    if(tag!==loadTag)return
    edit(()=>{s=next;source=nextSource;voice=nextVoice;voiceWave(voice);tapIndex=-1})
    bar=0;picked=false;follow=false;clipboards=[];sliceScope='loop';tool(false)
-   post({audio:source,voice,region:-1});region=-1;seek(0);selected=0;refresh()
+   post({audio:source,voice,region:-1});region=-1;seek(0);selected=isDust(s)?1:0;refresh();reveal(0)
    if(dialog.open)closeModal()
    return true
   }catch{show('Dit project kon niet worden geopend.')}
  }
 $('#project').onclick=async()=>{
- modal('Projecten',`<div class="projectList"><button id="pronto">${icon('disc')} Pronto, Amore <small>124 BPM</small></button><button id="spProject">${icon('disc')} Pronto, Amore · SP-1200 <small>Sampler</small></button><button id="lady">${icon('disc')} Lady (Hear Me Tonight) <small>Remake</small></button><button id="sinclar">${icon('disc')} Bob Sinclar – I Feel For You <small>Remake</small></button><button id="demo">${icon('disc')} Minuit Express <small>Demo</small></button><button id="blank">${icon('plusBox')} Nieuwe track</button><button id="saveCopy">${icon('save')} Opslaan als…</button></div><h3>In deze browser</h3><div id="savedList" class="projectList"><p>Projecten laden…</p></div><p class="small">Je kunt de laatste wissel terugdraaien met Ongedaan maken.</p>`)
+ modal('Projecten',`<div class="projectList"><button id="dustProject">${icon('disc')} Den Dust · Zottegem <small>Acid mix · 3:44</small></button><button id="pronto">${icon('disc')} Pronto, Amore <small>SP-1200</small></button><button id="lady">${icon('disc')} Lady (Hear Me Tonight) <small>Remake</small></button><button id="sinclar">${icon('disc')} Bob Sinclar – I Feel For You <small>Remake</small></button><button id="blank">${icon('plusBox')} Nieuwe track</button><button id="saveCopy">${icon('save')} Opslaan als…</button></div><h3>In deze browser</h3><div id="savedList" class="projectList"><p>Projecten laden…</p></div><p class="small">Je kunt de laatste wissel terugdraaien met Ongedaan maken.</p>`)
+ $('#dustProject').onclick=()=>openProject({state:zottegem()})
  $('#blank').onclick=()=>openProject({state:initial(true)})
  $('#pronto').onclick=()=>openProject({state:pronto()})
- $('#spProject').onclick=async()=>{if(await openProject({state:spDemo()}))openSPDemo()}
  $('#lady').onclick=()=>openProject({state:lady()})
  $('#sinclar').onclick=()=>openProject({state:sinclar()})
- $('#demo').onclick=()=>openProject({state:initial()})
  $('#saveCopy').onclick=saveAs
  const box=$('#savedList')
  try{
@@ -889,6 +937,7 @@ $('#export').onclick=()=>{
  }
 }
 $('#help').onclick=()=>modal('Touché · French Touch Studio',`
+ <p><b>Den Dust · Zottegem</b> · De TR-909 speelt de drums, de Juno-106 de akkoorden en de TB-303 de bas. Kies een maat en klik op Solo maat of Geavanceerd. In de lange versie hoor je Miele op maat 17, 53, 81 en 97. Met Vanaf acid spring je naar de TB-303-solo op maat 65. Filter FX regelt Disco Shy van Gianni Riso.</p>
  <p><b>Spatie</b> speelt of pauzeert. <b>Esc</b> stopt. Klik op een maatnummer om te springen. Klik op een sectienaam om dat deel te herhalen. Klik opnieuw voor de hele track.</p>
  <p><b>Arrangement</b> · Elk blok is één maat. Kies een blok of gebruik de pijltjestoetsen. Met Volg loopt de editor mee tijdens het afspelen. Kies Aan/uit om blokken aan of uit te tekenen. Je kunt ook Shift ingedrukt houden en klikken.</p>
  <p><b>Solo maat</b> · Druk op L om één maat van het gekozen instrument te herhalen, ook als het spoor gedempt is of de maat uitstaat. Wissel van maat of spoor tijdens het luisteren. Stop solo brengt je terug naar de mix. M dempt het spoor in de mix. S zet het hele spoor solo.</p>
@@ -904,12 +953,13 @@ $('#help').onclick=()=>modal('Touché · French Touch Studio',`
  <p><b>Kick Punch</b> · Geef de basdrum meer gewicht met de schuif op de TR-909. In Geavanceerd vind je dezelfde instelling bij BD Punch. Ze geldt voor de hele track.</p>
  <p><b>Filter FX</b> · Klik in het gele spoor onder Vocal. Kies de lengte en teken een curve of klik op een preset. Boven het midden verdwijnt het laag (HP), eronder het hoog (LP). De middenlijn laat het geluid door. Houd Alt ingedrukt om naar het midden terug te keren. Kies met de pijltjes links en rechts de tel en pas die met omhoog en omlaag aan.</p>
  <p><b>Luister lus</b> · Herhaal je selectie in de mix. Met Vanaf hier hoor je ook wat erna komt. De aan-uitknop van Filter FX werkt onafhankelijk van Auto FX en Master FX. Het doel en de resonantie gelden voor het hele filterspoor.</p>
+ <p><b>TB-303 · Cutoff per maat</b> · Begin en Einde geven aan hoeveel punten de filter afwijkt van de Cutoff-knop. Met Vlak volg je de knop. Schakel Auto FX uit om de filterbewegingen tijdelijk over te slaan.</p>
  <p><b>Filter per maat</b> · Kies een maat in de Disco Sampler. Stel met Begin en Einde in hoe ver de filter opengaat. Alleen de sample verandert. De volledige loop hoor je zonder deze filter. Zet Auto FX aan om de bewegingen te horen in de mix.</p>
  <p><b>Effecten</b> · Sleep een knop omhoog. Houd Shift ingedrukt voor precisie. Dubbelklik om te herstellen. Filter, resonantie en sidechain werken op de melodische sporen. Drive werkt op de mix.</p>
  <p><b>Opslaan</b> · Gebruik het diskette-icoon om lokaal op te slaan. Je vindt de projecten onder de tracknaam. Export maakt een WAV-bestand.</p>
  <p class="small"><b>Pronto, Amore</b> · De acht gitaarslices komen uit <a href="https://pinodangio.bandcamp.com/track/perdoni-tenente" target="_blank" rel="noopener noreferrer">Perdoni tenente van Pino D’Angiò</a> (vanaf 3:24). De zang is geïsoleerd uit de <a href="https://music.apple.com/gb/song/loves-gonna-get-you/285603403" target="_blank" rel="noopener noreferrer">albumversie van Love’s Gonna Get You van Jocelyn Brown</a>. Je hoort de eerste zin in maat 9. De fragmenten 2 en 3 vormen samen de uithaal.</p>
  <p class="small"><b>Bob Sinclar – I Feel For You</b> · Eigen opbouw met korte zangfragmenten en een discoriff van twee tellen uit de <a href="https://music.apple.com/us/song/1846393119" target="_blank" rel="noopener noreferrer">Original Edit</a> en de albumversie. De riff is aangevuld met gitaar, toetsen, blazers en percussie. De coupletten zijn instrumentaal.</p>
- <p class="small">De instrumenten zijn digitale interpretaties van de Roland TR-909, Juno-106 en TB-303. De demo Lady gebruikt drie gitaarfragmenten uit <a href="https://www.youtube.com/watch?v=f5-9N0DEfmM" target="_blank" rel="noopener noreferrer">Soup for One van Chic</a> en de volledige titelzin uit Lady van Modjo. De audio is geknipt uit de <a href="https://backtooriginal.wordpress.com/2010/12/16/modjo-chic/" target="_blank" rel="noopener noreferrer">bronopnamen op Back to Original</a>. De vocoder staat voor deze opname standaard uit. De overige discoloops zijn gearrangeerd met TimGM6mb en FluidSynth.</p>`)
+ <p class="small">De instrumenten zijn digitale interpretaties van de Roland TR-909, Juno-106 en TB-303. Lady gebruikt drie gitaarfragmenten uit <a href="https://www.youtube.com/watch?v=f5-9N0DEfmM" target="_blank" rel="noopener noreferrer">Soup for One van Chic</a> en de volledige titelzin uit Lady van Modjo. De audio is geknipt uit de <a href="https://backtooriginal.wordpress.com/2010/12/16/modjo-chic/" target="_blank" rel="noopener noreferrer">bronopnamen op Back to Original</a>. De vocoder staat voor deze opname standaard uit.</p>`)
 document.addEventListener('keydown',e=>{
  if(dialog.open)return
  if(hw.open)return hardwareKey(e)
@@ -924,7 +974,7 @@ document.addEventListener('keydown',e=>{
  }
  if(e.ctrlKey||e.metaKey){
   if(!window.getSelection().toString()&&e.code==='KeyC'){e.preventDefault();$('#copyBar')?.click()}
-  if(e.code==='KeyV'&&!$('#pasteBar')?.disabled){e.preventDefault();$('#pasteBar')?.click()}
+  if(e.code==='KeyV'&&$('#pasteBar')&&!$('#pasteBar').disabled){e.preventDefault();$('#pasteBar')?.click()}
   if(e.code==='KeyZ'){e.preventDefault();$(e.shiftKey?'#redo':'#undo').click()}
   if(e.code==='KeyS'){e.preventDefault();saveAs()}
  }else if(selected===0&&/^[1-8]$/.test(e.key)&&!e.repeat)playPiece(+e.key-1)
@@ -939,7 +989,7 @@ function frame(){
  if(beatLeds.dataset.beat!==beat)beatLeds.dataset.beat=beat
  if(hw.open)panel?.tick(run&&bar===cell?step%16:-1,false,run&&bar===cell?out%16:-1)
  if(selected===5)filterFrame(out,bar,range(s,bar),run)
- if(selected===4)all('.vpart').forEach((el,i)=>el.classList.toggle('now',run&&(cue||s.clips[4][cell])&&i===(cue&&phrase?cell-cueBar():s.bars[cell].vocal.part)))
+ if(selected===4)all('.vpart').forEach((el,i)=>el.classList.toggle('now',run&&(cue||s.clips[4][cell])&&i===(cue&&phrase?cell-cueBar()+voiceOffset():s.bars[cell].vocal.part)))
  $('#playhead').style.left=out/songSteps(s)*100+'%'
  $('#clock').textContent=pretty(out*15/s.bpm)
  $('.meterTime').textContent=pad(cell+1)+'.'+(1+Math.floor(step/4)%4)
@@ -984,6 +1034,7 @@ async function openProjectLink(event){
   const next=projectLinks.get(hash)()
   if(!await openProject({state:next})||hash!==location.hash)return
  }
+ if(hash==='#den-dust-acid')return jump(s.acidStart,3)
  if(hash==='#sp-1200')return openSPDemo()
  if(hash==='#pronto-filter'){
   if(hw.open)hw.close()
@@ -1002,8 +1053,10 @@ async function openProjectLink(event){
 window.addEventListener('hashchange',openProjectLink)
 openProjectLink()
 async function boot(){
+ const startProject=s
  try{
   const [a,v]=await Promise.all([preset(s.sample.id),preset(s.vocal.id)])
+  if(s!==startProject)return
   source??=a;voice??=v[0];voiceWave(voice)
   for(const i of [...undo,...redo]){i.source??=a;i.voice??=voice}
   refresh();if(hw.open){hardwareStatus();panel?.sync()}
@@ -1056,7 +1109,7 @@ function openHardware(){
   read:()=>s,bar:()=>bar,pattern:()=>barPattern(s,selected,bar),
   change(fn,key){edit(()=>fn(s,bar),key);refreshCell(selected,bar);hardwareStatus();$('#bpm').value=s.bpm},
   solo(){if(cue)endCue();else return launch(true)},playing:()=>!!cue,run:()=>run,
-  library,source:()=>source,tempo,save:saveAs,upload:()=>upload(false),load:loadFactory,
+  source:()=>source,tempo,save:saveAs,upload:()=>upload(false),load:loadFactory,
   trim(){if(source){stop(false);trim(source,s.sample.name,s.bpm,(m,a)=>sampleReady(m,a,true),s.sample)}},
   beat:()=>beat,guide(){beat=!beat;if(cue)post({preview:monitor()})},
   phase:()=>run?(pos+clamp(performance.now()-tLast,0,45)*s.bpm/15000)%16:0,
@@ -1128,35 +1181,45 @@ function voiceReady(m,a,keepPattern=false){
  const next=a[0]===a[1]?a[0]:a[0].map((x,i)=>(x+a[1][i])*.5)
  edit(()=>{
   voice=next;voiceWave(voice)
-  const same=keepPattern&&s.vocal.bars===m.bars
+  const same=keepPattern&&s.vocal.bars===m.bars&&hasTakes(s.vocal)===hasTakes(m)
   s.vocal={...s.vocal,id:m.id,name:m.name,bars:m.bars,phrase:!!m.phrase}
   if(same)return
+  if(isDust(s)){
+   s.vocal.phrase=true
+   placeHook(s)
+   clipboards[4]=null
+   return
+  }
   s.bars.forEach((b,i)=>b.vocal.part=(i-bar+m.bars*112)%m.bars)
   const blank=!s.clips[4].slice(0,count()).some(Boolean)
   if(blank||m.id==='custom')s.clips[4].fill(1,bar,Math.min(count(),bar+m.bars))
   clipboards[4]=null
  })
- post({voice});choose(4,bar);timeline()
+ post({voice})
+ choose(4,isDust(s)&&!keepPattern?hooksFor(s)[0]:bar)
+ timeline()
 }
 function showVoice(){
  const v=s.vocal,p=s.bars[bar].vocal
  const options=voiceLibrary.map(x=>[x.id,x.name])
  if(v.id==='custom')options.unshift(['custom',v.name])
- const tags=v.id==='prontovox'?['Hele zin','Uithaal · begin','Uithaal · einde','Dubbele inzet','Antwoord met echo','Opmaat','Radiofilter','Korte uithaal']:null
+ const tags=hasTakes(v)?order().map(i=>'Take '+(i<4?1:2)+' · maat '+(i%4+1)):v.id==='prontovox'?['Hele zin','Uithaal · begin','Uithaal · einde','Dubbele inzet','Antwoord met echo','Opmaat','Radiofilter','Korte uithaal']:null
  const keys=Array.from({length:37},(_,i)=>[i+41,note(i+41)])
  editor.innerHTML=heading('Vocal','<button class="btn" id="mic">'+icon('mic')+' Opnemen</button><button class="btn" id="vImport">'+icon('upload')+' Import</button>')+`
  <div class="vocal machine">
  <div class="line voiceTop">${picker('voiceSource',options,v.id,'Zang kiezen')}<button class="icon" title="Zang knippen" id="vTrim" aria-label="Zang knippen">${icon('scissors')}</button><button class="btn" id="vocalCue"></button></div>
+ ${isDust(s)?'<div class="line voiceTop">'+hooksFor(s).filter(n=>n<count()).map((n,i)=>'<button class="btn" data-chorus="'+n+'">'+icon('play')+' Refrein '+(i+1)+' · maat '+(n+1)+'</button>').join('')+'</div>':''}
  <div class="vWave">${order().slice(0,v.bars).map(i=>'<button class="vpart" '+(tags?'title="'+tags[i]+'" ':'')+'aria-label="Zangfragment '+(i+1)+(tags?' · '+tags[i]:'')+'" aria-pressed="'+(i===p.part)+'"><canvas></canvas><b>'+(i+1)+'</b></button>').join('')}</div>
- <div class="tip">Kies een zangfragment voor maat ${bar+1}. ${v.id==='custom'?'Eigen opname':v.phrase?'Speel zang laat de hele zin horen':v.id==='ladyhook'?'Modjo · echo’s':v.id==='feelvox'?'I Feel For You · hook en antwoord':tags?'Jocelyn Brown · '+tags[p.part]:'Synthetische stem'} · ${v.bars} ${v.bars===1?'maat':'maten'}</div>
+ <div class="tip">Kies een zangfragment voor maat ${bar+1}. ${hasTakes(v)?'Take '+(p.part<4?1:2)+' van Miele · Speel zang laat deze take apart horen':v.id==='custom'?'Eigen opname':v.phrase?'Speel zang laat de hele zin horen':v.id==='ladyhook'?'Modjo · echo’s':v.id==='feelvox'?'I Feel For You · hook en antwoord':tags?'Jocelyn Brown · '+tags[p.part]:'Synthetische stem'} · ${takeBars(v)} ${takeBars(v)===1?'maat':'maten'}</div>
  <div class="line vHead"><button id="vPower" class="bare" aria-pressed="${v.on}"><span class="switch"></span>Vocoder</button><small>16 banden</small>${picker('vMode',[['lead','Melodie'],['octave','Melodie + octaaf'],['chord','Juno · '+s.bars[bar].juno.chord]],v.mode,'Bron van de vocoder')}</div>
  ${v.mode==='chord'?'<div class="tip">De vocoder volgt het akkoord van de Juno-106, ook als je de Juno dempt.</div>':'<div class="vNotes">'+p.notes.map((n,k)=>picker('vNote'+k,keys,n,'Vocoder noot '+(k+1))).join('')+'</div>'}
  <div class="instRack">${rack('vocal',{blend:'Mix',release:'Release',air:'Air',spread:'Spread'})}</div>
  </div>`
  paintVoice()
+ all('[data-chorus]',editor).forEach(btn=>btn.onclick=()=>{jump(+btn.dataset.chorus,4);if(!run)launch(false)})
  $('#mic').onclick=()=>{stop(false);recordMic(importData)}
  $('#vImport').onclick=()=>upload(true)
- $('#vTrim').onclick=()=>{if(voice){stop(false);trim([voice,voice],v.name,s.bpm,(m,a)=>voiceReady(m,a,true),v,true)}}
+ $('#vTrim').onclick=()=>{if(voice){stop(false);trim([voice,voice],v.name,s.bpm,(m,a)=>voiceReady(m,a,true),v,true,isDust(s))}}
  $('#vocalCue').onclick=()=>{
   if(phrase&&cue){endCue();phrase=false;return}
   phrase=true

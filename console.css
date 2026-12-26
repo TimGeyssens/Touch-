@@ -215,3 +215,21 @@ main .btn:not(.main):not([aria-pressed=true]),main .picker:not(.sampleText *) { 
 @media(prefers-reduced-motion:reduce) {
   #beats { visibility:hidden }
 }
+
+#acidCue { height:30px;font-size:.81rem;gap:7px;padding-inline:10px;color:#a9d2ff;background:#1a2939;border:1px solid #375575 }
+#acidCue svg { width:13px }
+#acidCue:hover { border-color:#77baff }
+.acidMotion { margin-block:15px 0;padding-top:12px;border-top:1px solid #ffffff17;font-size:.875rem;gap:12px }
+.acidMotion strong { font-weight:600 }
+.acidMotion input { height:22px;--fill:#669ad4 }
+.acidMotion output { font: .85rem Mono,monospace;min-width:3ch;color:var(--a) }
+.acidMotion .bare { min-height:28px }
+@media(max-width:600px){
+ #arrHead>.line:has(#acidCue:not([hidden])) {display:grid;grid-template-columns:repeat(4, minmax(0,1fr));width:100%;gap:5px}
+ #arrHead>.line:has(#acidCue:not([hidden])) :is(h1,i[data-i="tracks"]) {display:none}
+ #arrHead>.line:has(#acidCue:not([hidden])) :is(#jumpBox .picker,.length) {width:100%;min-width:0}
+ #arrHead>.line:has(#acidCue:not([hidden])) :is(#hook,#acidCue) {font-size:.77rem;gap:3px;padding:0 3px;white-space:nowrap}
+}
+@media(max-width:425px){
+ #arrHead>.line:has(#acidCue:not([hidden])) {grid-template-columns:repeat(2,minmax(0,1fr))}
+}

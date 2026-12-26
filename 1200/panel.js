@@ -1,4 +1,4 @@
-import {paintWave,textSafe,pad,clamp} from '../view.js'
+import {paintWave,fillSamples,pad,clamp} from '../view.js'
 import {program,editProgram,fresh,active,label,effectiveSteps,putSteps,multi,strike,eventAt,position} from './voice.js'
 
 const bankNames=['Original','Short cuts','Reverse','Multi pitch']
@@ -102,10 +102,7 @@ export function mount1200(root,api){
   if(disposed)return
   const s=api.read(),m=s.sample,p=current(),bank=group(),b=api.bar()
   if(priorBar!==b){priorBar=b;previousStep=-2;recording=false}
-  if($('#sample').value!==m.id||$('#sample').selectedOptions[0]?.textContent!==m.name){
-   $('#sample').innerHTML=[...(m.id==='custom'?[m]:[]),...api.library].map(x=>`<option value="${textSafe(x.id)}">${textSafe(x.name)}</option>`).join('')
-   $('#sample').value=m.id
-  }
+  fillSamples($('#sample'),m)
   $('#tempo').value=s.bpm
   for(const [key,v] of [['volume',s.level[0]],['drive',sp().drive]]){
    const el=$('#'+key)

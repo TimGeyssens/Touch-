@@ -18,12 +18,18 @@ Open [the studio](http://127.0.0.1:8000/) in a desktop browser. Press **Space** 
 
 ## Try Pronto, Amore
 
-1. Open [the SP-1200 demo](http://127.0.0.1:8000/#sp-1200) on your local server, or click the project name and choose **Pronto, Amore · SP-1200**.
-2. The sampler opens at **bar 17**. Press **Solo maat** to loop just the sampler. Play the eight pads with **1–8**. Bank **B** shortens the slices and **C** plays them backwards.
+1. Choose **Pronto, Amore** in the project menu or open [the arrangement](http://127.0.0.1:8000/#pronto-amore). The SP-1200 is active. Its **Bypass** button lets you hear the original loop.
+2. Open [the SP-1200 at bar 17](http://127.0.0.1:8000/#sp-1200). Press **Solo maat** to loop just the sampler. Play the eight pads with **1–8**. Bank **B** shortens the slices and **C** plays them backwards.
 3. Pick a pad, then click a step to place it. Click that step again to clear it. **Speel mix** plays the arrangement from the selected bar.
 4. Return to **Studio** and click the gold **Filter FX** lane. Draw below the centre line to cut highs or above it to cut bass. **Luister lus** repeats the selection with the rest of the mix.
 
-The other projects in the menu include *Lady (Hear Me Tonight)*, *I Feel For You*, *Minuit Express* and the original *Pronto, Amore*. Choose **Nieuwe track** to start with a blank arrangement.
+## Try Den Dust · Zottegem
+
+Open [the 3:44 acid mix](http://127.0.0.1:8000/#den-dust). The 112-bar arrangement runs at 120 BPM. The sampler, TR-909, Juno-106, TB-303 and vocal are independently editable. **Vanaf zang** starts the first of four vocal passages.
+
+Use **Vanaf acid** to hear the 16-bar bass solo, or [open the TB-303 at bar 65](http://127.0.0.1:8000/#den-dust-acid) and press **Space**. With **Auto FX** on, **Begin** and **Einde** set the filter movement relative to the Cutoff knob for each bar. **Vlak** clears that bar’s sweep. The [short mix](http://127.0.0.1:8000/#den-dust-kort) is still available by direct link.
+
+The project menu also includes *Lady (Hear Me Tonight)* and *I Feel For You*. Choose **Nieuwe track** to start with a blank arrangement.
 
 ## Instrument panels
 
@@ -55,9 +61,9 @@ Open [the eight-bar sweep](http://127.0.0.1:8000/#pronto-filter) and press **Lui
 
 The four panels are independent software interpretations of the E-mu SP-1200 and Roland TR-909, Juno-106 and TB-303. The studio uses the Web Audio API. [Live playback](processor.js) and [WAV export](bounce.js) share the same [audio engine](music.js).
 
-*Pronto, Amore* pairs Pino D’Angiò’s *Perdoni tenente* with Jocelyn Brown’s *Love’s Gonna Get You*. The *Lady* demo uses excerpts from Chic’s *Soup for One* and Modjo’s *Lady (Hear Me Tonight)*. The Bob Sinclar demo uses excerpts from *I Feel For You*. Open **?** in the studio for source details. Use audio you have permission to share when publishing a mix.
+*Den Dust* pairs Gianni Riso’s *Disco Shy* with two vocal takes from Miele’s *Zottegem blues*. *Pronto, Amore* pairs Pino D’Angiò’s *Perdoni tenente* with Jocelyn Brown’s *Love’s Gonna Get You*. The *Lady* demo uses excerpts from Chic’s *Soup for One* and Modjo’s *Lady (Hear Me Tonight)*. The Bob Sinclar edit combines a sampled riff from *I Feel For You* with additional instrumentation. Open **?** in the studio for source details. Use audio you have permission to share when publishing a mix.
 
-The [samples](samples/) and [fonts](fonts/) are included locally. Each typeface has a matching Open Font License file.
+The Disco Sampler and SP-1200 share four record-based loops. Older synthetic loops remain in [samples](samples/) so saved sessions can still load them. The [fonts](fonts/) are included locally. Each typeface has a matching Open Font License file.
 
 ## Tests
 

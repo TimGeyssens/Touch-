@@ -1,10 +1,10 @@
 import {pronto} from '../pronto.js'
 import {program,putSteps} from './voice.js'
 
-// Open an independent demo so the original project and local saves stay intact.
+// One arrangement for the project picker and all Pronto links.
+// Bypass on the SP-1200 restores the underlying sampler pattern.
 export function spDemo(){
  const s=pronto()
- s.name='Pronto, Amore · SP-1200'
  s.sample.sp=program()
  const hit=(bar,events)=>{
   const seq=Array(16).fill(-1)

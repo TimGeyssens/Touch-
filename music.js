@@ -6,17 +6,26 @@ import {Juno106,manual} from './106/synth.js'
 import {Rhythm} from './909/sound.js'
 export const voices=['Kick','Snare','Clap','Closed hat','Open hat','Rim','Low tom','Mid tom','High tom','Crash','Ride']
 export const roots=[33,38,31,40]
-export const chords={'B♭m7':[53,56,61,65],'B♭m9':[56,60,61,65],'G♭maj7':[53,58,61,66],'G♭maj9':[53,58,61,68],'E♭m7':[54,58,61,63],'E♭m9':[54,58,61,65],'Fm7':[53,56,60,63],'F7':[53,57,60,63],'F7sus4':[53,58,60,63],'Am9':[55,60,64,71],'D9':[54,60,64,69],'Gmaj7':[54,59,62,67],'Em7':[55,59,62,67],'Fmaj7':[53,57,60,64],'Bm7':[54,57,59,62],'Cmaj7':[55,59,60,64],'Dm9':[53,60,64,69],'E7':[56,59,62,64],'B♭maj7':[53,57,58,62],'G7':[53,55,59,62],'A7':[55,57,61,64],'A9':[55,59,61,64],'F9':[53,57,63,67],'G9':[53,59,62,69]}
+export const chords={'B♭m7':[53,56,61,65],'B♭m9':[56,60,61,65],'G♭maj7':[53,58,61,66],'G♭maj9':[53,58,61,68],'E♭m7':[54,58,61,63],'E♭m9':[54,58,61,65],'Fm7':[53,56,60,63],'F7':[53,57,60,63],'F7sus4':[53,58,60,63],'Am9':[55,60,64,71],'D9':[54,60,64,69],'Gmaj7':[54,59,62,67],'Em7':[55,59,62,67],'Fmaj7':[53,57,60,64],'Bm7':[54,57,59,62],'Cmaj7':[55,59,60,64],'Dm9':[53,60,64,69],'E7':[56,59,62,64],'B♭maj7':[53,57,58,62],'G7':[53,55,59,62],'A7':[55,57,61,64],'A9':[55,59,61,64],'F9':[53,57,63,67],'G9':[53,59,62,69],'E♭6':[51,58,60,63,67],'Fm9':[53,56,60,63,67]}
 export const notesAt=(j,k)=>j.notes?.[k]||chords[j.chord]
 export const tones=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B']
 export const note=m=>tones[(m+120)%12]+(Math.floor(m/12)-1)
-export const library=[['riviera','Riviera ’79'],['belleville','Belleville Funk'],['brass','Belle Époque'],['lune','Clair de Lune'],['mirage','Mirage'],['satellite','Satellite Love'],['soleil','Soleil · Lady'],['chic','Chic · Soup for One'],['elysees','Élysées · I Feel For You'],['tenente','Pino · Perdoni tenente']].map(([id,name])=>({id,name,bars:['soleil','chic','elysees'].includes(id)?8:4}))
+// Only records with a source recording belong in the sampler menus.
+export const library=[
+ {id:'tenente',name:'Pino D’Angiò · Perdoni tenente',bars:4},
+ {id:'chic',name:'Chic · Soup for One',bars:8},
+ {id:'discoshy',name:'Gianni Riso · Disco Shy',bars:8},
+ {id:'elysees',name:'Bob Sinclar · I Feel For You (edit)',bars:8}
+]
+// Older browser saves reference these WAVs by ID, without embedded audio.
+const archived=new Set(['riviera','belleville','brass','lune','mirage','satellite','soleil'])
+export const canLoadSample=id=>library.some(x=>x.id===id)||archived.has(id)
 export const order=()=>Array.from({length:8},(_,i)=>i)
-export const initSample=()=>({...library[0],bars:4,reverse:false,order:order(),pitch:0})
+export const initSample=()=>({...library[0],reverse:false,order:order(),pitch:0})
 const bits=str=>[...str].map(Number)
 export function initial(empty=false){
  const project={
- name:empty?'Nieuwe track':'Minuit Express',bpm:124,span:2,master:66,
+ name:'Nieuwe track',bpm:124,span:2,master:66,
  level:[86,84,63,59],mute:[false,false,false,false],solo:[false,false,false,false],
  clips:['1111111100111111','0111111110011111','0011111111101111','0001111100011111'].map(bits),
  fxOn:true,auto:!empty,fx:{filter:82,res:18,pump:68,drive:26,delay:18,verb:23},
@@ -269,12 +278,15 @@ export class Studio {
   const b=this.s.bars[cell]
   if(spActive(this.s.sample))this.disco.prepare(this.s,cell,Math.floor(this.pos)%16,this.preview?.full)
   this.discoCurve=this.s.auto&&!this.preview?.full?b.sampleFilter:null
+  // The cut-off knob is the centre of a bar's sweep. Keep its automation
+  // in the pattern so copy, solo, seeking and offline renders agree.
+  this.acidMove=this.s.auto?b.acid.motion:null
   // Don't fade out and back in halfway through a continuous sung word.
   // Keep the 2 ms ramps at cuts, rests and the two edges of a preview.
   const v=this.s.vocal,preview=this.preview,area=this.sections[this.region]
   const first=preview?.bar??area?.start??0
   const stop=first+(preview?preview.bars||preview.vocalLoop||1:area?.bars??this.s.span*16)
-  const part=this.voPart=preview?.phrase?cell-first:b.vocal.part
+  const part=this.voPart=preview?.phrase?cell-first+(preview.takeOffset||0):b.vocal.part
   const joins=(k,p)=>preview?.phrase||((preview&&!preview.mix||this.s.clips[4][k])&&this.s.bars[k]?.vocal.part===p)
   this.fadeVIn=!(cell>first&&part>0&&joins(cell-1,part-1))
   this.fadeVOut=!(cell+1<stop&&part+1<v.bars&&joins(cell+1,part+1))
@@ -392,6 +404,12 @@ export class Studio {
    if(sweep.wet&&route==='vocal'){sweep.process(vocals,vocals);vocals=sweep.left}
    this.duck*=this.pumpRel
    if((this.frame&15)===0){
+    if(this.classic){
+     const move=this.acidMove
+     const offset=move?move[0]+(move[1]-move[0])*(this.pos/16-this.cell):0
+     this.classic.target.freq=Math.min(1,Math.max(0,(a.cutoff+offset)*.01))
+     if(!this.frame)this.classic.params.freq=this.classic.target.freq
+    }
     const ph=this.frame/sr
     this.pwm=.48+.11*Math.sin(tau*.57*ph)
     this.cDepth=Math.floor(sr*(.011+.0025*Math.sin(tau*.68*ph)))

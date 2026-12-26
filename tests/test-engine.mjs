@@ -1,7 +1,7 @@
 import { Studio, initial, songSteps } from '../music.js'
 import {readFileSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-const buf=readFileSync('samples/riviera.wav')
+const buf=readFileSync('samples/'+initial().sample.id+'.wav')
 const sample=[0,1].map(i=>Float32Array.from({length:(buf.length-44)/4},(_,j)=>buf.readInt16LE(44+j*4+2*i)/32768))
 const sr=44100
 let state=initial()

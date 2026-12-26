@@ -1,7 +1,7 @@
 import {suggestLoop} from './detect.js'
 import {voiceLibrary} from './addons.js'
 import {$,clamp,icon,paintWave,picker,textSafe} from './view.js'
-import {initSample,library,Studio} from './music.js'
+import {initSample,canLoadSample,Studio} from './music.js'
 
 export const loadAudio=async buffer=>{
  const ctx=new OfflineAudioContext(2,1,44100)
@@ -11,7 +11,7 @@ export const loadAudio=async buffer=>{
  return [l,r]
 }
 export async function preset(id){
- if(![...library,...voiceLibrary].some(item=>item.id===id))throw Error('Onbekende sample')
+ if(!canLoadSample(id)&&!voiceLibrary.some(item=>item.id===id))throw Error('Onbekende sample')
  const response=await fetch('./samples/'+id+'.wav')
  if(!response.ok)throw Error('Sample niet gevonden')
  return loadAudio(await response.arrayBuffer())
@@ -167,12 +167,12 @@ export function youtube({importData,upload}){
   }
  }
 }
-export function trim(audio,name,bpm,commit,existing,vocal=false){
+export function trim(audio,name,bpm,commit,existing,vocal=false,protectPhrase=false){
  const duration=audio[0].length/44100
  const proposed=suggestLoop(audio,bpm)
  let {from,to,bars}=proposed
  if(existing){from=0;to=duration;bars=existing.bars}
- if(vocal){from=0;to=Math.min(duration,8*240/bpm);bars=existing?.bars||[1,2,4,8].find(n=>n*240/bpm>=to-.001)||8}
+ if(vocal){from=0;to=protectPhrase?duration:Math.min(duration,8*240/bpm);bars=existing?.bars||[1,2,4,8].find(n=>n*240/bpm>=to-.001)||8}
  let running=false
  const keep=()=>vocal&&$('#keepPitch').checked
  function fit(){to=Math.min(duration,from+bars*240/Math.max(30,+$('#sourceTempo').value||bpm));draw()}
@@ -185,6 +185,7 @@ export function trim(audio,name,bpm,commit,existing,vocal=false){
   })
  }
  modal(vocal?'Zang knippen':'Sample knippen',`
+  ${protectPhrase?'<p class="small">Selecteer de hele zin van Miele, tot en met “den dust”. Dezelfde opname komt op maat 9 en 21.</p>':''}
   <input id="sampleName" class="field" maxlength="44" aria-label="Naam van de sample" value="${textSafe(name)}">
   <div class="trimView"><canvas id="cutWave"></canvas><div id="zone"></div></div>
   <div class="trimRow"><label>Start <input id="inTime" type="number" step=".001" min="0"></label>
@@ -193,7 +194,7 @@ export function trim(audio,name,bpm,commit,existing,vocal=false){
   <input id="to" class="fader" type="range" min="0" max="${duration}" step=".001"></div>
   <div class="row syncRow">${picker('bars',[1,2,4,8].map(n=>[n,n+(n===1?' bar':' bars')]),bars,'Aantal maten')}<label class="sourceLabel">Bron-BPM <input type="number" id="sourceTempo" min="30" max="300" step=".1" value="${vocal?bpm:proposed.bpm}"></label>
   <button class="btn" id="fit">Op maat</button><button class="btn" id="suggest">Auto-loop</button></div>
-  ${vocal?'<label class="keep"><input type="checkbox" id="keepPitch" checked> Behoud toonhoogte · vul aan met stilte of kort in</label>':''}
+  ${vocal?'<label class="keep"><input type="checkbox" id="keepPitch" checked> Behoud toonhoogte · '+(protectPhrase?'vul aan met stilte':'vul aan met stilte of kort in')+'</label>':''}
   <p class="small" id="trimInfo"></p><div class="row"><button id="preview" class="btn"></button><button id="commit" class="btn main">Gebruik ${vocal?'zang':'sample'}</button></div>`)
  const preview=$('#preview')
  function end(){running=false;stopPreview();preview.innerHTML=icon('play')+' Luister · '+bpm+' BPM'}
@@ -205,6 +206,15 @@ export function trim(audio,name,bpm,commit,existing,vocal=false){
   const z=$('#zone')
   z.style.left=from/duration*100+'%';z.style.right=(1-to/duration)*100+'%'
   const speed=(to-from)*bpm/(bars*240)
+  if(protectPhrase){
+   const over=keep()&&to-from>bars*240/bpm+.0001
+   $('#commit').disabled=over
+   preview.disabled=over
+   if(over){
+    $('#trimInfo').textContent=bars<8?'De laatste woorden vallen buiten de selectie. Kies meer maten of maak je selectie korter.':'Kies maximaal '+(8*240/bpm).toFixed(1)+' seconden, of zet Behoud toonhoogte uit om het hele fragment op tempo te zetten.'
+    return
+   }
+  }
   $('#trimInfo').textContent=keep()?(to-from).toFixed(2)+' s gekozen · '+(bars*240/bpm).toFixed(2)+' s in de track.':(to-from).toFixed(3)+' s geselecteerd. In de track wordt dit op '+speed.toFixed(2)+'× snelheid afgespeeld. De toonhoogte verandert mee.'
  }
  $('#bars').onchange=e=>{bars=+e.target.value;if(keep())draw();else fit()}
