@@ -17,7 +17,7 @@ The studio controls are in Dutch. This guide uses the labels you see on screen. 
 
 ## Your first 16 bars
 
-Use a desktop browser. For local setup, follow the [README](../README.md#run-locally). The demo links in this guide point to that local server on port 8000. On another host, choose the named project from the title menu instead.
+Open [Touché](https://timgeyssens.github.io/Touch-/) in a desktop browser. The demo links in this guide open the corresponding project or panel on GitHub Pages.
 
 Start with a muffled disco loop, bring the drums in at bar 5 and open the filter all the way by bar 9.
 
@@ -99,7 +99,7 @@ Touché divides the source into eight slices. **Loop** edits their shared order.
 
 [![SP-1200 with eight pads, faders, a waveform and sixteen steps](screenshots/sp-1200.jpg)](screenshots/sp-1200.jpg)
 
-Open [the SP-1200 at bar 17](http://127.0.0.1:8000/#sp-1200) in *Pronto, Amore*. Pick a pad and click a step to place it. Click again to remove the hit. Each new hit cuts off the previous one. **Record** captures pad hits on the nearest sixteenth note. Press it again to finish.
+Open [the SP-1200 at bar 17](https://timgeyssens.github.io/Touch-/#sp-1200) in *Pronto, Amore*. Pick a pad and click a step to place it. Click again to remove the hit. Each new hit cuts off the previous one. **Record** captures pad hits on the nearest sixteenth note. Press it again to finish.
 
 Bank **A** starts with the original slices, **B** with short cuts and **C** with reversed slices. **Multi pitch** replaces bank **D** with eight pitches of the selected pad. Select a parameter on the left to assign the eight faders. **Start** and **End** trim one pad. **Tune** changes its pitch. The changes apply everywhere that pad plays.
 
@@ -133,7 +133,7 @@ Click an empty **Note** step to add the root note. Choose another pitch from the
 
 [![TB-303 with tone controls, steps, a keyboard, Accent and Slide](screenshots/tb-303.jpg)](screenshots/tb-303.jpg)
 
-Open [the Miele acid solo at bar 65](http://127.0.0.1:8000/#den-dust-acid). Turn on **Solo maat**. Lower **Cutoff**, raise **Resonance** a little and adjust **Env mod**. Use **Decay** to hear how long the filter stays open after each attack.
+Open [the Miele acid solo at bar 65](https://timgeyssens.github.io/Touch-/#den-dust-acid). Turn on **Solo maat**. Lower **Cutoff**, raise **Resonance** a little and adjust **Env mod**. Use **Decay** to hear how long the filter stays open after each attack.
 
 In this demo, **Cutoff · maat** shows two offsets from the main Cutoff knob. Set **Begin** to −20 and **Einde** to +20. **Vlak** clears that bar’s movement. Switch **Auto FX** off to compare. For a new track without this row, route [Filter FX](#filter-fx-and-4-pole) to the TB-303 alone.
 
@@ -154,7 +154,7 @@ In **Geavanceerd**, choosing a pattern from the **Pattern** display replaces the
 
 Choose **16 banden** in the compact editor for the classic vocoder. **Melodie** follows eight pitches per bar. **Juno** follows the chords even when the synth is muted. **Mix** controls how much of the original voice remains audible.
 
-Open [the Vocalist at bar 17](http://127.0.0.1:8000/#vocalist) or choose **Vocal → Geavanceerd**. The direct link loads **002 · Paris Choir**. Click **Speel zang** and compare the four buttons under the display.
+Open [the Vocalist at bar 17](https://timgeyssens.github.io/Touch-/#vocalist) or choose **Vocal → Geavanceerd**. The direct link loads **002 · Paris Choir**. Click **Speel zang** and compare the four buttons under the display.
 
 [![DigiTech Vocalist VHM5 with Paris Choir and four variation buttons](screenshots/vocalist.jpg)](screenshots/vocalist.jpg)
 
@@ -176,7 +176,7 @@ Balance the original with **Vocal** and the added voices with **Effect**. Use **
 
 ### Draw an eight-bar build
 
-Open [the Pronto, Amore filter sweep](http://127.0.0.1:8000/#pronto-filter) or click bar 49 in **Filter FX** in that project. Select **8 maten** and **Luister lus**. You hear bars 49–56 with all active parts. **Vanaf hier** continues past the selection so you can check the transition.
+Open [the Pronto, Amore filter sweep](https://timgeyssens.github.io/Touch-/#pronto-filter) or click bar 49 in **Filter FX** in that project. Select **8 maten** and **Luister lus**. You hear bars 49–56 with all active parts. **Vanaf hier** continues past the selection so you can check the transition.
 
 [![Filter FX displaying the eight-bar curve beside Master FX](screenshots/filter-fx.jpg)](screenshots/filter-fx.jpg)
 
@@ -195,7 +195,7 @@ The target and **Resonantie** apply across the filter lane. **Sample + synths** 
 
 ### Waldorf MiniWorks 4-Pole
 
-Open [the 4-Pole at bar 9](http://127.0.0.1:8000/#4-pole) or choose **Filter FX → Geavanceerd**. The unit runs after the drawn curve and shares its input. The **4-Pole** switch bypasses the hardware panel alone. The main **Filter FX** switch controls both stages.
+Open [the 4-Pole at bar 9](https://timgeyssens.github.io/Touch-/#4-pole) or choose **Filter FX → Geavanceerd**. The unit runs after the drawn curve and shares its input. The **4-Pole** switch bypasses the hardware panel alone. The main **Filter FX** switch controls both stages.
 
 [![MiniWorks 4-Pole controls, program memory and trigger pattern](screenshots/4-pole.jpg)](screenshots/4-pole.jpg)
 
@@ -244,17 +244,17 @@ Before rendering a WAV, check **M** and **S** on the lanes and inside the TR-909
 
 ## Demo projects
 
-The links below work after starting the [local server](../README.md#run-locally). They open a project or panel. Press play to hear it.
+Click a link to open a demo, then press play to hear it.
 
 | Demo | BPM | Bars | Try this |
 | --- | ---: | ---: | --- |
-| [Lady (Hear Me Tonight)](http://127.0.0.1:8000/) | 126 | 112 | Open [the first vocal](http://127.0.0.1:8000/#lady-vocal) at bar 13. Compare **Speel zang** with the mix. |
-| [Pronto, Amore](http://127.0.0.1:8000/#pronto-amore) | 124 | 96 | Compare the SP-1200 with **Bypass**, then hear the filter in bars 49–56. |
-| [Miele - Dust acid mix](http://127.0.0.1:8000/#miele-dust-acid-mix) | 120 | 112 | Compare [short vocals](http://127.0.0.1:8000/#den-dust-vocal) with [chorus 2](http://127.0.0.1:8000/#miele-dust-hook). **Vanaf acid** starts the bass solo at bar 65. |
-| [Hot For You · Disco Edit](http://127.0.0.1:8000/#hot-for-you) | 126 | 112 | Jump from [the first build](http://127.0.0.1:8000/#hot-for-you-build) to [drop 1](http://127.0.0.1:8000/#hot-for-you-drop) and compare [the second build](http://127.0.0.1:8000/#hot-for-you-build-2) with [drop 2](http://127.0.0.1:8000/#hot-for-you-drop-2). |
-| [Bob Sinclar – I Feel For You](http://127.0.0.1:8000/#i-feel-for-you) | 130 | 106 | Choose bar 7 and alternate between soloing the vocal and hearing it in the mix. |
+| [Lady (Hear Me Tonight)](https://timgeyssens.github.io/Touch-/) | 126 | 112 | Open [the first vocal](https://timgeyssens.github.io/Touch-/#lady-vocal) at bar 13. Compare **Speel zang** with the mix. |
+| [Pronto, Amore](https://timgeyssens.github.io/Touch-/#pronto-amore) | 124 | 96 | Compare the SP-1200 with **Bypass**, then hear the filter in bars 49–56. |
+| [Miele - Dust acid mix](https://timgeyssens.github.io/Touch-/#miele-dust-acid-mix) | 120 | 112 | Compare [short vocals](https://timgeyssens.github.io/Touch-/#den-dust-vocal) with [chorus 2](https://timgeyssens.github.io/Touch-/#miele-dust-hook). **Vanaf acid** starts the bass solo at bar 65. |
+| [Hot For You · Disco Edit](https://timgeyssens.github.io/Touch-/#hot-for-you) | 126 | 112 | Jump from [the first build](https://timgeyssens.github.io/Touch-/#hot-for-you-build) to [drop 1](https://timgeyssens.github.io/Touch-/#hot-for-you-drop) and compare [the second build](https://timgeyssens.github.io/Touch-/#hot-for-you-build-2) with [drop 2](https://timgeyssens.github.io/Touch-/#hot-for-you-drop-2). |
+| [Bob Sinclar – I Feel For You](https://timgeyssens.github.io/Touch-/#i-feel-for-you) | 130 | 106 | Choose bar 7 and alternate between soloing the vocal and hearing it in the mix. |
 
-In **Miele**, short cuts appear at bars 7, 24, 31, 40, 47, 61 and 107. Two-bar phrases start at 13, 43 and 91. **Refrein** jumps to 17, 53, 81 or 97. There is also a [short version](http://127.0.0.1:8000/#den-dust-kort).
+In **Miele**, short cuts appear at bars 7, 24, 31, 40, 47, 61 and 107. Two-bar phrases start at 13, 43 and 91. **Refrein** jumps to 17, 53, 81 or 97. There is also a [short version](https://timgeyssens.github.io/Touch-/#den-dust-kort).
 
 In **Hot For You**, the disco loop plays through 109 of the 112 bars. The vocal occupies twelve. Listen at bars 25 and 73 for the filter builds leading into the drops at 33 and 81.
 
@@ -281,7 +281,7 @@ On the Juno-106 and TB-303 play notes with **A W S E D F T G Y H U J K**. Use **
 
 | Problem | First check |
 | --- | --- |
-| The studio loads but I hear nothing | Open via the local server or HTTPS. Wait for the samples to load and click play. Check **Master**. |
+| The studio loads but I hear nothing | Open [Touché on GitHub Pages](https://timgeyssens.github.io/Touch-/). Wait for the samples to load and click play. Check **Master**. |
 | A bar plays solo but disappears in the mix | Check **In track**, the fader, **M** and all active **S** buttons. For drums, check the TR-909 as well. |
 | One section keeps repeating | Click the highlighted section name again. Stop any active solo or filter loop. |
 | My new slice order has no effect in some bars | Check for local slices or SP steps in those bars. Compare with **Bypass** and listen in bar view. |

@@ -17,7 +17,7 @@ Begin met [je eerste 16 maten](#je-eerste-16-maten) als je zelf een track wilt m
 
 ## Je eerste 16 maten
 
-Werk in een desktopbrowser. Volg voor een lokale installatie de [startinstructies](../README.md#run-locally). De links naar demo’s in deze gids gebruiken die lokale server op poort 8000. Werk je op een andere site, kies dan dezelfde demo via de projectnaam linksboven.
+Open [Touché](https://timgeyssens.github.io/Touch-/) in een desktopbrowser. De demolinks in deze handleiding openen de juiste track of het juiste paneel op GitHub Pages.
 
 In deze oefening hoor je eerst een gedempte discoloop. De drums vallen in op maat 5. Vanaf maat 9 klinkt de sample volledig open.
 
@@ -99,7 +99,7 @@ Touché verdeelt de sample in acht stukken. In **Loop** verander je de gedeelde 
 
 [![SP-1200 met acht pads, schuiven, golfvorm en zestien stappen](screenshots/sp-1200.jpg)](screenshots/sp-1200.jpg)
 
-Open [de SP-1200 op maat 17](http://127.0.0.1:8000/#sp-1200) van *Pronto, Amore*. Kies een pad en klik op een stap om die pad te plaatsen. Klik nogmaals om de slag te wissen. Elke volgende slag kapt de vorige af. Met **Record** leg je je spel vast op de dichtstbijzijnde zestiende. Druk opnieuw om te stoppen.
+Open [de SP-1200 op maat 17](https://timgeyssens.github.io/Touch-/#sp-1200) van *Pronto, Amore*. Kies een pad en klik op een stap om die pad te plaatsen. Klik nogmaals om de slag te wissen. Elke volgende slag kapt de vorige af. Met **Record** leg je je spel vast op de dichtstbijzijnde zestiende. Druk opnieuw om te stoppen.
 
 Bank **A** start met de originele fragmenten, **B** met korte versies en **C** met omgekeerde. **Multi pitch** vult **D** met acht toonhoogtes van de gekozen pad en vervangt wat in die bank stond. Kies links wat de acht schuiven regelen. **Start** en **End** knippen één pad bij, **Tune** verandert de toonhoogte. Padinstellingen gelden in alle maten die de pad gebruiken.
 
@@ -133,7 +133,7 @@ Klik op een lege **Note**-stap om de grondtoon te plaatsen. Kies een andere toon
 
 [![TB-303 met klankregelaars, stappen, toetsen, Accent en Slide](screenshots/tb-303.jpg)](screenshots/tb-303.jpg)
 
-Open [de acid-solo van Miele op maat 65](http://127.0.0.1:8000/#den-dust-acid). Zet **Solo maat** aan. Verlaag **Cutoff**, verhoog **Resonance** een beetje en draai aan **Env mod**. Met **Decay** hoor je hoe lang de filter na de aanslag open blijft.
+Open [de acid-solo van Miele op maat 65](https://timgeyssens.github.io/Touch-/#den-dust-acid). Zet **Solo maat** aan. Verlaag **Cutoff**, verhoog **Resonance** een beetje en draai aan **Env mod**. Met **Decay** hoor je hoe lang de filter na de aanslag open blijft.
 
 In deze demo zie je **Cutoff · maat**. **Begin** en **Einde** zijn afwijkingen ten opzichte van de vaste knop. Zet ze bijvoorbeeld op −20 en +20. **Vlak** verwijdert de beweging van die maat. Zet **Auto FX** uit om te vergelijken. In een nieuwe track zonder die rij kan je via [Filter FX](#filter-fx-en-4-pole) alleen de TB-303 laten opbouwen.
 
@@ -154,7 +154,7 @@ In **Geavanceerd** vervangt een keuze via het **Pattern**-display de geselecteer
 
 In de compacte editor gebruik je **16 banden** voor de klassieke vocoder. **Melodie** volgt acht toonhoogtes per maat. **Juno** volgt de akkoorden, ook als je de Juno dempt. Met **Mix** regel je hoeveel van de oorspronkelijke stem hoorbaar blijft.
 
-Open [Vocalist op maat 17](http://127.0.0.1:8000/#vocalist) of kies **Vocal → Geavanceerd**. De directe link laadt **002 · Paris Choir**. Klik op **Speel zang** en vergelijk de vier knoppen onder het scherm.
+Open [Vocalist op maat 17](https://timgeyssens.github.io/Touch-/#vocalist) of kies **Vocal → Geavanceerd**. De directe link laadt **002 · Paris Choir**. Klik op **Speel zang** en vergelijk de vier knoppen onder het scherm.
 
 [![DigiTech Vocalist VHM5 met Paris Choir en de vier variaties](screenshots/vocalist.jpg)](screenshots/vocalist.jpg)
 
@@ -176,7 +176,7 @@ Meng het origineel met **Vocal** en de extra stemmen met **Effect**. Wissel met 
 
 ### Een opbouw van acht maten
 
-Open [de filteropbouw van Pronto, Amore](http://127.0.0.1:8000/#pronto-filter) of klik in **Filter FX** op maat 49. Kies **8 maten** en **Luister lus**. Je hoort maat 49–56 met alle actieve sporen. **Vanaf hier** speelt ook de overgang na de selectie.
+Open [de filteropbouw van Pronto, Amore](https://timgeyssens.github.io/Touch-/#pronto-filter) of klik in **Filter FX** op maat 49. Kies **8 maten** en **Luister lus**. Je hoort maat 49–56 met alle actieve sporen. **Vanaf hier** speelt ook de overgang na de selectie.
 
 [![Filter FX met de curve over acht maten en de regelaars van Master FX](screenshots/filter-fx.jpg)](screenshots/filter-fx.jpg)
 
@@ -195,7 +195,7 @@ Het doel en **Resonantie** gelden voor het hele filterspoor. Met **Sample + synt
 
 ### Waldorf MiniWorks 4-Pole
 
-Open [de 4-Pole op maat 9](http://127.0.0.1:8000/#4-pole) of **Filter FX → Geavanceerd**. Het apparaat komt na de getekende curve en gebruikt dezelfde ingang. **4-Pole** schakelt alleen het apparaat aan en uit. De hoofdschakelaar van **Filter FX** bedient beide.
+Open [de 4-Pole op maat 9](https://timgeyssens.github.io/Touch-/#4-pole) of **Filter FX → Geavanceerd**. Het apparaat komt na de getekende curve en gebruikt dezelfde ingang. **4-Pole** schakelt alleen het apparaat aan en uit. De hoofdschakelaar van **Filter FX** bedient beide.
 
 [![MiniWorks 4-Pole met regelaars, programmageheugen en triggerpatroon](screenshots/4-pole.jpg)](screenshots/4-pole.jpg)
 
@@ -244,17 +244,17 @@ Controleer vóór een WAV-export de knoppen **M** en **S** op de sporen en in de
 
 ## Demoprojecten
 
-De volgende links werken na het starten van de [lokale server](../README.md#run-locally). Ze openen een project of paneel. Gebruik de afspeelknop om te luisteren.
+Klik op een link om de demo te openen. Druk op de afspeelknop om te luisteren.
 
 | Demo | BPM | Maten | Probeer dit |
 | --- | ---: | ---: | --- |
-| [Lady (Hear Me Tonight)](http://127.0.0.1:8000/) | 126 | 112 | Open [de eerste zanginzet](http://127.0.0.1:8000/#lady-vocal) op maat 13. Wissel tussen **Speel zang** en de mix. |
-| [Pronto, Amore](http://127.0.0.1:8000/#pronto-amore) | 124 | 96 | Vergelijk de SP-1200 met **Bypass** en beluister de filterbeweging op maat 49–56. |
-| [Miele - Dust acid mix](http://127.0.0.1:8000/#miele-dust-acid-mix) | 120 | 112 | Vergelijk de [korte zang](http://127.0.0.1:8000/#den-dust-vocal) met [refrein 2](http://127.0.0.1:8000/#miele-dust-hook). **Vanaf acid** start de baslijn op maat 65. |
-| [Hot For You · Disco Edit](http://127.0.0.1:8000/#hot-for-you) | 126 | 112 | Ga van de [eerste opbouw](http://127.0.0.1:8000/#hot-for-you-build) naar [drop 1](http://127.0.0.1:8000/#hot-for-you-drop) en vergelijk met de [tweede opbouw](http://127.0.0.1:8000/#hot-for-you-build-2) en [drop 2](http://127.0.0.1:8000/#hot-for-you-drop-2). |
-| [Bob Sinclar – I Feel For You](http://127.0.0.1:8000/#i-feel-for-you) | 130 | 106 | Kies maat 7 en zet het zangspoor afwisselend solo en terug in de mix. |
+| [Lady (Hear Me Tonight)](https://timgeyssens.github.io/Touch-/) | 126 | 112 | Open [de eerste zanginzet](https://timgeyssens.github.io/Touch-/#lady-vocal) op maat 13. Wissel tussen **Speel zang** en de mix. |
+| [Pronto, Amore](https://timgeyssens.github.io/Touch-/#pronto-amore) | 124 | 96 | Vergelijk de SP-1200 met **Bypass** en beluister de filterbeweging op maat 49–56. |
+| [Miele - Dust acid mix](https://timgeyssens.github.io/Touch-/#miele-dust-acid-mix) | 120 | 112 | Vergelijk de [korte zang](https://timgeyssens.github.io/Touch-/#den-dust-vocal) met [refrein 2](https://timgeyssens.github.io/Touch-/#miele-dust-hook). **Vanaf acid** start de baslijn op maat 65. |
+| [Hot For You · Disco Edit](https://timgeyssens.github.io/Touch-/#hot-for-you) | 126 | 112 | Ga van de [eerste opbouw](https://timgeyssens.github.io/Touch-/#hot-for-you-build) naar [drop 1](https://timgeyssens.github.io/Touch-/#hot-for-you-drop) en vergelijk met de [tweede opbouw](https://timgeyssens.github.io/Touch-/#hot-for-you-build-2) en [drop 2](https://timgeyssens.github.io/Touch-/#hot-for-you-drop-2). |
+| [Bob Sinclar – I Feel For You](https://timgeyssens.github.io/Touch-/#i-feel-for-you) | 130 | 106 | Kies maat 7 en zet het zangspoor afwisselend solo en terug in de mix. |
 
-In **Miele** vind je de korte inzetten op maat 7, 24, 31, 40, 47, 61 en 107. De zinnen van twee maten beginnen op 13, 43 en 91. Met **Refrein** spring je naar 17, 53, 81 of 97. Er is ook een [korte versie](http://127.0.0.1:8000/#den-dust-kort).
+In **Miele** vind je de korte inzetten op maat 7, 24, 31, 40, 47, 61 en 107. De zinnen van twee maten beginnen op 13, 43 en 91. Met **Refrein** spring je naar 17, 53, 81 of 97. Er is ook een [korte versie](https://timgeyssens.github.io/Touch-/#den-dust-kort).
 
 In **Hot For You** speelt de discoloop in 109 van de 112 maten. De zang beslaat twaalf maten. Luister op maat 25 en 73 hoe de filter spanning opbouwt vóór de drops op 33 en 81.
 
@@ -281,7 +281,7 @@ Op de Juno-106 en TB-303 speel je met **A W S E D F T G Y H U J K**. Op de Juno 
 
 | Probleem | Eerste controle |
 | --- | --- |
-| De studio laadt zonder geluid | Open de site via de lokale server of HTTPS. Wacht tot de samples geladen zijn en klik op afspelen. Controleer **Master**. |
+| De studio laadt zonder geluid | Open [Touché op GitHub Pages](https://timgeyssens.github.io/Touch-/). Wacht tot de samples geladen zijn en klik op afspelen. Controleer **Master**. |
 | Ik hoor mijn maat solo, maar niet in de mix | Controleer **In track**, de volumeschuif, **M** en alle actieve **S**-knoppen. Kijk bij drums ook in de TR-909. |
 | De hele track blijft één sectie herhalen | Klik nogmaals op de gemarkeerde sectienaam. Stop ook een actieve solo of filterlus. |
 | Een nieuwe samplevolgorde is niet overal hoorbaar | Controleer of die maat eigen slices of SP-stappen heeft. Vergelijk met **Bypass** en luister in de maatweergave. |
