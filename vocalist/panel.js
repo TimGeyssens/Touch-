@@ -261,7 +261,7 @@ export function mountVocalist(root,api){
   $('program').replaceChildren(...opts.map(([id,n])=>new Option(n,id,false,id===number())))
   const clips=s.bars.slice(0,s.span*16).flatMap(({vocal:a},i)=>{
    if(!s.clips[4][i]&&api.bar()!==i)return []
-   return [[i,'Maat '+pad(i+1)+' · '+({oh:'Oh oh oh',born:'Tot geboren',tail:'Vervolg'}[a.cut?.kind]||'Fragment '+(a.part+1))]]
+   return [[i,'Maat '+pad(i+1)+' · '+({hot:'Hot',oh:'Oh oh oh',born:'Tot geboren',tail:'Vervolg'}[a.cut?.kind]||'Fragment '+(a.part+1))]]
   })
   $('fragment').innerHTML=picker('jump',clips,api.bar(),'Zangfragment in de track')
   $('jump').onchange=e=>{const phrase=api.phrase();api.go(+e.target.value);if(phrase&&!api.phrase())api.cueVoice()}

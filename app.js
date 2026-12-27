@@ -7,6 +7,7 @@ import {mount1200} from './1200/panel.js'
 import {spDemo as pronto} from './1200/demo.js'
 import {active as spActive,hasSteps,putSteps,copySample,pasteSample,position as spPosition,label as spLabel,strike} from './1200/voice.js'
 import {filterHead,strip,range,showFilter,filterFrame} from './filter-ui.js'
+import {hotForYou,vocalNames} from './hot-for-you.js'
 import {sinclar} from './sinclar.js'
 import {lady} from './lady.js'
 import {sectionsFor,voiceLibrary} from './addons.js'
@@ -15,11 +16,14 @@ import {mount106} from './106/panel.js'
 import {mount909} from './909/panel.js'
 import {Rhythm} from './909/sound.js'
 import {makeKit,notesAt,expandProject,barPattern,writeBar,sliceAt,initial,initSample,order,library,songSteps,voices,note,chords} from './music.js'
-import {voiceWave,$,all,textSafe,clamp,pretty,pad,icon,fillIcons,picker,fillSamples,colors,names,symbols,paintWave,drawClips,dial,knob} from './view.js'
+import {voiceWave,$,all,textSafe,clamp,pretty,pad,icon,fillIcons,picker,fillSamples,sleeveFor,colors,names,symbols,paintWave,drawClips,dial,knob} from './view.js'
 import {recordMic,loadAudio,preset,context,ready,post,storage,hear,stopPreview,modal,closeModal,youtube,trim} from './media.js'
 
 fillIcons()
-const projectLinks=new Map([['#vocalist',()=>{const demo=zottegem();recallVoice(demo.vocal,2);return demo}],['#4-pole',()=>{const demo=zottegem();enablePole(demo);return demo}],['#den-dust',zottegem],['#den-dust-acid',zottegem],['#den-dust-vocal',zottegem],['#den-dust-kort',shortDust],['#sp-1200',pronto],['#pronto-amore',pronto],['#pronto-filter',pronto],['#i-feel-for-you',sinclar],['#lady-vocal',lady]])
+const projectLinks=new Map([
+ ['#hot-for-you',hotForYou],['#hot-for-you-build',hotForYou],['#hot-for-you-drop',hotForYou],
+ ['#hot-for-you-build-2',hotForYou],['#hot-for-you-drop-2',hotForYou],
+ ['#vocalist',()=>{const demo=zottegem();recallVoice(demo.vocal,2);return demo}],['#4-pole',()=>{const demo=zottegem();enablePole(demo);return demo}],['#den-dust',zottegem],['#den-dust-acid',zottegem],['#den-dust-vocal',zottegem],['#den-dust-kort',shortDust],['#sp-1200',pronto],['#pronto-amore',pronto],['#pronto-filter',pronto],['#i-feel-for-you',sinclar],['#lady-vocal',lady]])
 let s=(projectLinks.get(location.hash)||lady)(),voice,source,selected=isDust(s)?1:0,region=-1,repeat=true,run=false,pos=0,starting=false,loadTag=0
 let undo=[],redo=[],lastEdit=0,lastKey='',toastTimer,tLast=0,meters=[0,0]
 const editor=$('#editor'),dialog=$('#dialog'),defaultState=initial()
@@ -46,6 +50,7 @@ let panel=null
 const full=()=>selected===0&&sliceScope==='loop'
 const voiceOffset=()=>takeOffset(s.vocal,s.bars[bar].vocal.part)
 function voicePreview(){
+ if(s.vocal.id==='hotforyou')return {bar,vocalLoop:1}
  const {part,cut}=s.bars[bar].vocal
  if(!cut){
   const n=takeBars(s.vocal),take=voiceOffset()
@@ -194,7 +199,10 @@ function renderSections(){
  $('#jumpBox').innerHTML=picker('jump',[['-1','Ga naar…'],...sections.map(p=>[p.start,p.name+' · '+(p.start+1)])],'-1','Ga naar een deel')
  $('#jump').onchange=e=>{if(+e.target.value>=0)jump(+e.target.value);e.target.value='-1'}
  $('#hook').hidden=!s.clips[4].slice(0,count()).some(Boolean)
- $('#acidCue').hidden=!(s.acidStart>=0&&s.acidStart<count())
+ const acidCue=$('#acidCue'),club=s.arrangement==='hot-for-you'
+ acidCue.hidden=!(s.acidStart>=0&&s.acidStart<count())
+ acidCue.innerHTML=icon('play')+(club?'Vanaf drop':'Vanaf acid')
+ acidCue.title=club?'Start de mix bij de eerste drop':'Start de mix bij de TB-303-solo'
 }
 function jump(n,lane=selected){
  endCue();region=-1;seek(n*16,{region});choose(lane,n);hud()
@@ -205,7 +213,7 @@ $('#acidCue').onclick=()=>{
  if(!run)launch(false)
 }
 $('#hook').onclick=()=>{
- const n=s.clips[4].slice(0,count()).findIndex(Boolean)
+ const n=s.arrangement==='hot-for-you'&&s.clips[4][8]?8:s.clips[4].slice(0,count()).findIndex(Boolean)
  if(n<0)return
  jump(n,4)
  if(!run)launch(false)
@@ -410,8 +418,11 @@ function fx(){
 }
 $('#power').onclick=()=>{edit(()=>s.fxOn=!s.fxOn);fx()}
 function refresh(){hud();tracks();timeline();renderEditor();fx();disabled()}
-function cover(){
- return '<div class="sleeve '+s.sample.id+'" aria-hidden="true"><div class="sun"></div><div class="land"></div><div class="sea"></div></div>'
+function openSleeve(art){
+ modal('Platenhoes',`<figure class="recordView">
+  <div data-record="${art.id}"><img src="${art.src}" alt="Hoes van ${textSafe(art.name)}"></div>
+  <figcaption><strong>${textSafe(art.name)}</strong><small>${textSafe(art.release)}</small></figcaption>
+ </figure>`)
 }
 function barTools(){
  const choices=Array.from({length:count()},(_,k)=>[k,'Maat '+pad(k+1)])
@@ -484,7 +495,9 @@ function heading(name,buttons){
 }
 function sampleReady(m,a,keepPattern=false){
  edit(()=>{
-  if(keepPattern&&m.bars===s.sample.bars)Object.assign(s.sample,{name:m.name,id:m.id})
+  // Trimming a record produces custom audio, but keeps its original sleeve.
+  if(keepPattern&&m.id==='custom')m.sourceId=sleeveFor(s.sample)?.id
+  if(keepPattern&&m.bars===s.sample.bars)Object.assign(s.sample,{name:m.name,id:m.id,sourceId:m.sourceId})
   else{
    // In the hardware panel, an imported replacement still has eight slices.
    // Keep the pad program and all 16-step edits when trying another record.
@@ -568,8 +581,8 @@ function showSample(){
  editor.innerHTML=heading('Disco Sampler'+(spActive(m)?'<small class="spTag">SP-1200</small>':''),'<button class="btn" id="upload">'+icon('upload')+' Import</button><button class="btn yt" id="youtube">'+icon('yt')+' YouTube</button><button class="icon" id="large" title="Sampler vergroten of verkleinen" aria-label="Sampler vergroten of verkleinen">'+icon(document.body.classList.contains('large')?'shrink':'expand')+'</button>')+`
  <div class="sampler">
   <div class="sampleTop">
-   <div class="sampleInfo">${cover()}<div class="sampleText">${picker('sound',[],m.id,'Kies sample')}
-    <div class="meta">${m.id==='custom'?'Eigen audio':['soleil','chic'].includes(m.id)?'126 BPM <b>·</b> B♭ min':m.id==='elysees'?'130 BPM <b>·</b> E♭ min':m.id==='tenente'?'124 BPM <b>·</b> A9':m.id==='discoshy'?'120 BPM':'124 BPM'} <b>·</b> ${m.bars} ${m.bars===1?'bar':'bars'}</div></div>
+   <div class="sampleInfo"><span class="sleeve"></span><div class="sampleText">${picker('sound',[],m.id,'Kies sample')}
+    <div class="meta">${m.id==='custom'?'Eigen audio':['soleil','chic'].includes(m.id)?'126 BPM <b>·</b> B♭ min':m.id==='elysees'?'130 BPM <b>·</b> E♭ min':m.id==='tenente'?'124 BPM <b>·</b> A9':m.id==='getitright'?'126 BPM':m.id==='discoshy'?'120 BPM':'124 BPM'} <b>·</b> ${m.bars} ${m.bars===1?'bar':'bars'}</div></div>
    </div>
    <div class="line sampleTools">
     ${picker('pitch',pitch,m.pitch,'Pitch in halve tonen')}
@@ -594,7 +607,7 @@ function showSample(){
   ${filterControls}
   <div class="tip">${tapIndex>=0?'Vul vak '+(tapIndex+1)+' van '+orderNow.length+' via de golfvorm of de toetsen 1–8.':'Klik op de golfvorm of druk op 1–8 om te luisteren. Sleep een fragment naar een vak of kies Inspelen.'}</div>
  </div>`
- fillSamples($('#sound'),m)
+ fillSamples($('#sound'),m,$('.sleeve',editor),openSleeve)
  paintWave($('#wave'),source,0,1,false,true)
  if(local){
   const outputs=all('.sampleFilter output',editor)
@@ -915,7 +928,8 @@ async function openProject(item){
   }catch{show('Dit project kon niet worden geopend.')}
  }
 $('#project').onclick=async()=>{
- modal('Projecten',`<div class="projectList"><button id="dustProject">${icon('disc')} Den Dust · Zottegem <small>Acid mix · 3:44</small></button><button id="pronto">${icon('disc')} Pronto, Amore <small>SP-1200</small></button><button id="lady">${icon('disc')} Lady (Hear Me Tonight) <small>Remake</small></button><button id="sinclar">${icon('disc')} Bob Sinclar – I Feel For You <small>Remake</small></button><button id="blank">${icon('plusBox')} Nieuwe track</button><button id="saveCopy">${icon('save')} Opslaan als…</button></div><h3>In deze browser</h3><div id="savedList" class="projectList"><p>Projecten laden…</p></div><p class="small">Je kunt de laatste wissel terugdraaien met Ongedaan maken.</p>`)
+ modal('Projecten',`<div class="projectList"><button id="hotProject">${icon('disc')} Hot For You <small>Disco Edit · 3:33</small></button><button id="dustProject">${icon('disc')} Den Dust · Zottegem <small>Acid mix · 3:44</small></button><button id="pronto">${icon('disc')} Pronto, Amore <small>SP-1200</small></button><button id="lady">${icon('disc')} Lady (Hear Me Tonight) <small>Remake</small></button><button id="sinclar">${icon('disc')} Bob Sinclar – I Feel For You <small>Remake</small></button><button id="blank">${icon('plusBox')} Nieuwe track</button><button id="saveCopy">${icon('save')} Opslaan als…</button></div><h3>In deze browser</h3><div id="savedList" class="projectList"><p>Projecten laden…</p></div><p class="small">Je kunt de laatste wissel terugdraaien met Ongedaan maken.</p>`)
+ $('#hotProject').onclick=()=>openProject({state:hotForYou()})
  $('#dustProject').onclick=()=>openProject({state:zottegem()})
  $('#blank').onclick=()=>openProject({state:initial(true)})
  $('#pronto').onclick=()=>openProject({state:pronto()})
@@ -967,6 +981,7 @@ $('#export').onclick=()=>{
  }
 }
 $('#help').onclick=()=>modal('Touché · French Touch Studio',`
+ <p><b>Hot For You · Disco Edit</b> · Op de SP-1200 loopt de groove van twee maten uit <i>Get It Right</i> van Aretha Franklin bijna de hele track door. B1 en A6 voegen blazers en piano toe. Onder de zang van Karen Young hoor je dezelfde loop zachter via B5 en B6. Beluister de opbouw vanaf maat 25 of 73 via <b>Ga naar…</b>. De drops beginnen op maat 33 en 81. Met <b>Vanaf drop</b> spring je naar de eerste drop.</p>
  <p><b>Den Dust · Zottegem</b> · De TR-909 speelt de drums, de Juno-106 de akkoorden en de TB-303 de bas. Kies een maat en klik op Solo maat of Geavanceerd. De volledige refreinen van Miele starten op maat 17, 53, 81 en 97. Via Korte zang op het Vocal-spoor spring je naar ‘Oh oh oh’ of de zin tot ‘geboren’. Met Vanaf acid spring je naar de TB-303-solo op maat 65. Filter FX regelt Disco Shy van Gianni Riso.</p>
  <p><b>Spatie</b> speelt of pauzeert. <b>Esc</b> stopt. Klik op een maatnummer om te springen. Klik op een sectienaam om dat deel te herhalen. Klik opnieuw voor de hele track.</p>
  <p><b>Arrangement</b> · Elk blok is één maat. Kies een blok of gebruik de pijltjestoetsen. Met Volg loopt de editor mee tijdens het afspelen. Kies Aan/uit om blokken aan of uit te tekenen. Je kunt ook Shift ingedrukt houden en klikken.</p>
@@ -1021,7 +1036,7 @@ function frame(){
  if(beatLeds.dataset.beat!==beat)beatLeds.dataset.beat=beat
  if(hw.open)panel?.tick(run&&bar===cell?step%16:-1,false,run&&bar===cell?out%16:-1)
  if(selected===5)filterFrame(out,bar,range(s,bar),run)
- if(selected===4)all('.vpart').forEach((el,i)=>el.classList.toggle('now',run&&(cue||s.clips[4][cell])&&i===(cue&&phrase&&!s.bars[bar].vocal.cut?cell-cueBar()+voiceOffset():s.bars[cell].vocal.part)))
+ if(selected===4)all('.vpart').forEach((el,i)=>el.classList.toggle('now',run&&(cue||s.clips[4][cell])&&i===(cue&&phrase&&s.vocal.id!=='hotforyou'&&!s.bars[bar].vocal.cut?cell-cueBar()+voiceOffset():s.bars[cell].vocal.part)))
  $('#playhead').style.left=out/songSteps(s)*100+'%'
  $('#clock').textContent=pretty(out*15/s.bpm)
  $('.meterTime').textContent=pad(cell+1)+'.'+(1+Math.floor(step/4)%4)
@@ -1066,6 +1081,10 @@ async function openProjectLink(event){
   const next=projectLinks.get(hash)()
   if(!await openProject({state:next})||hash!==location.hash)return
  }
+ if(hash==='#hot-for-you-build')return jump(24,5)
+ if(hash==='#hot-for-you-drop')return jump(s.acidStart,3)
+ if(hash==='#hot-for-you-build-2')return jump(72,5)
+ if(hash==='#hot-for-you-drop-2')return jump(80,3)
  if(hash==='#vocalist'){jump(hooksFor(s)[0],4);openHardware();return}
  if(hash==='#4-pole'){jump(8,5);openHardware();return}
  if(hash==='#den-dust-acid')return jump(s.acidStart,3)
@@ -1147,7 +1166,7 @@ function openHardware(){
   read:()=>s,bar:()=>bar,pattern:()=>filter?structuredClone({sweep:s.bars[bar].sweep,poleSteps:s.bars[bar].poleSteps}):barPattern(s,selected,bar),
   change(fn,key){edit(()=>fn(s,bar),key);if(!filter)refreshCell(selected,bar);hardwareStatus();$('#bpm').value=s.bpm},
   solo(){if(cue)endCue();else return launch(true)},playing:()=>!!cue,run:()=>run,
-  source:()=>source,tempo,save:saveAs,upload:()=>upload(false),load:loadFactory,
+  source:()=>source,tempo,save:saveAs,upload:()=>upload(false),load:loadFactory,openSleeve,
   trim(){if(source){stop(false);trim(source,s.sample.name,s.bpm,(m,a)=>sampleReady(m,a,true),s.sample)}},
   beat:()=>beat,guide(){beat=!beat;if(cue)post({preview:monitor()})},
   phase:()=>run?(pos+clamp(performance.now()-tLast,0,45)*s.bpm/15000)%16:0,
@@ -1233,7 +1252,7 @@ function voiceReady(m,a,keepPattern=false){
    clipboards[4]=null
    return
   }
-  s.bars.forEach((b,i)=>b.vocal.part=(i-bar+m.bars*112)%m.bars)
+  s.bars.forEach((b,i)=>{delete b.vocal.cut;b.vocal.part=(i-bar+m.bars*112)%m.bars})
   const blank=!s.clips[4].slice(0,count()).some(Boolean)
   if(blank||m.id==='custom')s.clips[4].fill(1,bar,Math.min(count(),bar+m.bars))
   clipboards[4]=null
@@ -1254,17 +1273,23 @@ function showVoice(){
  const lead=melody==='lead'||melody==='octave'
  const options=voiceLibrary.map(x=>[x.id,x.name])
  const cuts=[]
- if(hasTakes(v))s.bars.slice(0,count()).forEach(({vocal},i)=>{
+ const karen=v.id==='hotforyou'
+ const vocalJumps=karen&&s.arrangement==='hot-for-you'?
+  (s.vocalCues||[[8,'Hook'],[16,'Koor'],[24,'Opbouw I'],[72,'Opbouw II']])
+   .filter(([i])=>Number.isInteger(i)&&i>=0&&i<count()&&s.clips[4][i]):[]
+ if(hasTakes(v)||karen)s.bars.slice(0,count()).forEach(({vocal},i)=>{
   const kind=vocal.cut?.kind
+  if(kind==='hot')cuts.push([i,'Hot × '+Math.round((vocal.cut.until-vocal.cut.at)*4)+' · maat '+(i+1)])
   if(kind==='oh'||kind==='born')cuts.push([i,(kind==='oh'?'Oh oh oh':'Tot ‘geboren’')+' · maat '+(i+1)])
  })
- const detail=p.cut?(p.cut.kind==='oh'?'Oh oh oh':'Oh oh oh … geboren')+' · Miele, take '+(p.part<4?1:2)+' · Speel zang laat dit fragment apart horen':''
+ const detail=karen?(p.cut?'Hot × '+Math.round((p.cut.until-p.cut.at)*4):vocalNames[p.part])+' · Karen Young · Speel zang herhaalt dit fragment':p.cut?(p.cut.kind==='oh'?'Oh oh oh':'Oh oh oh … geboren')+' · Miele, take '+(p.part<4?1:2)+' · Speel zang laat dit fragment apart horen':''
  if(v.id==='custom')options.unshift(['custom',v.name])
- const tags=hasTakes(v)?order().map(i=>'Take '+(i<4?1:2)+' · maat '+(i%4+1)):v.id==='prontovox'?['Hele zin','Uithaal · begin','Uithaal · einde','Dubbele inzet','Antwoord met echo','Opmaat','Radiofilter','Korte uithaal']:null
+ const tags=karen?vocalNames:hasTakes(v)?order().map(i=>'Take '+(i<4?1:2)+' · maat '+(i%4+1)):v.id==='prontovox'?['Hele zin','Uithaal · begin','Uithaal · einde','Dubbele inzet','Antwoord met echo','Opmaat','Radiofilter','Korte uithaal']:null
  const keys=Array.from({length:37},(_,i)=>[i+41,note(i+41)])
  editor.innerHTML=heading('Vocal','<button class="btn" id="mic">'+icon('mic')+' Opnemen</button><button class="btn" id="vImport">'+icon('upload')+' Import</button>')+`
  <div class="vocal machine">
  <div class="line voiceTop">${picker('voiceSource',options,v.id,'Zang kiezen')}<button class="icon" title="Zang knippen" id="vTrim" aria-label="Zang knippen">${icon('scissors')}</button><button class="btn" id="vocalCue"></button>${cuts.length?picker('vJumpCuts',[['','Korte zang…'],...cuts],'','Korte zang in de mix'):''}</div>
+ ${vocalJumps.length?'<div class="line voiceTop">'+vocalJumps.map(([i,label])=>'<button class="btn" data-chorus="'+i+'">'+icon('play')+' '+textSafe(label)+' · '+(i+1)+'</button>').join('')+'</div>':''}
  ${isDust(s)?'<div class="line voiceTop">'+hooksFor(s).filter(n=>n<count()).map((n,i)=>'<button class="btn" data-chorus="'+n+'">'+icon('play')+' Refrein '+(i+1)+' · maat '+(n+1)+'</button>').join('')+'</div>':''}
  <div class="vWave">${order().slice(0,v.bars).map(i=>'<button class="vpart" '+(tags?'title="'+tags[i]+'" ':'')+'aria-label="Zangfragment '+(i+1)+(tags?' · '+tags[i]:'')+'" aria-pressed="'+(i===p.part)+'"><canvas></canvas><b>'+(i+1)+'</b></button>').join('')}</div>
  <div class="tip">${detail?'Maat '+(bar+1)+' · '+detail:`Kies een zangfragment voor maat ${bar+1}. ${hasTakes(v)?'Take '+(p.part<4?1:2)+' van Miele · Speel zang laat deze take apart horen':v.id==='custom'?'Eigen opname':v.phrase?'Speel zang laat de hele zin horen':v.id==='ladyhook'?'Modjo · echo’s':v.id==='feelvox'?'I Feel For You · hook en antwoord':tags?'Jocelyn Brown · '+tags[p.part]:'Synthetische stem'} · ${takeBars(v)} ${takeBars(v)===1?'maat':'maten'}`}</div>

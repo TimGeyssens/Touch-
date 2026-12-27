@@ -22,7 +22,7 @@ const frame=`<link rel="stylesheet" href="./1200/machine.css">
   <div class="makers"><b>E-mu</b> <span>Systems</span></div>
  </header>
  <div class="upper">
-  ${panel('Sample',`<label class="picker"><select aria-label="Kies sample" id="sample"></select></label>
+  ${panel('Sample',`<div class="recordPicker"><span class="sleeve"></span><label class="picker"><select aria-label="Kies sample" id="sample"></select></label></div>
    <div id="sourceWave"><canvas></canvas><i class="sliceZone"></i><i class="needle" hidden></i>${eight.map(i=>`<button aria-label="Bronfragment ${i+1}" title="Wijs fragment ${i+1} toe aan deze pad">${i+1}</button>`).join('')}</div>
    <div class="actions">${button('load','Import','Importeer een audiobestand')+button('trim','Trim','Knip de volledige bronloop')+button('save','Save','Sla het hele project op')}</div>`,'source')}
   ${panel('Master control',`<div class="control">
@@ -102,7 +102,7 @@ export function mount1200(root,api){
   if(disposed)return
   const s=api.read(),m=s.sample,p=current(),bank=group(),b=api.bar()
   if(priorBar!==b){priorBar=b;previousStep=-2;recording=false}
-  fillSamples($('#sample'),m)
+  fillSamples($('#sample'),m,$('.sleeve'),api.openSleeve)
   $('#tempo').value=s.bpm
   for(const [key,v] of [['volume',s.level[0]],['drive',sp().drive]]){
    const el=$('#'+key)

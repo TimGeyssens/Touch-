@@ -3,7 +3,7 @@ import {initial,library,canLoadSample} from '../music.js'
 import {fillSamples} from '../view.js'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-const ids=['tenente','chic','discoshy','elysees']
+const ids=['tenente','chic','discoshy','elysees','getitright']
 assert.deepEqual(library.map(x=>x.id),ids)
 assert.equal(initial(true).sample.id,'tenente')
 assert.equal(initial(true).sample.bars,4)
@@ -24,6 +24,6 @@ for(const item of library){
  const b=readFileSync('samples/'+item.id+'.wav'),x=Float32Array.from({length:(b.length-44)/4},(_,j)=>b.readInt16LE(44+4*j)/32768)
  const loop=suggestLoop([x],126)
  console.log(item.name,loop)
- assert.equal(loop.bpm,item.id==='discoshy'?120:item.id==='elysees'?130:item.id==='chic'?126:124)
+ assert.equal(loop.bpm,item.id==='discoshy'?120:item.id==='elysees'?130:['chic','getitright'].includes(item.id)?126:124)
  assert.equal(loop.bars,item.bars)
 }

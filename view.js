@@ -54,10 +54,44 @@ export function icon(name){
  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(d.startsWith('<')?d:'<path d="'+d+'"/>')+'</svg>'
 }
 export function fillIcons(){all('i[data-i]').forEach(i=>i.innerHTML=icon(i.dataset.i))}
+// Art follows the recording rather than the project using it. See covers.md.
+const releases=new Map([
+ ['tenente','Album · …Balla!'],
+ ['chic','Soundtrack · Soup for One'],
+ ['discoshy','Single · Disco Shy'],
+ ['elysees','Single · I Feel For You'],
+ ['getitright','Album · Get It Right']
+])
+export function sleeveFor(sample){
+ const id=sample.id==='custom'?sample.sourceId:sample.id
+ const record=library.find(item=>item.id===id)
+ if(!record||!releases.has(id))return null
+ return {id,name:record.name,release:releases.get(id),src:'./covers/'+id+'.webp'}
+}
+function fillSleeve(slot,sample,open){
+ const art=sleeveFor(sample)
+ const id=art?.id||''
+ if(slot.dataset.record===id)return
+ slot.dataset.record=id
+ slot.innerHTML=icon('disc')
+ if(!art)return
+ const disc=slot.firstElementChild,button=document.createElement('button'),img=new Image()
+ button.type='button'
+ button.title='Hoes vergroten'
+ button.setAttribute('aria-label','Hoes vergroten van '+art.name)
+ button.setAttribute('aria-haspopup','dialog')
+ button.onclick=()=>open(art)
+ img.alt='Platenhoes van '+art.name
+ img.onerror=()=>button.replaceWith(disc)
+ button.append(img)
+ slot.replaceChildren(button)
+ img.src=art.src
+}
 export const picker=(id,options,value,label)=>'<label class="picker"><select id="'+id+'" aria-label="'+label+'">'+options.map(o=>'<option value="'+textSafe(o[0])+'" '+(o[0]==value?'selected':'')+'>'+textSafe(o[1])+'</option>').join('')+'</select><i>'+icon('down')+'</i></label>'
 // Both the compact sampler and the SP-1200 use this menu. An archived
 // loop can still play in its own project, but is never a selectable preset.
-export function fillSamples(select,m){
+export function fillSamples(select,m,sleeve,open){
+ if(sleeve)fillSleeve(sleeve,m,open)
  const {id,name}=m
  if(select.dataset.source===id&&select.value===id&&
    (id!=='custom'||select.selectedOptions[0]?.textContent===name))return

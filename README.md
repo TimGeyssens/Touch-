@@ -60,6 +60,12 @@ Select **Filter FX → Geavanceerd** or [open the 4-Pole on Den Dust](http://127
 
 </details>
 
+## Try Hot For You · Disco Edit
+
+Open [Hot For You](http://127.0.0.1:8000/#hot-for-you) and press **Space**. A two-bar loop from Aretha Franklin’s *Get It Right* runs through 109 of the 112 bars at 126 BPM. Karen Young’s *Hot For You* vocal comes in for 12 bars, leaving room for the bass on both drops.
+
+Start at [bar 25](http://127.0.0.1:8000/#hot-for-you-build) to hear the filter open into the [first drop](http://127.0.0.1:8000/#hot-for-you-drop), or skip to the [second build](http://127.0.0.1:8000/#hot-for-you-build-2) and [second drop](http://127.0.0.1:8000/#hot-for-you-drop-2).
+
 ## Try Pronto, Amore
 
 1. Choose **Pronto, Amore** in the project menu or open [the arrangement](http://127.0.0.1:8000/#pronto-amore). The SP-1200 is active. Its **Bypass** button lets you hear the original loop.
@@ -117,7 +123,7 @@ The six hardware panels are independent software interpretations of the E-mu SP-
 
 *Den Dust* pairs Gianni Riso’s *Disco Shy* with two vocal takes from Miele’s *Zottegem blues*. *Pronto, Amore* pairs Pino D’Angiò’s *Perdoni tenente* with Jocelyn Brown’s *Love’s Gonna Get You*. The *Lady* demo uses excerpts from Chic’s *Soup for One* and Modjo’s *Lady (Hear Me Tonight)*. The Bob Sinclar edit combines a sampled riff from *I Feel For You* with additional instrumentation. Open **?** in the studio for source details. Use audio you have permission to share when publishing a mix.
 
-The Disco Sampler and SP-1200 share four record-based loops. Older synthetic loops remain in [samples](samples/) so saved sessions can still load them. The [fonts](fonts/) are included locally. Each typeface has a matching Open Font License file.
+The Disco Sampler and SP-1200 share five record-based loops. Click a sleeve in either sampler to enlarge it. See the [sleeve credits](docs/covers.md) for each release. Older synthetic loops remain in [samples](samples/) so saved sessions can still load them. The [fonts](fonts/) are included locally. Each typeface has a matching Open Font License file.
 
 ## Tests
 

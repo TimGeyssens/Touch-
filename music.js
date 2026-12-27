@@ -17,7 +17,8 @@ export const library=[
  {id:'tenente',name:'Pino D’Angiò · Perdoni tenente',bars:4},
  {id:'chic',name:'Chic · Soup for One',bars:8},
  {id:'discoshy',name:'Gianni Riso · Disco Shy',bars:8},
- {id:'elysees',name:'Bob Sinclar · I Feel For You (edit)',bars:8}
+ {id:'elysees',name:'Bob Sinclar · I Feel For You (edit)',bars:8},
+ {id:'getitright',name:'Aretha Franklin · Get It Right',bars:8}
 ]
 // Older browser saves reference these WAVs by ID, without embedded audio.
 const archived=new Set(['riviera','belleville','brass','lune','mirage','satellite','soleil'])

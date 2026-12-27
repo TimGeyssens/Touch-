@@ -1,3 +1,4 @@
+@import '../covers.css';
 :host{
  display:block;color-scheme:light;container-type:inline-size;user-select:none;
  --ink:#192229;--panel:#424a50;--blue:#8fe8ff;--paper:#e9e9e2;
@@ -38,6 +39,8 @@ section{min-width:0}
  background:linear-gradient(110deg,#3b454d,#58616a 47%,#39434d);color:#fff;
  box-shadow:inset 0 2px 4px #0006,0 1px 1px #fff9;padding-block:15px 19px}
 .upper h2{color:#f2f4f4}
+.recordPicker{display:grid;grid-template-columns:28px minmax(0,1fr);gap:7px}
+.recordPicker .sleeve{width:28px;height:28px}
 .picker{display:flex;position:relative}
 .picker:after{content:'';position:absolute;right:10px;top:9px;width:6px;height:6px;border:solid #d2e7ec;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
 select{width:100%;height:28px;padding:0 26px 0 10px;border-radius:3px;color:#e2fbff;background:#17252e;box-shadow:inset 1px 2px 4px #0c1116,0 1px 0 #899297;font: .84rem Mono,monospace;text-overflow:ellipsis}
