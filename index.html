@@ -8,6 +8,7 @@
   <link rel="icon" href="logo.svg">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="console.css">
+  <link rel="stylesheet" href="arrange.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -50,6 +51,7 @@
    <div class="modes" role="group" aria-label="Gereedschap">
     <button id="editMode" aria-pressed="true" title="Kies een maat om te bewerken" aria-label="Bewerk"><i data-i="cursor"></i><span>Bewerk</span></button>
     <button id="paintMode" aria-pressed="false" title="Klik of sleep om blokken aan of uit te zetten" aria-label="Aan of uit"><i data-i="pencil"></i><span>Aan/uit</span></button>
+    <button id="rangeMode" aria-pressed="false" aria-controls="copyPanel" title="Eén of meer maten kopiëren" aria-label="Maten kopiëren"><i data-i="copy"></i><span>Kopiëren</span></button>
    </div>
    <button id="follow" class="bare" aria-pressed="false" title="Laat de editor het afspelen volgen" aria-label="Volg afspeelkop"><i data-i="follow"></i><span>Volg</span></button>
    <div class="vr"></div>
@@ -57,6 +59,7 @@
    <div class="vr"></div><button id="help" class="icon" title="Hoe werkt het?" aria-label="Hoe werkt het?"><i data-i="help"></i></button>
   </div>
  </div>
+ <section id="copyPanel" aria-label="Maten kopiëren en plakken" hidden></section>
  <section class="timeline panel" aria-label="Arrangement">
   <div class="time"><i data-i="clock"></i><span id="clock">00:00</span><em>/</em><span id="total">01:02</span><span class="meterTime" title="Maat en tel">01.1</span></div>
   <div id="tracklist"></div>
@@ -84,5 +87,6 @@
 <dialog id="hardware" aria-label="Geavanceerd instrument"><nav id="hardwareNav"></nav><div id="workbench"><div id="surface"></div></div></dialog>
 <dialog id="dialog"></dialog>
 <div id="toast" role="status"></div>
+<input type="file" id="projectFile" accept=".touche" hidden>
 <input type="file" id="file" accept="audio/*,video/mp4,video/webm,.wav,.mp3,.ogg,.flac,.aiff,.m4a,.mp4,.webm" hidden>
 </body></html>

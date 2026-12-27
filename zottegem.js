@@ -6,7 +6,7 @@ import {arrangeExtended} from './den-dust.js'
 const shortHooks=[8,20]
 export const hookBars=[16,52,80,96]
 export const hooksFor=s=>s.refrains??shortHooks
-export const title='Den Dust · Zottegem'
+export const title='Miele - Dust acid mix'
 export const isDust=s=>s.arrangement==='den-dust'
 export const hasTakes=v=>v.id==='zottegemblues'&&v.bars===8
 export const takeBars=v=>hasTakes(v)?4:v.bars

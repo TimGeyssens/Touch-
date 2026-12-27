@@ -1,0 +1,60 @@
+#rangeMode[aria-pressed=true]{color:var(--accent);background:#493528}
+#copyPanel{
+ --a:var(--accent);border:1px solid #63503c;background:linear-gradient(110deg,#302b24,#232220);
+ color:var(--text);border-radius:8px;display:grid;grid-template-columns:1fr auto;align-items:center;
+ gap:8px 12px;padding:12px 14px;margin:0 0 10px
+}
+#copyPanel .rangeRow,.rangeBtns,.rangeInfo{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rangeRow .rangeBtns,#putRange{margin-left:auto}
+#copyPanel .btn,#copyPanel input,#copyPanel .picker{height:34px}
+#copyPanel label{font-size:.875rem;gap:8px;color:var(--soft)}
+#copyPanel .picker{max-width:180px;color:var(--text)}
+#copyPanel input{width:72px;background:#171615;color:var(--text);padding:4px 6px 4px 11px;font:1rem Mono,monospace;border:1px solid #615a4f;border-radius:4px}
+#copyPanel input:invalid{border-color:#ff8259}
+.rangeInfo{grid-column:1/-1;color:var(--soft);font-size:.875rem;gap:5px 16px}
+.rangeInfo strong{font-weight:600;color:var(--accent)}
+.rangeError .rangeInfo span{color:#ffac90}
+#barSheet{user-select:none;-webkit-user-select:none}
+#barSheet.selecting :is(.clip,#ruler button,#filterStrip button){cursor:crosshair;touch-action:pan-y}
+#barSheet .rangeSource,#barSheet .rangeTarget{position:relative;--sel:#ffbd62}
+#barSheet .rangeTarget{--sel:#97caff}
+#barSheet :is(.rangeSource,.rangeTarget)::before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+ background:color-mix(in srgb,var(--sel) 19%,transparent);
+ border:1px solid var(--sel);border-radius:inherit
+}
+#barSheet #ruler :is(.rangeSource,.rangeTarget){color:#161412;background:var(--sel);font-weight:bold;box-shadow:none}
+#barSheet #ruler :is(.rangeSource,.rangeTarget)::before{display:none}
+#barSheet .rangeTarget.rangeSource::before{background:repeating-linear-gradient(135deg,#ffbd6238 0 5px,#97caff3b 5px 10px)}
+#barSheet.selecting .cliprow.dim{opacity:.68}
+#barSheet.selecting .clip.editing{box-shadow:none}
+#barSheet.selecting #filterStrip button.range{box-shadow:none}
+#copyPanel #closeRange{align-self:start}
+@media(max-width:1260px){
+ #arrHead .modes button:not(#rangeMode) span{display:none}
+ #arrHead #rangeMode{width:auto}
+ #arrHead #rangeMode span{display:inline}
+}
+@media(max-width:920px){
+ #copyPanel{gap:8px;padding:10px}
+ #copyPanel .rangeRow,.rangeBtns{gap:8px}
+ .rangeRow .rangeBtns,#putRange{margin-left:0}
+ #copyPanel input{width:60px}
+}
+@media(max-width:600px){
+ #copyPanel .picker{margin-right:35px}
+ #copyPanel{position:relative;grid-template-columns:1fr}
+ #copyPanel #closeRange{position:absolute;top:8px;right:8px}
+ #copyPanel label{gap:5px;font-size:.81rem}
+ #copyPanel .rangeBtns{width:100%}
+ #copyPanel .btn{flex-grow:1;padding:0 8px}
+ #rangeDrop #rangeBack{flex:0 0 auto;margin-right:28px}
+ #arrHead .line.options{flex-wrap:wrap}
+}
+.projectFiles{border:1px solid #554b3c;background:#282622;padding:13px;border-radius:8px;display:grid;gap:8px}
+.projectFiles .row .btn{flex:1}
+.projectFiles small{font-weight:400;margin-left:6px;color:var(--accent)}
+.relink{display:grid;gap:8px;overflow-wrap:anywhere}
+.relink input{width:100%;font-size:.875rem}
+.relink input::file-selector-button{color:inherit;background:#403d38;padding:7px 10px;border:0;border-radius:4px;cursor:pointer}
+#dialog:has(#savedList){max-height:90dvh;margin-block:auto}

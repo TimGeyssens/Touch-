@@ -71,9 +71,9 @@ export function hear(audio,start=0,end=1,reverse=false,rate=1,done=()=>{},loop=f
  player.onended=()=>{gain.disconnect();if(currentPreview===player){currentPreview=null;done()}}
  currentPreview=player;player.start()
 }
-export async function storage(action,record){
+export async function storage(action,record,assets=false){
  const db=await new Promise((ok,bad)=>{
-  const req=indexedDB.open('touche-mix',1)
+  const req=indexedDB.open(assets?'touche-clips':'touche-mix',1)
   req.onupgradeneeded=()=>req.result.createObjectStore('projects',{keyPath:'name'})
   req.onsuccess=()=>ok(req.result)
   req.onerror=()=>bad(req.error)

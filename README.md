@@ -16,11 +16,22 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open [the studio](http://127.0.0.1:8000/) in a desktop browser. Press **Space** to play. The controls are in Dutch. For hosting, serve the same files over HTTPS so the browser can load the audio processor and request microphone access.
 
+## Copy bars and move projects between browsers
+
+Click **Kopiëren** above the timeline. Drag across one instrument to select its bars, or across the bar numbers to select **Alle sporen**, including Filter FX. You can also enter **Vanaf maat** and **Aantal maten**. In copy mode, Shift-click extends the selection.
+
+- **Dupliceer** places a copy immediately after the selection. Use **Ctrl+D** or **⌘D** to repeat the operation.
+- To repeat four bars of drums twice at bar 17, select **TR-909**, set **Aantal maten** to **4** and click **Kopieer**. Set **Naar maat** to **17** and **Aantal keer** to **2**, then click **Plak**. The drum part in bars 17–24 is replaced, including rests. Other tracks stay untouched. **Ctrl+Z** or **⌘Z** undoes the entire paste.
+
+Click the track title and choose **Projectbestand → Exporteren** to save an editable `.touche` file. It stores the arrangement, tempo, instrument settings, mix and automation without audio. To reopen it, drop the file into the studio or choose **Importeren** in the same menu.
+
+Touché loads built-in samples automatically. For your own recordings, save the separate WAV clips offered at export and keep them with the project. If the clips are missing from browser storage, Touché asks you to select those WAVs when you import the arrangement.
+
 ## DigiTech Vocalist VHM5
 
-Select **Vocal → Geavanceerd** in any project, or [open the Vocalist at bar 17 of Den Dust](http://127.0.0.1:8000/#vocalist). This demo loads **002 · Paris Choir** on Miele’s first full chorus. The regular [Den Dust project](http://127.0.0.1:8000/#den-dust) still opens with the vocal effect bypassed.
+Select **Vocal → Geavanceerd** in any project, or [open the Vocalist at bar 17 of Miele - Dust acid mix](http://127.0.0.1:8000/#vocalist). This demo loads **002 · Paris Choir** on Miele’s first full chorus. The regular [Miele - Dust acid mix project](http://127.0.0.1:8000/#den-dust) still opens with the vocal effect bypassed.
 
-[![DigiTech Vocalist VHM5 on bar 17 of Den Dust with Paris Choir, three level faders and a Juno-106 chord on the keyboard](docs/screenshots/vocalist.jpg)](docs/screenshots/vocalist.jpg)
+[![DigiTech Vocalist VHM5 on bar 17 of Miele - Dust acid mix with Paris Choir, three level faders and a Juno-106 chord on the keyboard](docs/screenshots/vocalist.jpg)](docs/screenshots/vocalist.jpg)
 
 Press **Speel zang** to loop the phrase. Switch between the four buttons under the display while it plays. **Vocal** controls the original voice, **Effect** controls the added voices and **Bypass** lets you compare the result with the dry take. Press **Speel mix** to hear it with the other tracks.
 
@@ -43,7 +54,7 @@ Press **Speel zang** to loop the phrase. Switch between the four buttons under t
 
 ## Waldorf MiniWorks 4-Pole
 
-Select **Filter FX → Geavanceerd** or [open the 4-Pole on Den Dust](http://127.0.0.1:8000/#4-pole). The filter runs after the curve you draw in the compact editor. Both use the same **Input**. Choose one track, **Sample + synths** or **Hele mix** for the whole mix.
+Select **Filter FX → Geavanceerd** or [open the 4-Pole on Miele - Dust acid mix](http://127.0.0.1:8000/#4-pole). The filter runs after the curve you draw in the compact editor. Both use the same **Input**. Choose one track, **Sample + synths** or **Hele mix** for the whole mix.
 
 [![MiniWorks 4-Pole with Paris Sweep on the disco sample and offbeat triggers on steps 3, 7, 11 and 15](docs/screenshots/4-pole.jpg)](docs/screenshots/4-pole.jpg)
 
@@ -73,7 +84,7 @@ Start at [bar 25](http://127.0.0.1:8000/#hot-for-you-build) to hear the filter o
 3. Pick a pad, then click a step to place it. Click that step again to clear it. **Speel mix** plays the arrangement from the selected bar.
 4. Return to **Studio** and click the gold **Filter FX** lane. Draw below the centre line to cut highs or above it to cut bass. **Luister lus** repeats the selection with the rest of the mix.
 
-## Try Den Dust · Zottegem
+## Try Miele - Dust acid mix
 
 Open [the 3:44 acid mix](http://127.0.0.1:8000/#den-dust). The 112-bar arrangement runs at 120 BPM. The sampler, TR-909, Juno-106, TB-303 and vocal are independently editable.
 
@@ -85,7 +96,7 @@ Press **Vanaf zang** to start at bar 7 or [open the vocal editor](http://127.0.0
 | Two-bar phrase ending on “geboren” | 13, 43, 91 |
 | Full chorus (**Refrein** 1–4) | 17, 53, 81, 97 |
 
-[![Den Dust vocal editor at bar 7 with the short vocal menu, four chorus buttons and the sliced Miele takes](docs/screenshots/den-dust-vocal.jpg)](docs/screenshots/den-dust-vocal.jpg)
+[![Miele - Dust acid mix vocal editor at bar 7 with the short vocal menu, four chorus buttons and the sliced Miele takes](docs/screenshots/den-dust-vocal.jpg)](docs/screenshots/den-dust-vocal.jpg)
 
 Use **Vanaf acid** to hear the 16-bar bass solo, or [open the TB-303 at bar 65](http://127.0.0.1:8000/#den-dust-acid) and press **Space**. With **Auto FX** on, **Begin** and **Einde** set the filter movement relative to the Cutoff knob for each bar. **Vlak** clears that bar’s sweep. The [short mix](http://127.0.0.1:8000/#den-dust-kort) is still available by direct link.
 
@@ -121,10 +132,10 @@ Open [the eight-bar sweep](http://127.0.0.1:8000/#pronto-filter) and press **Lui
 
 The six hardware panels are independent software interpretations of the E-mu SP-1200, Roland TR-909, Roland Juno-106, Roland TB-303, [DigiTech Vocalist VHM5](vocalist/) and [Waldorf MiniWorks 4-Pole](4pole/). The studio uses the Web Audio API. [Live playback](processor.js) and [WAV export](bounce.js) share the same [audio engine](music.js).
 
-*Den Dust* pairs Gianni Riso’s *Disco Shy* with two vocal takes from Miele’s *Zottegem blues*. *Pronto, Amore* pairs Pino D’Angiò’s *Perdoni tenente* with Jocelyn Brown’s *Love’s Gonna Get You*. The *Lady* demo uses excerpts from Chic’s *Soup for One* and Modjo’s *Lady (Hear Me Tonight)*. The Bob Sinclar edit combines a sampled riff from *I Feel For You* with additional instrumentation. Open **?** in the studio for source details. Use audio you have permission to share when publishing a mix.
+*Miele - Dust acid mix* pairs Gianni Riso’s *Disco Shy* with two vocal takes from Miele’s *Zottegem blues*. *Pronto, Amore* pairs Pino D’Angiò’s *Perdoni tenente* with Jocelyn Brown’s *Love’s Gonna Get You*. The *Lady* demo uses excerpts from Chic’s *Soup for One* and Modjo’s *Lady (Hear Me Tonight)*. The Bob Sinclar edit combines a sampled riff from *I Feel For You* with additional instrumentation. Open **?** in the studio for source details. Use audio you have permission to share when publishing a mix.
 
 The Disco Sampler and SP-1200 share five record-based loops. Click a sleeve in either sampler to enlarge it. See the [sleeve credits](docs/covers.md) for each release. Older synthetic loops remain in [samples](samples/) so saved sessions can still load them. The [fonts](fonts/) are included locally. Each typeface has a matching Open Font License file.
 
 ## Tests
 
-With Node.js 22 or newer, run `npm test` from the repository root. The tests cover the instruments, bar editing, sample timing, filter automation, 4-Pole routing and triggers, MIDI and SysEx, vocal cuts, demo arrangements and WAV rendering. The [Vocalist tests](tests/test-vocalist.mjs) check all 48 variations, pitch tracking at three sample rates, compatibility with existing projects and sample-by-sample agreement between playback and WAV export. No npm dependencies are required.
+With Node.js 22 or newer, run `npm test` from the repository root. The tests cover the instruments, [copying ranges of bars](tests/test-arrange.mjs), [project export and import](tests/test-project-file.mjs), sample timing, filter automation, 4-Pole routing and triggers, MIDI and SysEx, vocal cuts, demo arrangements and WAV rendering. The [Vocalist tests](tests/test-vocalist.mjs) check all 48 variations, pitch tracking at three sample rates, compatibility with existing projects and sample-by-sample agreement between playback and WAV export. No npm dependencies are required.

@@ -6,6 +6,7 @@ import {sectionsFor} from '../addons.js'
 
 const s=zottegem(),sr=44100
 const frames=songSteps(s)*15*sr/s.bpm
+assert.equal(s.name,'Miele - Dust acid mix')
 assert.equal(frames,sr*224)
 assert.equal(s.bars.length,112)
 assert.equal(s.clips.length,5)
@@ -52,6 +53,7 @@ for(const bars of [1,2,4,8]){
 }
 assert.deepEqual(upgradeDust(expandProject(JSON.parse(JSON.stringify(s)))),s)
 const old=shortDust()
+assert.equal(old.name,s.name+' · Kort')
 assert.equal(upgradeDust(structuredClone(old)).span,2)
 assert.ok(!old.bars.some(b=>b.acid.motion||b.vocal.cut))
 let glides=0
@@ -139,4 +141,4 @@ for(let bar=0;bar<112;bar++){
 }
 assert.ok(peak>.45&&peak<.95)
 if(process.argv[2])writeFileSync(process.argv[2],output)
-console.log('PASS | Den Dust · 112 bars, 5 lanes, '+glides+' pitch slides during solo, 224 s stereo, peak '+peak)
+console.log('PASS | Miele - Dust acid mix · 112 bars, 5 lanes, '+glides+' pitch slides during solo, 224 s stereo, peak '+peak)
