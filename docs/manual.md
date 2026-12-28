@@ -8,6 +8,7 @@ The studio controls are in Dutch. This guide uses the labels you see on screen. 
 | --- | --- |
 | Hear one part or loop a section | [Timeline and mixer](#timeline-and-mixer) |
 | Repeat a pattern or a complete passage | [Copying bars](#copying-bars) |
+| Check what changes for a bar or the whole track | [Instrument overview](#instrument-overview) |
 | Cut a loop and play it on pads | [Disco Sampler and SP-1200](#disco-sampler-and-sp-1200) |
 | Write drums, chords or a bass line | [TR-909](#tr-909) · [Juno-106](#juno-106) · [TB-303](#tb-303) |
 | Record a voice or add harmonies | [Vocal and Vocalist](#vocal-and-vocalist) |
@@ -73,6 +74,21 @@ Use **Kopiëren** above the timeline to preserve silences as well as notes. The 
 
 The small copy and paste icons **inside an instrument editor** copy a single pattern within that lane and switch the destination bar on. Use these to bring back a pattern from a disabled block.
 
+## Instrument overview
+
+Select a bar and click **Geavanceerd**. The editor and the panel work on the same project. Pick an instrument below for its instructions or follow a function link to jump straight to its controls.
+
+| Instrument | Per bar | Across the track |
+| --- | --- | --- |
+| [Disco Sampler / SP-1200](#disco-sampler-and-sp-1200) | [Slice order](#arrange-eight-slices), SP steps and sample filter | Source, pitch, direction and [individual pad settings](#the-eight-sp-1200-faders) |
+| [TR-909](#tr-909) | Hits, [accents and fills](#accents-and-fills) | [Drum sounds, punch and shuffle](#drum-sounds-and-timing) |
+| [Juno-106](#juno-106) | [Chord, custom notes and length](#chords-and-custom-notes) | [Patch, filter and chorus](#from-waveform-to-chord-sound) |
+| [TB-303](#tb-303) | [Notes, root, accent and slide](#edit-a-bass-line-step-by-step) plus any cutoff movement | [Waveform, filter, gate and drive](#shaping-the-tb-303-sound) |
+| [Vocal / Vocalist](#vocal-and-vocalist) | [Vocal fragment](#record-and-place-a-voice), melody and panel chord | Recording, [vocal mode](#the-seven-vocal-modes) and [voice mix](#mixing-and-saving-voices) |
+| [Filter FX / 4-Pole](#filter-fx-and-4-pole) | [Drawn curve](#draw-an-eight-bar-build) and triggers | Target, resonance and [the six rows of the 4-Pole](#the-six-rows-of-the-4-pole) |
+
+**Want to experiment without changing other bars?** Duplicate a bar to try a different pattern. Save a separate project version for a different sound, recording or pad setting. The tempo control on a device changes the BPM of the entire project. The panel’s **WAV** button exports one bar. [Export WAV](#saving-and-exporting) in the studio renders the track or a section.
+
 ## Disco Sampler and SP-1200
 
 ### Cut a loop
@@ -95,15 +111,43 @@ Touché divides the source into eight slices. **Loop** edits their shared order.
 - **Pitch**, **Reverse** and **Trim** affect the whole source. **Reverse** plays each slice backwards. **Achterstevoren** in the pattern menu reverses the order.
 - In a regular bar, **Reset** restores the shared order. In an SP bar it first removes the individual step pattern. Use **Begin** and **Einde** to sweep the sample filter in that bar. Listen in the mix with **Auto FX** enabled.
 
+**Try a different order.** Select **Loop** or **Maat** first. **Variatie** shuffles the slices in that selection. **Patroon… → Origineel** puts them in order again. **Disco cut** brings an early slice back and **Stutter** repeats short sections. While **Inspelen** is active, click a pad to choose the next position to fill. **Stop invoer** leaves the remaining positions untouched.
+
+**Compare A and B.** Keep your first version in **A**, switch to **B** and build an alternative. Both use the same recording. Each can have its own order, pitch, direction, bar overrides, SP pads and step patterns. Switching affects the whole sampler lane. Save a project copy before changing the source.
+
 ### Program the SP-1200
 
 [![SP-1200 with eight pads, faders, a waveform and sixteen steps](screenshots/sp-1200.jpg)](screenshots/sp-1200.jpg)
 
 Open [the SP-1200 at bar 17](https://timgeyssens.github.io/Touch-/#sp-1200) in *Pronto, Amore*. Pick a pad and click a step to place it. Click again to remove the hit. Each new hit cuts off the previous one. **Record** captures pad hits on the nearest sixteenth note. Press it again to finish.
 
-Bank **A** starts with the original slices, **B** with short cuts and **C** with reversed slices. **Multi pitch** replaces bank **D** with eight pitches of the selected pad. Select a parameter on the left to assign the eight faders. **Start** and **End** trim one pad. **Tune** changes its pitch. The changes apply everywhere that pad plays.
+**Assign a source to a pad.** Choose a bank with **A–D** and a pad with **1–8**. Click one of the eight slices in the top waveform to assign it to the pad. For example, **B3 · SLICE 05** means that pad B3 plays slice 5. A step refers to B3, so changing the pad affects every occurrence of B3.
 
-Compare **12 bit**, **45 / 33** and **Clean** on the same pattern. **Bypass** plays the underlying sampler. Editing the SP reactivates it.
+Bank **A** starts with the original slices, **B** with short cuts and **C** with reversed slices. **Multi pitch** fills **D** with eight pitches of the selected pad, replacing that bank’s previous contents.
+
+### The eight SP-1200 faders
+
+Choose a function on the left. Each fader controls that parameter for the pad below it. Double-click to reset just that value.
+
+| Function | What to listen for |
+| --- | --- |
+| **Mix** | Sets one pad’s volume. Bring a loud horn stab down without lowering the rest of the loop. |
+| **Tune** | Adds −12 to +12 semitones to the overall **Pitch**. Raising the pitch makes the pad play faster and finish sooner. |
+| **Decay** | Controls how fast the sound fades. Lower it for a short stab. At 100 the level holds until the end or the next hit. |
+| **Start** and **End** | Trim within the assigned slice. Raise Start to remove a lead-in. Lower End to keep the next attack out of the pad. |
+| **Filter** | Lower it to remove treble from one pad. The sampler’s bar filter affects the entire bar. |
+| **Reverse** | Flips the selected pad. If the sampler’s global Reverse is on too, this pad plays forwards again. |
+
+**Track sound.** Choose **Clean** for clarity, **12 bit** for grit or **45 / 33** for a darker result. **Drive** adds saturation. **Mix volume** sets the level of the whole sampler. **Bypass** plays the underlying loop in the mix. You can still audition SP pads. Editing a pad or step reactivates the SP.
+
+| Button | What changes |
+| --- | --- |
+| **Wis maat** | Creates an empty sixteen-step SP pattern. The bar stays silent while the SP is active. |
+| **Origineel** | Removes the bar’s SP pattern. The local slice order or the shared loop plays through the current pads. |
+| **Reset pad** | Restores the selected pad’s source and basic settings everywhere it plays. The steps stay in place. |
+| **Save** | Saves the entire project in this browser. |
+
+**Try a short break.** Work on a copy of a busy bar. Press **Wis maat**, select a pad from bank B and place it on the final step. Use **Met beat** to check its timing against the guide beat. Press **Speel mix** to hear how the next bar starts. Choose **Origineel** to return to the underlying sequence.
 
 ## TR-909
 
@@ -111,11 +155,30 @@ Click an instrument name to hear it. Each row has sixteen steps. Repeated clicks
 
 [![TR-909 with eleven drum voices and a sixteen-step sequencer](screenshots/tr-909.jpg)](screenshots/tr-909.jpg)
 
-Under **Geavanceerd**, choose a voice at the top. Adjust **Level**, **Tune** and **Decay**. The small **M** and **S** buttons act on a single drum sound. **Clear** clears just the selected row.
+### Drum sounds and timing
 
-- **BD Punch** controls the same setting as **Kick Punch** in the studio. Increase it while listening to the bass. If the low end becomes muddy, shorten the kick’s **Decay** first.
-- **Shuffle** adjusts timing. **Flam** places a double hit. **Flam time** sets the separation.
-- **Accent** selects a separate accent row. **Total accent** sets its strength. Sound settings apply across the track.
+In **Geavanceerd**, select the voice name at the top of a channel. Click the pad at the bottom to hear it as well. The sixteen step keys now show that row. The small **M** and **S** buttons act on a single drum sound. The timeline buttons control the entire kit.
+
+**Pad labels.** BD is the kick, SD the snare, CP the clap and RS the rimshot. CH and OH are the closed and open hats. LT, MT and HT are the low, mid and high toms. CY is the crash and RD the ride.
+
+| Control | Function | Listening tip |
+| --- | --- | --- |
+| Channel **Level** | Sets the level of one voice | Balance kick and snare first. The separate **Level** under Drum control adjusts the whole kit. |
+| **Tune** | Changes the voice’s playback speed and pitch | Tune the toms relative to each other. A higher setting shortens the hit too. |
+| **Decay** | Adjusts how long a hit rings out | Shorten the kick if it masks the next bass note. The open and closed hats cut each other off. |
+| **BD Attack** | Shapes the initial click of the kick | Raise it until the kick comes through on small speakers. |
+| **BD Punch** | Adds weight near the start of the kick and reins in the low tail | This is **Kick Punch** in the studio. Set it while listening to the TB-303. |
+| **SD Tone** and **SD Snappy** | Tone controls the lower body of the snare. Snappy controls its noisy top. | Raise Snappy if the snare disappears behind a clap. |
+| **Shuffle** | Delays even steps 2, 4, 6 and so on | A four-on-the-floor kick stays put. Add a hat on an even step to hear the timing change. |
+
+### Accents and fills
+
+- **One hit.** Click an ordinary hit again to accent it. Another click turns it off.
+- **Several voices.** Press **Accent** under Step write and select the steps to emphasise. Every hit at those positions gets the extra emphasis. **Total accent** sets the strength. Press **Accent** again to return to the kick.
+- **Flam.** Select a drum voice, turn on **Flam** and click a step for a double hit. **Flam time** moves the second strike closer or further away. Turn Flam off to enter regular hits again.
+- **Clear** clears just the selected row, including the accent row if selected. Under **Pattern select**, **House**, **Disco**, **Acid**, **Break** and **Fill** replace every row of the current bar. Sound settings apply across the track.
+
+**Try a transition.** Duplicate a drum bar and choose **Fill** in the copy. Listen from the preceding bar. If the fill feels busy, select a tom and use **Clear** on that row. You can thin out the transition without reprogramming the remaining drums.
 
 ## Juno-106
 
@@ -123,9 +186,41 @@ Choose a chord for the bar under **Akkoord**. Enable a few steps in **Chord**. A
 
 [![Juno-106 with patch banks, faders, keys and a chord sequence](screenshots/juno-106.jpg)](screenshots/juno-106.jpg)
 
-Under **Geavanceerd**, choose bank **A** or **B** and a number from **1–8**. Selecting a patch or moving a fader activates the six-voice synth for the entire track. Press **Write** and a number to save the sound in bank **U**. Save the project afterwards.
+### Chords and custom notes
 
-To change the chord on **one step**, press **Inspelen** and choose the step. Play one or more keys together and release them. The notes are stored and the editor advances. **Rust** enters a rest. Active steps without their own notes follow the bar’s chord.
+Under **Geavanceerd**, click the speaker icon to hear the selected **Akkoord**. **Duur** sets the note length for the active steps of this bar. On **Auto**, accented hits last longer than ordinary hits. For precise timing, pick a fixed length from half a step to sixteen steps. The patch can continue ringing during release.
+
+1. Click **Inspelen** and choose the step to replace. Press one key or play several together. Release them to store the notes and advance one step.
+2. **Rust** clears this step and advances. Press **Inspelen** again to stop early. Entry ends automatically after step 16.
+3. Other active steps follow **Akkoord**. If you change the chord, notes you entered yourself stay in place. Turn a custom step off and on to make it follow the chord again. **Wis maat** clears the sequence for this bar, including custom notes.
+
+### From waveform to chord sound
+
+Choose **A** or **B** and a number from **1–8**. **Manual** uses the current fader positions. Selecting a patch or moving a fader activates the six-voice Juno for the entire track. The compact **Cutoff**, **Release**, **Sub osc** and **Chorus** controls edit the same sound.
+
+To build a patch, follow the signal across the panel. The **DCO** generates the sound, the **HPF** trims bass, the **VCF** shapes brightness and the **VCA** controls volume. An **envelope** shapes each note over time. The **LFO** cycles a parameter up and down.
+
+| Section | What it controls | How to hear it |
+| --- | --- | --- |
+| **DCO · Range** | Oscillator octave | 8′ is the reference. 16′ plays an octave lower and 4′ an octave higher. |
+| **Wave · Saw / Pulse** | Basic waveforms | Saw sounds bright and rich, pulse more hollow. Turn both on for a fuller tone. |
+| **PWM** and **LFO** under Wave | Pulse width | Enable Pulse. Set the width manually with PWM or switch LFO on to make it move. |
+| **Sub / Noise** | A lower oscillator and noise | Sub adds weight. A little Noise roughens the attack. |
+| **LFO · Rate / Delay** | Speed and onset of the repeating movement | Hold a note. Raise **DCO LFO** for vibrato or **VCF LFO** to cycle the brightness. |
+| **HPF · Freq** | Bass before the main filter | 0 boosts bass, 1 is flat, 2 and 3 remove progressively more low end. Use this to make space for the bass line. |
+| **VCF · Freq / Res** | Treble cutoff and emphasis at the cutoff | Lower Freq and gradually increase Res to bring out the filter movement. |
+| **VCF · Env / Pol / Kybd** | Filter movement per note | Env sets the amount. Pol reverses its direction. Kybd opens the filter more on higher notes. |
+| **VCA · Env / Gate / Level** | The volume contour | Env follows the four ENV faders. Gate follows the key or programmed note length. Level sets the patch output. |
+| **ENV · A / D / S / R** | The shape of a single hit | Attack is the time to the peak. Decay is the time from the peak to Sustain, the held level. Release controls the fade after you let go. |
+| **Chorus · Off / I / II / Mix** | Width and movement | Compare I with the faster, deeper II. Mix blends in the effect. Off lets you hear the dry sound. |
+
+### Voices, keyboard and memory
+
+- **Poly 1** favours free voices. **Poly 2** reuses the voice assigned to the same note. **Uni** stacks all six voices on one pitch. In a pattern you then hear only the first note of each chord.
+- **Portamento** glides between pitches. Try it in Uni. **Hold** sustains played keys. **Bender** bends the pitch and springs back. Hold the **LFO** button beside Hold for temporary vibrato. **Z / X** shifts the keyboard by an octave.
+- **Write → 1–8** stores the patch in that slot of this project’s **U** bank. Press Write again before choosing a number to cancel. Save the project afterwards. Chords and steps stay in the timeline.
+
+**Try two versions.** Choose **A2 · Disco stab**, set **Duur** to one step and listen with the drums. Compare **A1 · French strings** at four steps. If chord tails overlap, reduce **R** first. Shorten **Duur** to shorten the held part of the note.
 
 ## TB-303
 
@@ -137,7 +232,30 @@ Open [the Miele acid solo at bar 65](https://timgeyssens.github.io/Touch-/#den-d
 
 In this demo, **Cutoff · maat** shows two offsets from the main Cutoff knob. Set **Begin** to −20 and **Einde** to +20. **Vlak** clears that bar’s movement. Switch **Auto FX** off to compare. For a new track without this row, route [Filter FX](#filter-fx-and-4-pole) to the TB-303 alone.
 
-In **Geavanceerd**, choosing a pattern from the **Pattern** display replaces the selected bar. Sound settings affect the whole track. Use **R** for a rest, **V** for accent, **B** for slide and **−** or **+** for octave shifts.
+### Edit a bass line step by step
+
+In **Geavanceerd**, select one of the sixteen steps, then a key under **Pitch**. **Down / Up** shifts the note by an octave. **Rest** switches the note off and back on. Accent and Slide become available when the step has a note.
+
+| Control | Function |
+| --- | --- |
+| Step **Accent** | Adds volume and filter emphasis to that note. The **Accent** knob sets the strength for all marked notes. |
+| Step **Slide** | Connects this note to the next. Turn Slide on for the first of two adjacent notes at different pitches. A rest breaks the connection. |
+| **Gate** | Sets how long an ordinary note stays open relative to a step. Lower it for short attacks. A slide keeps the connection open. |
+| **Pattern** and its arrows | Load a pattern into the selected bar and its associated sound across the whole track. The bar arrows above the panel only move the selection. |
+| **Random / Clear** | Random replaces the sequence in this bar. Clear turns all sixteen steps into rests after confirmation. Copy the bar first to keep a variation. |
+
+### Shaping the TB-303 sound
+
+| Control | What changes |
+| --- | --- |
+| **Wave** | Switches between a bright sawtooth and a more hollow square wave. |
+| **Tuning** | Adjusts the entire track by up to one semitone either way. The centre is 0 cents. **Grondtoon** in the compact editor applies to one bar. |
+| **Cutoff Freq** | Sets how much treble passes through the filter. Start low to hear the filter movement. |
+| **Resonance** | Emphasises the region around the cutoff. Higher values produce the characteristic sharp peak. |
+| **Env Mod / Decay** | Env Mod sets the amount of filter movement at each attack. Decay controls how quickly it falls back. Try Decay on an unaccented note. |
+| **Drive / Volume** | Drive adds distortion. Volume sets the level of the TB-303 lane. Match the volume when comparing sounds. |
+
+**Try a glide.** Put two different pitches on adjacent steps. Listen without Slide, then switch it on for the first note and accent the second. Shorten Gate on the ordinary notes to hear the difference. Use **← / →** to select steps, **R** for rest, **V** for accent, **B** for slide and **− / +** for octave shifts.
 
 ## Vocal and Vocalist
 
@@ -165,12 +283,39 @@ Open [the Vocalist at bar 17](https://timgeyssens.github.io/Touch-/#vocalist) or
 | 3 · Detune | Slight pitch differences widen the voice. |
 | 4 · 16 banden | The voice shapes the sound of a synth chord. |
 
-Balance the original with **Vocal** and the added voices with **Effect**. Use **Bypass** to hear the dry take. Click **Speel mix** and check whether you can still make out the words.
+### The seven vocal modes
 
-- In **Vocoder**, play up to four keys on the panel to set a chord for the current bar. Set **Bron** to **Juno-106** to follow the synth again.
-- **Scalic** follows a scale, **Chromatic** uses fixed intervals and **Pitch Correct** moves the voice towards the selected scale. The **Parameter** pad selects and changes settings.
-- Each of the twelve programs has four variations. **Store** saves them together in one of 128 user slots. Save the project afterwards.
-- **Utility → Verbind MIDI** connects a keyboard in browsers with Web MIDI support. Live MIDI notes are temporary. Enter chords with the panel keys to keep them in the WAV export.
+**Program** loads a complete sound. The four variations below the display are editable versions within that program. Use the **Parameter** pad to move left or right between settings and up or down to change a value. Click the fader icon to see all the settings for the current mode.
+
+| Mode | How pitches are chosen | When to use it |
+| --- | --- | --- |
+| **16 banden** | The voice controls sixteen frequency bands of a synthesizer. **Bron** selects the melody, an added lower octave, the Juno or panel keys. | For a distinctly robotic voice. Raise **Air** if consonants disappear. |
+| **Vocoder** | The recording itself follows the target pitches. **Voicing** distributes the voices across the notes. | For a sung chord that follows the Juno or the melody. |
+| **Chordal** | Finds chord tones around the singer. Use **Juno-106** or select **Toetsen**, a root and a chord type. | For harmonies that respond to each chord change. |
+| **Scalic** | Follows the chosen root and scale. The intervals for **Stem 1–4** count steps of that scale. | For a second voice that follows the melody within the key. |
+| **Chromatic** | Shifts each voice by a fixed number of semitones from −12 to +12. | For an octave double or intentionally parallel harmony. |
+| **Detune** | Shifts each voice by up to 25 cents in either direction. A hundred cents is one semitone. | For a wider double without introducing another chord. |
+| **Pitch Correct** | Pulls the singer towards the nearest note of the chosen scale. **Correctie** sets the strength. | For a tighter melody. Check the root and scale first. |
+
+**What do the keys do?** In Vocoder and 16 banden you can select up to four notes for this bar. Choose **Bron → Juno-106** to follow the synth again. In Chordal, Scalic and Pitch Correct the keys set the root for the sound. In Chromatic and Detune they only give a reference tone when playback is stopped and the tone is enabled.
+
+### Mixing and saving voices
+
+| Control | Function |
+| --- | --- |
+| **Input / Vocal / Effect** | Input sets the level before processing. Vocal brings in the original voice. Effect controls the processed voices. Loop **Speel zang** and compare regularly with **Bypass**. |
+| **Stem 1–4 / Uit** | Give each voice its own interval. Choose Uit to silence an individual voice. Units depend on the mode. |
+| **Voicing / Octaaf** | In Vocoder, **Normal** follows individual notes. **Doubled** uses two voices per note. **Mono** starts every voice from the first note. Octaaf shifts the group. |
+| **Vibrato / Glide** | Vibrato adds periodic pitch changes. Glide smooths transitions to the next pitch. Lower Glide if quick syllables take too long to reach their notes. |
+| **Stereo / Detune** | Stereo spreads harmony voices left and right. In modes that offer it, the Detune control adds small tuning differences between voices. |
+| **Release / Air / Spread** | In 16 banden, Release sets how long the bands ring out. Air brings out breath and consonants. Spread slightly detunes the synth voices relative to one another. |
+| **Utility → Gate / De-esser** | Gate sets the input level at which harmonies respond. Lower the threshold if softer syllables disappear. Raise De-esser to tame sharp sibilants in the backing voices. |
+
+**Try a subtle double.** Select **Detune**, set two voices to −7 and +7 cents and turn the other two off. Start with Effect down and bring the backing voices in gradually under the original. Use **Speel mix** to check that you can still make out the words. Press **B** to compare with the dry take. **1–4** switches variations.
+
+**Store** saves all four variations together. Name the program, select a free slot from **U001** to **U128** and click **Bewaar programma**. Do this before loading another program. Save your Touché project afterwards. Keys and melody belong to individual bars. The active sound applies to the whole track.
+
+Use **Utility → Verbind MIDI** to choose a keyboard and MIDI channel in browsers with Web MIDI support. Live MIDI notes are temporary. Enter a permanent chord with the panel keys before exporting a WAV.
 
 ## Filter FX and 4-Pole
 
@@ -201,9 +346,35 @@ Open [the 4-Pole at bar 9](https://timgeyssens.github.io/Touch-/#4-pole) or choo
 
 1. Start with **01 · Paris Sweep**. Choose a row with **Mode** or click it. Drag **Cutoff** and **Resonance**. **Shift** selects the orange functions. **Mix** blends the filtered signal with the original input.
 2. Choose **19 · Déclencheur**, set **Lus** to **1 maat** and select **Patroon… → Offbeat**. Steps 3, 7, 11 and 15 trigger the filter and volume envelopes between kicks. Edit the steps per bar. The sound is shared.
-3. **Shift + Compare** lets you check the saved sound. Press **Shift + Store**, select slot 01–20 and confirm with **Shift + Store**. Factory programs remain in 21–40.
+3. Lower **Mix** if the sample loses stereo width. The 4-Pole sums left and right before filtering, then positions the result with **Panning**. Mix blends the original stereo signal back in.
 
-**MIDI → Verbind MIDI** connects a controller. The MIDI panel also exchanges a program or a bank of twenty sounds as a SysEx file. **Shift + Dump** exports the current sound. Save the project as well to keep steps and settings such as sync, gain and mix. **Manual Trigger** or **T** auditions the envelopes. Program the steps you want to hear on export.
+### The six rows of the 4-Pole
+
+Click a row or press **Mode** to advance. The four knobs correspond to the four columns of the selected row. The red knob controls the first column. Click the blue **Shift** button on the unit to select the orange functions. Click it again to return. Double-click a knob to restore its starting value.
+
+| Row | Knobs from left to right | Function |
+| --- | --- | --- |
+| **1 · VCF** | Attack, Decay, Sustain, Release | Brightness after a trigger. A short Attack opens the filter quickly. Set **VCF Env Cutoff** in row 3 above zero to hear it. |
+| **2 · VCA** | Attack, Decay, Sustain, Release | Volume after a trigger. Raise **VCA Env Volume** in row 3 and lower the base volume in row 5 to make short pulses. |
+| **3 · Envelopes and LFO** | VCF Env Cutoff, VCA Env Volume, LFO Speed, Speed Mod | The first two set how much the envelopes affect the sound. Negative values reverse the movement. The other two set the rate of repetition and how much it varies. |
+| **4 · Modulation** | Cutoff Mod, Reso Mod, Volume Mod, Pan Mod | Sets the depth and direction of movement for each destination. Use **Shift → Src** in the same column to select its source. Zero means no movement. |
+| **5 · Filter and output** | Cutoff, Resonance, Volume, Panning | Set the baseline sound here. Cutoff adjusts brightness and Resonance emphasises the cutoff region. Volume and Panning set the processed sound’s level and stereo position. |
+| **6 · Trigger and MIDI** | Gate Time, Source, MIDI Control, MIDI Channel | Gate Time sets how soon another audio peak can retrigger the envelopes. Source selects **Audio**, **MIDI** or **All**. Choose a channel or use **Omni** to receive all channels. |
+
+An **envelope** describes movement after a trigger. Attack sets the time to the peak. Decay moves from the peak to Sustain, the level held while the trigger remains active. Release controls the fade after letting go. An **LFO** repeats a movement during playback.
+
+**Sync the filter to the beat.** Select row 4, use Shift to set the first source to **LFO**, turn Shift off and raise **Cutoff Mod**. Select **LFO sync → 1 maat**. Set **Cutoff** in row 5 halfway open to hear the movement clearly. In row 3, use Shift on the third knob to choose a waveform. **Sine** moves smoothly, **Pulse** switches between two levels and **Sample & Hold** picks a new value on each cycle. Turning **LFO Speed** returns the rate to **Vrij**.
+
+**Trigger from the sample itself.** Choose **Audio** in row 6. Set **Gain** for the source level. Lower **Trigger Level** until the loudest hits open the filter. If quieter hits also trigger it, raise the threshold. Under **Shift → Trigger**, **Multi** allows new triggers while a note is held. **Single** waits for the previous gate to close.
+
+**Program a pattern.** **Lus** sets how many bars you hear. The sixteen buttons edit only the selected bar. Toggle a step or choose **Op elke tel**, **Offbeat** or **Funk**. **Wis triggers** clears the steps while preserving the drawn filter curve. **Manual Trigger** or **T** auditions the envelopes. Only programmed steps are included as step triggers in the WAV.
+
+### Storing sounds and using MIDI
+
+- **Compare and Store.** After an edit, choose **Shift + Compare** to hear the stored sound. Turn Compare off again. Press **Shift + Store**, choose slot 01–20 with the arrows and confirm with **Shift + Store**. **Mode** cancels. The original Touché programs remain in 21–40.
+- **MIDI → Verbind MIDI** lets you choose an input and output. Both start off. The input receives notes, program changes and controller movements. On the chosen output, **Ctr** transmits knob changes. **CtS** also sends the signal level.
+- **Klank .syx** or **Shift + Dump** exports one sound. **Bank .syx** saves twenty user slots. Select **Importeer .syx** to load them. Store a single imported sound with Store. Importing a bank replaces all twenty user slots after confirmation.
+- Save the **.touche** project too to preserve trigger steps, LFO sync, Gain, Trigger Level and Mix.
 
 ## Master FX
 
@@ -215,7 +386,16 @@ Three switches control different parts of the sound. Check one layer at a time w
 | **Filter FX** | The drawn curve and 4-Pole on the selected input |
 | **Master FX** | The effects rack next to the instrument editor |
 
-Start with **Sidechain** low. Raise it while the kick and sample play together. The sample and synths briefly dip with each kick. **Filter** and **Resonance** shape the same group. Add **Delay** or **Reverb** for space. **Drive** colours the mix. Compare with the **Master FX** power switch and set the output level with **Master**.
+| Control | Where to hear the effect |
+| --- | --- |
+| **Filter / Resonance** | Filter removes treble from the sampler, Juno and TB-303. Resonance emphasises the region near the cutoff. |
+| **Sidechain** | Each audible kick briefly lowers the same three tracks. Raise it until you hear the sample swell between kicks. |
+| **Delay** | Adds rhythmic repeats to the sampler, synths and vocals. The delay follows the tempo at three sixteenth notes. |
+| **Reverb** | Adds a room tail to the same group. Keep it low if short vocal phrases blur together. |
+| **Drive** | Adds saturation to the entire mix, including the drums. Compare at the same listening volume. |
+| **Master** | Sets the output level. Use the individual track faders to balance the instruments. |
+
+**Listen for sidechain.** Turn **S** on for both sampler and TR-909. Choose a bar with an active kick and sample and play the mix. Compare Sidechain at zero with a higher setting. In the sampler’s **Solo maat** preview, the arrangement’s kick is absent. **Met beat** uses a fixed guide beat there. Turn both S buttons off afterwards.
 
 Drag a knob up or down. Hold **Shift** for smaller changes. Double-click to restore its default.
 

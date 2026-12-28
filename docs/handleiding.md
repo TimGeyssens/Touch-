@@ -8,6 +8,7 @@ Begin met [je eerste 16 maten](#je-eerste-16-maten) als je zelf een track wilt m
 | --- | --- |
 | Een instrument apart horen of een sectie herhalen | [Tijdlijn en mixer](#tijdlijn-en-mixer) |
 | Een patroon of een hele passage herhalen | [Maten kopiëren](#maten-kopiëren) |
+| Opzoeken wat één maat of het hele spoor verandert | [Instrumentenoverzicht](#instrumentenoverzicht) |
 | Een plaat verknippen en pads programmeren | [Disco Sampler en SP-1200](#disco-sampler-en-sp-1200) |
 | Drums, akkoorden of een baslijn maken | [TR-909](#tr-909) · [Juno-106](#juno-106) · [TB-303](#tb-303) |
 | Een stem opnemen of harmonieën toevoegen | [Vocal en Vocalist](#vocal-en-vocalist) |
@@ -73,6 +74,21 @@ Gebruik **Kopiëren** boven de tijdlijn als ook de stiltes moeten meekomen. Je b
 
 De twee kleine kopieer- en plakknoppen **in de instrumenteditor** werken anders. Ze kopiëren één patroon op hetzelfde spoor en zetten de doelmaat aan. Handig om een uitgeschakelde maat opnieuw te gebruiken.
 
+## Instrumentenoverzicht
+
+Kies een maat en klik op **Geavanceerd**. De editor en het apparaat bewerken hetzelfde project. Klik hieronder op een apparaat voor de bediening of op een functie om meteen bij de juiste knoppen te komen.
+
+| Apparaat | Per maat | Voor het hele spoor |
+| --- | --- | --- |
+| [Disco Sampler / SP-1200](#disco-sampler-en-sp-1200) | [Volgorde van de slices](#acht-fragmenten), SP-stappen en samplefilter | Bron, pitch, afspeelrichting en [instellingen per pad](#de-acht-schuiven-van-de-sp-1200) |
+| [TR-909](#tr-909) | Slagen, [accenten en fills](#accenten-en-fills) | [Drumklanken, punch en shuffle](#drumklanken-en-timing) |
+| [Juno-106](#juno-106) | [Akkoord, eigen noten en duur](#akkoorden-en-eigen-noten) | [Klank, filter en chorus](#van-golfvorm-tot-akkoordklank) |
+| [TB-303](#tb-303) | [Noten, grondtoon, accent, slide](#een-baslijn-stap-voor-stap-bewerken) en eventuele cutoffbeweging | [Golfvorm, filter, gate en drive](#de-klank-van-de-tb-303) |
+| [Vocal / Vocalist](#vocal-en-vocalist) | [Zangfragment](#zang-opnemen-en-plaatsen), melodie en toetsakkoord | Opname, [zangmodus](#de-zeven-zangmodi) en [stemmenmix](#stemmen-mengen-en-bewaren) |
+| [Filter FX / 4-Pole](#filter-fx-en-4-pole) | [Getekende beweging](#een-opbouw-van-acht-maten) en triggers | Doel, resonantie en [de zes rijen van de 4-Pole](#de-zes-rijen-van-de-4-pole) |
+
+**Even testen zonder je andere maten te veranderen?** Dupliceer een maat voor een ander patroon. Bewaar een tweede projectversie voor een andere klank, opname of padinstelling. Het tempo op een apparaat verandert de BPM van het hele project. De **WAV**-knop in het apparaat exporteert één maat. [Export WAV](#opslaan-en-exporteren) in de studio maakt een mix van de track of een sectie.
+
 ## Disco Sampler en SP-1200
 
 ### Van opname naar loop
@@ -95,15 +111,43 @@ Touché verdeelt de sample in acht stukken. In **Loop** verander je de gedeelde 
 - **Pitch**, **Reverse** en **Trim** gelden voor de hele sample. **Reverse** draait elk fragment om. **Achterstevoren** in het patroonmenu keert de volgorde om.
 - **Reset** in een gewone maat herstelt de gedeelde volgorde. In een SP-maat verwijder je eerst het eigen stappenpatroon. Met **Begin** en **Einde** teken je een filterbeweging voor alleen de sample. Beluister die in de mix met **Auto FX** aan.
 
+**Een andere volgorde proberen.** Kies eerst **Loop** of **Maat**. Met **Variatie** schud je de fragmenten in die selectie door elkaar. **Patroon… → Origineel** zet ze weer op volgorde. **Disco cut** laat een vroeg fragment terugkomen en **Stutter** herhaalt korte stukjes. In **Inspelen** kies je met een klik op een pad vanaf welke positie je verder invoert. **Stop invoer** laat de overige posities ongemoeid.
+
+**A/B vergelijken.** Laat je eerste versie op **A** staan, schakel naar **B** en maak daar een alternatief. Beide versies gebruiken dezelfde opname. De volgorde, pitch, afspeelrichting, maatuitzonderingen, SP-pads en SP-stappen kunnen verschillen. Het wisselen geldt voor het hele samplerspoor. Sla een kopie van je project op voor je een andere bron laadt.
+
 ### Geavanceerd met de SP-1200
 
 [![SP-1200 met acht pads, schuiven, golfvorm en zestien stappen](screenshots/sp-1200.jpg)](screenshots/sp-1200.jpg)
 
-Open [de SP-1200 op maat 17](https://timgeyssens.github.io/Touch-/#sp-1200) van *Pronto, Amore*. Kies een pad en klik op een stap om die pad te plaatsen. Klik nogmaals om de slag te wissen. Elke volgende slag kapt de vorige af. Met **Record** leg je je spel vast op de dichtstbijzijnde zestiende. Druk opnieuw om te stoppen.
+Open [de SP-1200 op maat 17](https://timgeyssens.github.io/Touch-/#sp-1200) van *Pronto, Amore*. Kies een pad en klik op een stap om die pad te plaatsen. Klik nogmaals om de slag te wissen. Elke nieuwe slag kapt de vorige af. Met **Record** leg je je spel vast op de dichtstbijzijnde zestiende. Druk opnieuw om te stoppen.
 
-Bank **A** start met de originele fragmenten, **B** met korte versies en **C** met omgekeerde. **Multi pitch** vult **D** met acht toonhoogtes van de gekozen pad en vervangt wat in die bank stond. Kies links wat de acht schuiven regelen. **Start** en **End** knippen één pad bij, **Tune** verandert de toonhoogte. Padinstellingen gelden in alle maten die de pad gebruiken.
+**Van bron naar pad.** Kies een bank met **A–D** en een pad met **1–8**. Klik nu bovenaan in de golfvorm op een van de acht bronfragmenten. Dat koppelt het fragment aan de gekozen pad. Op het scherm lees je bijvoorbeeld **B3 · SLICE 05**. De stap verwijst naar pad B3. Verander je de pad, dan hoor je de wijziging overal waar B3 speelt.
 
-Vergelijk **12 bit**, **45 / 33** en **Clean** op dezelfde maat. **Bypass** laat de gewone sampler horen. Een bewerking op de SP schakelt hem weer in.
+Bank **A** begint met de originele fragmenten, **B** met korte versies en **C** met omgekeerde. Met **Multi pitch** vul je bank **D** met acht toonhoogtes van de gekozen pad. Dat vervangt de vorige inhoud van D.
+
+### De acht schuiven van de SP-1200
+
+Kies links een functie. Elke schuif bedient die functie voor de pad eronder. Dubbelklik om alleen die waarde te herstellen.
+
+| Functie | Wat je hoort en wanneer je ze gebruikt |
+| --- | --- |
+| **Mix** | Regelt het volume per pad. Zet een opvallende blazersklank zachter zonder de rest van de loop te verlagen. |
+| **Tune** | Verschuift één pad van −12 tot +12 halve tonen boven op de algemene **Pitch**. Hoger speelt sneller en eindigt vroeger. |
+| **Decay** | Bepaalt hoe snel de klank uitsterft. Verlaag voor een korte tik. Bij 100 blijft de klank op niveau tot het einde of de volgende slag. |
+| **Start** en **End** | Kiezen de grenzen binnen het toegewezen fragment. Verhoog Start om een aanloop weg te nemen. Verlaag End om de volgende aanslag buiten de pad te houden. |
+| **Filter** | Draai omlaag om hoge tonen uit één pad te halen. Vergelijk met de filtercurve van de sampler, die de hele maat bewerkt. |
+| **Reverse** | Keert alleen de geselecteerde pad om. Staat de algemene Reverse ook aan, dan speelt deze pad weer vooruit. |
+
+**Klank van het spoor.** Kies **Clean** voor een heldere weergave, **12 bit** voor een korreliger randje of **45 / 33** voor een donkerder resultaat. **Drive** voegt verzadiging toe. **Mix volume** regelt de hele sampler. **Bypass** laat de onderliggende loop in de mix horen. Je kan de SP-pads nog beluisteren. Een pad- of stapbewerking activeert de SP weer.
+
+| Knop | Wat verandert |
+| --- | --- |
+| **Wis maat** | Maakt een leeg SP-patroon van zestien stappen. Deze maat blijft stil zolang de SP actief is. |
+| **Origineel** | Verwijdert het SP-patroon van deze maat. De lokale slicevolgorde of de gedeelde loop speelt weer met de huidige pads. |
+| **Reset pad** | Herstelt de bron en basisinstellingen van de gekozen pad in alle maten waar je die gebruikt. De stappen blijven staan. |
+| **Save** | Bewaart het volledige project in de browser. |
+
+**Probeer een korte onderbreking.** Kies een kopie van een volle maat. Druk op **Wis maat**, kies een pad uit bank B en zet die op de laatste stap. Met **Met beat** hoor je waar de slag valt ten opzichte van de vaste oefenbeat. Controleer met **Speel mix** hoe de volgende maat inzet. Klik op **Origineel** om de onderliggende volgorde terug te horen.
 
 ## TR-909
 
@@ -111,11 +155,30 @@ Klik op een instrumentnaam om de klank te horen. Elke rij heeft zestien stappen.
 
 [![TR-909 met elf drumkanalen en een rij van zestien stappen](screenshots/tr-909.jpg)](screenshots/tr-909.jpg)
 
-In **Geavanceerd** kies je eerst een instrument bovenaan. Pas **Level**, **Tune** en **Decay** aan. De kleine **M** en **S** bedienen hier één drumklank. **Clear** wist alleen de gekozen rij.
+### Drumklanken en timing
 
-- **BD Punch** is dezelfde instelling als **Kick Punch** in de studio. Verhoog hem met de bas erbij. Wordt het laag troebel, verkort dan eerst **Decay** van de kick.
-- **Shuffle** verschuift de timing. **Flam** zet een dubbele slag op een stap. Met **Flam time** regel je de afstand tussen beide slagen.
-- Met **Accent** kies je een aparte accentenrij. **Total accent** bepaalt de sterkte. De klankregelaars gelden voor het hele spoor.
+In **Geavanceerd** selecteer je bovenaan de naam van een drumklank. Klik op de pad onderaan het kanaal om de klank ook te horen. De zestien toetsen tonen nu de slagen van die rij. De kleine **M** en **S** werken per drumklank. Dezelfde knoppen in de tijdlijn bedienen de hele drumcomputer.
+
+**De letters op de pads.** BD is de kick, SD de snare, CP de clap en RS de rimshot. CH en OH zijn de gesloten en open hi-hat. LT, MT en HT zijn de lage, middelste en hoge tom. CY is de crash en RD de ride.
+
+| Regelaar | Werking | Luistertip |
+| --- | --- | --- |
+| **Level** per kanaal | Volume van één drumklank | Breng eerst kick en snare in balans. De aparte **Level** bij Drum control regelt daarna het hele spoor. |
+| **Tune** | Verandert de afspeelsnelheid en toonhoogte van die klank | Stem de toms op elkaar af. Een hogere waarde maakt de slag ook korter. |
+| **Decay** | Bepaalt hoe lang een slag naklinkt | Kort de kick in als hij de volgende basnoot maskeert. De open en gesloten hi-hat kappen elkaar af. |
+| **BD Attack** | Regelt de eerste tik van de kick | Verhoog tot de kick ook op kleine luidsprekers doorkomt. |
+| **BD Punch** | Geeft het begin van de kick meer gewicht en tempert de lange lage staart | Dit is **Kick Punch** in de studio. Stel hem af met de TB-303 erbij. |
+| **SD Tone** en **SD Snappy** | Tone regelt de lage klank van de snare. Snappy regelt de ruis erboven. | Verhoog Snappy als de snare verdwijnt achter een clap. |
+| **Shuffle** | Vertraagt de even stappen 2, 4, 6 enzovoort | Een kick op de vier tellen blijft staan. Voeg een hi-hat op een even stap toe om de timing te horen. |
+
+### Accenten en fills
+
+- **Accent op één slag.** Klik een actieve gewone slag nogmaals aan. Een volgende klik maakt hem stil.
+- **Accent op meerdere klanken.** Druk op **Accent** onder Step write en kies de stappen die extra nadruk krijgen. Alle slagen op die posities krijgen de nadruk. **Total accent** bepaalt de sterkte. Klik opnieuw op **Accent** om terug te keren naar de kick.
+- **Flam.** Kies een drumklank, schakel **Flam** in en klik op een stap voor een dubbele aanslag. **Flam time** zet de tweede slag dichterbij of verder weg. Schakel Flam uit om weer gewone slagen te schrijven.
+- **Clear** wist alleen de geselecteerde rij, ook als dat de accentenrij is. Onder **Pattern select** vervangen **House**, **Disco**, **Acid**, **Break** en **Fill** alle rijen van de huidige maat. De klankregelaars blijven voor het hele spoor gelden.
+
+**Probeer een overgang.** Dupliceer een drummaat en kies in de kopie **Fill**. Luister vanaf de vorige maat. Is het te druk, kies dan een tom en gebruik **Clear** op die rij. Zo kan je de overgang uitdunnen zonder de rest opnieuw te programmeren.
 
 ## Juno-106
 
@@ -123,9 +186,41 @@ Kies bij **Akkoord** een akkoord voor de huidige maat. Zet in de rij **Chord** e
 
 [![Juno-106 met geheugenbanken, schuiven, klavier en stappenpatroon](screenshots/juno-106.jpg)](screenshots/juno-106.jpg)
 
-In **Geavanceerd** kies je bank **A** of **B** en een nummer van **1–8**. Een klank kiezen of een schuif verplaatsen activeert de zesstemmige synth voor het hele spoor. Met **Write** en een nummer bewaar je je klank in bank **U**. Sla daarna het project op.
+### Akkoorden en eigen noten
 
-**Een akkoord op één stap vervangen** lukt via **Inspelen**. Kies de stap, speel één of meer toetsen tegelijk en laat ze los. Touché bewaart de noten en gaat naar de volgende stap. Gebruik **Rust** voor stilte. Andere actieve stappen zonder eigen noten volgen het akkoord van de maat.
+In **Geavanceerd** hoor je met het luidsprekerknopje het geselecteerde **Akkoord**. **Duur** geldt voor de actieve stappen van deze maat. Bij **Auto** klinken accenten langer dan gewone aanslagen. Kies een vaste lengte van een halve tot zestien stappen voor precies getimede akkoorden. De uitsterftijd van de klank komt daar nog bij.
+
+1. Klik op **Inspelen** en kies de stap die je wilt vervangen. Speel een toets of druk meerdere toetsen tegelijk in. Laat ze los om de noten te bewaren en één stap verder te gaan.
+2. **Rust** wist de noten op deze stap en gaat verder. Klik nogmaals op **Inspelen** om eerder te stoppen. Na stap 16 stopt de invoer vanzelf.
+3. De overige actieve stappen volgen **Akkoord**. Verander je dat akkoord, dan blijven de zelf ingespeelde noten staan. Zet zo’n stap uit en weer aan om er opnieuw het akkoord te horen. **Wis maat** wist de hele reeks, inclusief eigen noten.
+
+### Van golfvorm tot akkoordklank
+
+Kies een klank met **A** of **B** en **1–8**. **Manual** gebruikt de huidige schuifstanden. Een klank kiezen of een schuif verplaatsen activeert de zesstemmige Juno voor het hele spoor. De compacte knoppen **Cutoff**, **Release**, **Sub osc** en **Chorus** bedienen dezelfde klank.
+
+Volg bij het bouwen van een klank de volgorde op het paneel. De **DCO** maakt de grondklank, de **HPF** haalt laag weg, de **VCF** regelt de helderheid en de **VCA** regelt het volume. Met een **envelop** geef je elke aanslag een verloop. De **LFO** laat een instelling op en neer bewegen.
+
+| Onderdeel | Wat regelt het? | Zo hoor je het verschil |
+| --- | --- | --- |
+| **DCO · Range** | Het octaaf van de oscillator | 8′ is de uitgangspositie. 16′ klinkt een octaaf lager en 4′ een octaaf hoger. |
+| **Wave · Saw / Pulse** | De basisgolfvormen | Zaagtand klinkt helder en rijk, puls wat holler. Zet ze samen aan voor meer body. |
+| **PWM** en **LFO** bij Wave | De breedte van de pulsgolf | Zet Pulse aan. Regel de breedte met PWM of schakel LFO in om ze te laten bewegen. |
+| **Sub / Noise** | Een lagere oscillator en ruis | Sub geeft gewicht. Een beetje Noise maakt de aanslag ruwer. |
+| **LFO · Rate / Delay** | Snelheid en opkomst van de herhaalde beweging | Houd een toets vast. Verhoog **DCO LFO** voor vibrato of **VCF LFO** om de helderheid te laten golven. |
+| **HPF · Freq** | De hoeveelheid laag vóór de hoofdfilter | 0 versterkt het laag, 1 klinkt neutraal, 2 en 3 nemen steeds meer laag weg. Maak zo plaats voor de bas. |
+| **VCF · Freq / Res** | De grens waar het hoog afneemt en de nadruk op die grens | Verlaag Freq en verhoog Res voorzichtig om de filter duidelijk te horen. |
+| **VCF · Env / Pol / Kybd** | Beweging van de filter per noot | Env bepaalt de uitslag. Pol keert de richting om. Kybd laat de filter verder opengaan bij hogere noten. |
+| **VCA · Env / Gate / Level** | Het volumeverloop | Env volgt de vier ENV-schuiven. Gate volgt de ingedrukte toets of de ingestelde nootduur. Level bepaalt het uitgangsniveau van de klank. |
+| **ENV · A / D / S / R** | De vorm van één aanslag | Attack is de tijd tot de piek. Decay is de tijd van piek naar Sustain, het niveau tijdens aanhouden. Release bepaalt hoe lang de klank na loslaten uitsterft. |
+| **Chorus · Off / I / II / Mix** | Breedte en beweging | Vergelijk I met de snellere, diepere stand II. Mix mengt het effect bij. Off laat je de droge klank horen. |
+
+### Stemmen, klavier en geheugen
+
+- **Poly 1** kiest bij voorkeur een vrije stem. **Poly 2** hergebruikt de stem van dezelfde noot. **Uni** zet alle zes stemmen op één toon. In het patroon hoor je dan alleen de eerste noot van het akkoord.
+- **Portamento** laat de toonhoogte naar een volgende noot glijden. Probeer het in Uni. **Hold** houdt gespeelde toetsen vast. **Bender** buigt de toon en veert terug. Houd de **LFO**-knop naast Hold ingedrukt voor tijdelijk vibrato. Met **Z / X** verplaats je het klavier een octaaf.
+- **Write → 1–8** bewaart de klank op die plaats in bank **U** van dit project. Een tweede druk op Write vóór je een nummer kiest annuleert. Bewaar daarna het project. De akkoorden en stappen blijven in de tijdlijn.
+
+**Probeer twee versies.** Kies **A2 · Disco stab**, zet **Duur** op één stap en luister met de drums. Vergelijk met **A1 · French strings** en vier stappen. Als de akkoorden over elkaar blijven hangen, verlaag dan eerst **R**. Wil je dat de aanslag zelf korter wordt, verkort **Duur**.
 
 ## TB-303
 
@@ -137,7 +232,30 @@ Open [de acid-solo van Miele op maat 65](https://timgeyssens.github.io/Touch-/#d
 
 In deze demo zie je **Cutoff · maat**. **Begin** en **Einde** zijn afwijkingen ten opzichte van de vaste knop. Zet ze bijvoorbeeld op −20 en +20. **Vlak** verwijdert de beweging van die maat. Zet **Auto FX** uit om te vergelijken. In een nieuwe track zonder die rij kan je via [Filter FX](#filter-fx-en-4-pole) alleen de TB-303 laten opbouwen.
 
-In **Geavanceerd** vervangt een keuze via het **Pattern**-display de geselecteerde maat. De klank geldt voor het hele spoor. Gebruik **R** voor een rust, **V** voor accent, **B** voor slide en **−** of **+** voor het octaaf.
+### Een baslijn stap voor stap bewerken
+
+In **Geavanceerd** kies je een van de zestien stappen en vervolgens een toets onder **Pitch**. Verplaats de toon met **Down / Up** een octaaf. **Rest** schakelt de toon uit en weer in. Accent en Slide worden beschikbaar zodra er een noot staat.
+
+| Bediening | Werking |
+| --- | --- |
+| **Accent** op een stap | Geeft die noot meer nadruk in volume en filter. De draaiknop **Accent** bepaalt hoeveel alle gemarkeerde noten opvallen. |
+| **Slide** op een stap | Verbindt deze noot met de volgende. Zet Slide op de eerste van twee aangrenzende noten met verschillende toonhoogte. Een rust verbreekt de verbinding. |
+| **Gate** | Regelt hoe lang een gewone noot open blijft ten opzichte van een stap. Verlaag voor korte aanslagen. Een slide houdt de verbinding aan. |
+| **Pattern** en de pijlen ernaast | Laden een patroon in de geselecteerde maat én de bijbehorende klank op het hele spoor. De maatpijlen boven het apparaat verplaatsen alleen de selectie. |
+| **Random / Clear** | Random vervangt de reeks in deze maat. Clear maakt na bevestiging alle zestien stappen stil. Kopieer de maat eerst om een variant te bewaren. |
+
+### De klank van de TB-303
+
+| Regelaar | Wat verandert |
+| --- | --- |
+| **Wave** | Schakelt tussen de scherpe zaagtand en de hollere blokgolf. |
+| **Tuning** | Stemt het hele spoor maximaal een halve toon omhoog of omlaag. De middenstand is 0 cent. **Grondtoon** in de compacte editor werkt per maat. |
+| **Cutoff Freq** | Bepaalt hoeveel hoog er door de filter komt. Start laag om de beweging van de filter te horen. |
+| **Resonance** | Benadrukt het gebied rond de afsnijfrequentie. Hoge waarden geven de karakteristieke scherpe piek. |
+| **Env Mod / Decay** | Env Mod bepaalt hoe ver de filter bij een aanslag beweegt. Decay regelt hoe snel die beweging terugvalt. Test Decay op een noot zonder accent. |
+| **Drive / Volume** | Drive voegt vervorming toe. Met Volume regel je het niveau van het TB-303-spoor. Vergelijk op ongeveer hetzelfde volume. |
+
+**Probeer een glijtoon.** Zet twee verschillende tonen naast elkaar. Luister eerst zonder Slide, zet het daarna aan op de eerste stap en geef de tweede een accent. Verlaag de Gate van de overige noten om het verschil te horen. Gebruik **← / →** om stappen te selecteren, **R** voor rust, **V** voor accent, **B** voor slide en **− / +** voor het octaaf.
 
 ## Vocal en Vocalist
 
@@ -165,12 +283,39 @@ Open [Vocalist op maat 17](https://timgeyssens.github.io/Touch-/#vocalist) of ki
 | 3 · Detune | Kleine verschillen in toonhoogte maken de stem breder. |
 | 4 · 16 banden | De zang vormt de klank van een synthakkoord. |
 
-Meng het origineel met **Vocal** en de extra stemmen met **Effect**. Wissel met **Bypass** naar de droge opname. Controleer met **Speel mix** of de woorden verstaanbaar blijven.
+### De zeven zangmodi
 
-- Speel in **Vocoder** maximaal vier toetsen op het paneel voor een akkoord in de huidige maat. Kies bij **Bron** weer **Juno-106** om de synth te volgen.
-- **Scalic** volgt een toonladder, **Chromatic** gebruikt vaste intervallen en **Pitch Correct** stuurt de stem naar de gekozen toonladder. Met het **Parameter**-kruis kies en wijzig je instellingen.
-- Elk van de twaalf programma’s heeft vier variaties. **Store** bewaart ze samen op een van de 128 gebruikersplaatsen. Sla daarna je project op.
-- **Utility → Verbind MIDI** koppelt een klavier als je browser Web MIDI ondersteunt. Live gespeelde MIDI-noten zijn tijdelijk. Leg akkoorden met de paneeltoetsen vast voor de WAV-export.
+**Program** kiest een volledige klank. De vier variaties onder het scherm zijn bewerkbare versies binnen dat programma. Met **Parameter** kies je links of rechts een instelling en verander je die met omhoog of omlaag. Klik op het schuifjesicoon voor alle instellingen van de gekozen modus.
+
+| Modus | Hoe worden de tonen gekozen? | Wanneer gebruiken? |
+| --- | --- | --- |
+| **16 banden** | De stem stuurt zestien frequentiebanden van een synthesizer aan. **Bron** kiest de melodie, een extra laag octaaf, de Juno of eigen toetsen. | Voor een duidelijk robotachtig geluid. Verhoog **Air** als medeklinkers verdwijnen. |
+| **Vocoder** | De opname zelf volgt de gekozen noten. **Voicing** verdeelt de stemmen over die noten. | Voor een gezongen akkoord dat de Juno of de melodie volgt. |
+| **Chordal** | Kiest akkoordtonen rond de gezongen toon. Gebruik **Juno-106** of kies **Toetsen**, een grondtoon en een akkoordtype. | Voor harmonieën die bij elke akkoordwissel mee veranderen. |
+| **Scalic** | Volgt de ingestelde grondtoon en toonladder. De intervallen van **Stem 1–4** tellen in stappen van die toonladder. | Voor een tweede stem die de melodie binnen de toonsoort volgt. |
+| **Chromatic** | Verschuift elke stem met een vast aantal halve tonen, van −12 tot +12. | Voor een octaafstem of een bewust parallelle harmonie. |
+| **Detune** | Verschuift elke stem maximaal 25 cent omhoog of omlaag. Honderd cent is één halve toon. | Voor een bredere dubbeling zonder een nieuw akkoord. |
+| **Pitch Correct** | Trekt de zang naar de dichtstbijzijnde noot van de gekozen toonladder. **Correctie** bepaalt hoeveel. | Voor een strakkere melodie. Controleer eerst de grondtoon en toonladder. |
+
+**Wat doen de toetsen?** In Vocoder en 16 banden kies je maximaal vier noten voor de huidige maat. Kies **Bron → Juno-106** om de synth opnieuw te volgen. In Chordal, Scalic en Pitch Correct kies je met de toetsen de grondtoon van de klank. In Chromatic en Detune hoor je bij stilstand alleen een referentietoon als die aanstaat.
+
+### Stemmen mengen en bewaren
+
+| Bediening | Werking |
+| --- | --- |
+| **Input / Vocal / Effect** | Input regelt het niveau vóór de bewerking. Vocal mengt de originele stem bij. Effect regelt de bewerkte stemmen. Laat **Speel zang** lopen en vergelijk geregeld met **Bypass**. |
+| **Stem 1–4 / Uit** | Geef elke stem een eigen verschuiving. Kies Uit om één stem weg te laten. De beschikbare eenheden hangen af van de modus. |
+| **Voicing / Octaaf** | In Vocoder volgt **Normal** de afzonderlijke noten. **Doubled** gebruikt twee stemmen per noot. **Mono** laat de stemmen van de eerste noot vertrekken. Octaaf verplaatst de groep. |
+| **Vibrato / Glide** | Vibrato laat de toonhoogte licht schommelen. Glide verzacht de overgang naar de volgende toon. Verlaag Glide als snelle woorden te traag op toon komen. |
+| **Stereo / Detune** | Stereo spreidt de extra stemmen over links en rechts. De regelaar Detune voegt in de beschikbare harmoniemodi kleine stemmingsverschillen toe. |
+| **Release / Air / Spread** | In 16 banden bepaalt Release hoelang de banden naklinken. Air maakt adem en medeklinkers hoorbaarder. Spread ontstemt de synthstemmen licht ten opzichte van elkaar. |
+| **Utility → Gate / De-esser** | Gate bepaalt vanaf welk ingangsniveau de harmonieën reageren. Verlaag de drempel als zachte lettergrepen wegvallen. Verhoog De-esser bij te scherpe s-klanken in het koor. |
+
+**Probeer een subtiele dubbeling.** Kies **Detune** en zet twee stemmen op −7 en +7 cent. Zet de andere twee uit. Begin met Effect dicht en breng het koor langzaam onder de originele zang. Controleer met **Speel mix** of de woorden verstaanbaar blijven. Met **B** vergelijk je met de droge zang. **1–4** wisselt van variatie.
+
+**Store** bewaart de vier variaties samen. Kies een naam en een vrije plaats van **U001** tot **U128** en klik op **Bewaar programma**. Doe dit vóór je een ander programma laadt. Sla daarna je Touché-project op. De toetsen en melodie zitten in de maten, de gekozen klank geldt voor het hele spoor.
+
+Via **Utility → Verbind MIDI** kies je een klavier en MIDI-kanaal in browsers met Web MIDI. Live gespeelde MIDI-noten zijn tijdelijk. Leg een blijvend akkoord vast met de paneeltoetsen voor je de WAV exporteert.
 
 ## Filter FX en 4-Pole
 
@@ -195,15 +340,41 @@ Het doel en **Resonantie** gelden voor het hele filterspoor. Met **Sample + synt
 
 ### Waldorf MiniWorks 4-Pole
 
-Open [de 4-Pole op maat 9](https://timgeyssens.github.io/Touch-/#4-pole) of **Filter FX → Geavanceerd**. Het apparaat komt na de getekende curve en gebruikt dezelfde ingang. **4-Pole** schakelt alleen het apparaat aan en uit. De hoofdschakelaar van **Filter FX** bedient beide.
+Open [de 4-Pole op maat 9](https://timgeyssens.github.io/Touch-/#4-pole) of kies **Filter FX → Geavanceerd**. Het apparaat komt na de getekende curve en gebruikt dezelfde ingang. **4-Pole** schakelt alleen het apparaat aan en uit. De hoofdschakelaar van **Filter FX** bedient beide.
 
 [![MiniWorks 4-Pole met regelaars, programmageheugen en triggerpatroon](screenshots/4-pole.jpg)](screenshots/4-pole.jpg)
 
 1. Begin met **01 · Paris Sweep**. Kies een rij met **Mode** of klik erop. Sleep aan **Cutoff** en **Resonance**. Met **Shift** bereik je de oranje functies. **Mix** mengt de gefilterde klank met het origineel.
 2. Kies **19 · Déclencheur**, zet **Lus** op **1 maat** en kies **Patroon… → Offbeat**. Op de stappen 3, 7, 11 en 15 starten de filter- en volume-enveloppen tussen de kicks. Wijzig de stappen per maat. De klank blijft gedeeld.
-3. Gebruik **Shift + Compare** om de opgeslagen klank te vergelijken. Kies **Shift + Store**, selecteer een plaats van 01 tot 20 en bevestig met **Shift + Store**. De originele programma’s staan op 21–40.
+3. Verlaag **Mix** als de sample zijn stereobreedte verliest. De 4-Pole telt links en rechts samen vóór de filter en verdeelt het resultaat met **Panning**. Met Mix voeg je de oorspronkelijke stereoklank weer toe.
 
-**MIDI → Verbind MIDI** koppelt een controller. Via MIDI kan je ook een programma of een bank van twintig klanken als SysEx-bestand uitwisselen. **Shift + Dump** exporteert de huidige klank. Bewaar ook het project voor de stappen en instellingen zoals sync, gain en mix. **Manual Trigger** of **T** dient om te luisteren. Voor de export programmeer je de stappen.
+### De zes rijen van de 4-Pole
+
+Klik op een rij of ga met **Mode** naar de volgende. De vier draaiknoppen horen bij de vier kolommen van de gekozen rij. De rode knop bedient de eerste kolom. Klik op de blauwe **Shift**-knop van het apparaat om de oranje functies te kiezen en klik opnieuw om terug te keren. Dubbelklik op een draaiknop om de beginwaarde te herstellen.
+
+| Rij | Knoppen van links naar rechts | Werking |
+| --- | --- | --- |
+| **1 · VCF** | Attack, Decay, Sustain, Release | De helderheid na een trigger. Een korte Attack opent de filter snel. Zet **VCF Env Cutoff** in rij 3 boven nul om dit te horen. |
+| **2 · VCA** | Attack, Decay, Sustain, Release | Het volume na een trigger. Zet **VCA Env Volume** in rij 3 hoger en verlaag het basisvolume in rij 5 om korte pulsen te maken. |
+| **3 · Enveloppen en LFO** | VCF Env Cutoff, VCA Env Volume, LFO Speed, Speed Mod | De eerste twee waarden bepalen hoeveel de enveloppen de klank beïnvloeden. Negatieve waarden keren de beweging om. De andere twee regelen de snelheid van de herhaling en de variatie daarin. |
+| **4 · Modulatie** | Cutoff Mod, Reso Mod, Volume Mod, Pan Mod | Stelt voor elk doel de hoeveelheid en richting van de beweging in. Gebruik **Shift → Src** in dezelfde kolom om de bron te kiezen. Een waarde van nul geeft geen beweging. |
+| **5 · Filter en uitgang** | Cutoff, Resonance, Volume, Panning | Stel hier de basisklank in. Cutoff bepaalt de helderheid, Resonance benadrukt de filtergrens. Volume en Panning bepalen het niveau en de stereopositie van de bewerkte klank. |
+| **6 · Trigger en MIDI** | Gate Time, Source, MIDI Control, MIDI Channel | Gate Time bepaalt hoe snel een volgende audiopiek opnieuw kan triggeren. Source kiest **Audio**, **MIDI** of **All**. Kies bij Channel één kanaal of **Omni** voor alle kanalen. |
+
+**Een envelop** is de beweging na één trigger. Attack bepaalt de tijd tot de piek. Decay gaat van de piek naar Sustain, het niveau dat blijft zolang de trigger actief is. Release bepaalt het verloop na loslaten. Een **LFO** herhaalt een beweging zolang je speelt.
+
+**Laat de filter op de maat bewegen.** Kies rij 4, zet met Shift de eerste bron op **LFO**, schakel Shift uit en verhoog **Cutoff Mod**. Kies **LFO sync → 1 maat**. Zet **Cutoff** in rij 5 halfopen om de beweging duidelijk te horen. In rij 3 kies je via Shift op de derde knop de golfvorm. **Sine** beweegt vloeiend, **Pulse** schakelt tussen twee standen, **Sample & Hold** kiest telkens een nieuwe waarde. Aan **LFO Speed** draaien zet de snelheid terug op **Vrij**.
+
+**Laat de sample zelf triggeren.** Kies **Audio** in rij 6. Stel **Gain** in op de sterkte van de bron. Verlaag **Trigger Level** tot de luidste aanslagen de filter openen. Reageert hij ook op zachte tikken, verhoog dan de drempel. Via **Shift → Trigger** laat **Multi** nieuwe triggers toe terwijl een noot nog loopt. **Single** wacht tot het vorige signaal loslaat.
+
+**Een patroon vastleggen.** **Lus** bepaalt hoeveel maten je beluistert. De zestien toetsen veranderen alleen de gekozen maat. Klik een stap aan of kies **Op elke tel**, **Offbeat** of **Funk**. **Wis triggers** verwijdert de stappen en behoudt de getekende filtercurve. **Manual Trigger** of **T** dient om te luisteren. Alleen geprogrammeerde stappen komen als staptriggers mee in de WAV.
+
+### Klanken bewaren en MIDI gebruiken
+
+- **Compare en Store.** Kies na een wijziging **Shift + Compare** om de bewaarde klank te horen. Schakel Compare weer uit. Druk op **Shift + Store**, kies met de pijlen een plaats van 01 tot 20 en bevestig met **Shift + Store**. **Mode** annuleert. De oorspronkelijke Touché-programma’s staan op 21–40.
+- **MIDI → Verbind MIDI** laat je een ingang en uitgang kiezen. Beide staan aanvankelijk uit. Via de ingang kan je noten, programmawissels en controllerbewegingen ontvangen. Op een gekozen uitgang stuurt **Ctr** knopbewegingen door. **CtS** stuurt ook het signaalniveau door.
+- **Klank .syx** of **Shift + Dump** exporteert één klank. **Bank .syx** bewaart twintig gebruikersplaatsen. Kies **Importeer .syx** om ze in te lezen. Bewaar een losse import met Store. Het laden van een bank vervangt na bevestiging alle twintig gebruikersplaatsen.
+- Bewaar ook je **.touche**-project om de triggerstappen, LFO-synchronisatie, Gain, Trigger Level en Mix mee te nemen.
 
 ## Master FX
 
@@ -215,7 +386,16 @@ Drie schakelaars beïnvloeden verschillende delen van de klank. Controleer bij t
 | **Filter FX** | De getekende curve en de 4-Pole op het gekozen doel |
 | **Master FX** | Het effectenpaneel naast de instrumenteditor |
 
-Zet **Sidechain** laag en draai hem op terwijl kick en sample samen spelen. De sample en synths maken nu bij elke kick kort plaats. **Filter** en **Resonance** kleuren diezelfde groep. Voeg **Delay** of **Reverb** toe voor ruimte. **Drive** kleurt de mix. Vergelijk met de aan-uitknop van **Master FX** en regel het eindvolume met **Master**.
+| Regelaar | Waar hoor je het effect? |
+| --- | --- |
+| **Filter / Resonance** | Filter haalt hoog weg uit de sampler, Juno en TB-303. Resonance benadrukt het gebied rond de filtergrens. |
+| **Sidechain** | Elke hoorbare kick duwt diezelfde drie sporen kort terug. Draai op tot je de sample tussen de kicks hoort opkomen. |
+| **Delay** | Voegt ritmische echo’s toe aan de sampler, synths en zang. De tijd volgt het tempo en bedraagt drie zestienden. |
+| **Reverb** | Geeft diezelfde groep een ruimtelijke staart. Houd de waarde laag als korte zangfragmenten in elkaar overlopen. |
+| **Drive** | Geeft de volledige mix, inclusief drums, meer verzadiging. Controleer het resultaat op hetzelfde luistervolume. |
+| **Master** | Regelt het eindniveau. Gebruik voor de balans tussen instrumenten de schuiven naast de sporen. |
+
+**Luistertest voor de sidechain.** Zet **S** aan op de sampler en de TR-909. Kies een maat met een actieve kick en sample en speel de mix. Vergelijk Sidechain op nul met een hogere stand. In **Solo maat** op de sampler hoor je de kick van je arrangement niet. **Met beat** gebruikt daar een vaste oefenbeat. Zet na de test beide S-knoppen weer uit.
 
 Sleep een draaiknop omhoog of omlaag. Houd **Shift** vast voor kleine wijzigingen. Dubbelklik om de standaardwaarde te herstellen.
 
