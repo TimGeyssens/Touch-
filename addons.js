@@ -1,3 +1,4 @@
+import {compressor} from './3630/compressor.js'
 export const voiceLibrary=[{id:'tonight',name:'Lady · Synth',bars:8},{id:'radio',name:'Feel the Groove',bars:4},{id:'ladyline',name:'Modjo · Lady',bars:2,phrase:true},{id:'ladyhook',name:'Modjo · Echo’s',bars:4},{id:'feelvox',name:'I Feel For You · Hook',bars:8},{id:'prontovox',name:'Jocelyn Brown · Pronto',bars:8},{id:'zottegemblues',name:'Miele · Zottegem blues',bars:8,phrase:true},
  {id:'hotforyou',name:'Karen Young · Hot For You',bars:8}]
 export function upgrade(s){
@@ -8,6 +9,7 @@ export function upgrade(s){
  if(s.level){s.level[4]??=90;s.mute[4]??=false;s.solo[4]??=false}
  s.vocal??={...voiceLibrary[1],mode:'lead',on:true,blend:89,release:29,air:49,spread:35}
  s.tr??={volume:Array(11).fill(75),tune:Array(11).fill(50),decay:Array(11).fill(50),mute:Array(11).fill(false),solo:Array(11).fill(false),accent:50,shuffle:0,flam:36,attack:50,tone:50,snappy:50}
+ s.comp??=compressor()
  s.tr.punch??=0
  s.filterFX??={on:false,target:'music',res:34}
  s.bars.forEach((b,i)=>{

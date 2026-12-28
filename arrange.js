@@ -1,3 +1,4 @@
+import {copyCurves,pasteCurves} from './automation.js'
 import {barPattern,writeBar} from './music.js'
 import {copySample,pasteSample} from './1200/voice.js'
 
@@ -15,7 +16,7 @@ export function copyRange(s,lane,from,length){
  const frames=Array.from({length},(_,i)=>{
   const at=from+i,b=s.bars[at]
   const parts=lanes.map(track=>({track,enabled:s.clips[track][at],value:barPattern(s,track,at)}))
-  return {parts,sample:lanes.includes(0)?copySample(s,at):null,
+  return {parts,curves:copyCurves(b,lane),sample:lanes.includes(0)?copySample(s,at):null,
    fx:lane===ALL||lane===FILTER?structuredClone({filter:b.filter,sweep:b.sweep,poleSteps:b.poleSteps}):null}
  })
  return {lane,from,length,frames}
@@ -29,6 +30,7 @@ export function pasteRange(s,copy,to,times=1){
    writeBar(s,track,at,value)
    s.clips[track][at]=enabled
   }
+  pasteCurves(b,copy.lane,frame.curves)
   if(frame.sample)pasteSample(s,at,frame.sample)
   if(frame.fx)for(const [key,value] of Object.entries(frame.fx)){
    if(value===undefined)delete b[key]

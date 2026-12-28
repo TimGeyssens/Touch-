@@ -14,7 +14,7 @@ class Processor extends AudioWorkletProcessor{
    if(!playing)return true
    this.frames+=l.length
    if(!v.run||this.frames>sampleRate/40){
-    this.port.postMessage([v.pos,v.meterL,v.meterR,v.run,v.serial,v.sweep.pole.meter(),v.vocoder.meter()])
+    this.port.postMessage([v.pos,v.meterL,v.meterR,v.run,v.serial,v.sweep.pole.meter(),v.vocoder.meter(),v.compressor.meter()])
     this.frames=0
    }
   }

@@ -1,3 +1,5 @@
+import {Compressor3630} from './3630/compressor.js'
+import {Playback,groups} from './automation.js'
 import {SPVoice,active as spActive} from './1200/voice.js'
 import {amount} from './sweep.js'
 import {FilterRack} from './4pole/filter.js'
@@ -188,6 +190,7 @@ class Room{
 export class Studio {
  constructor(sr,kit){
   this.sr=sr;this.kit=kit||makeKit(sr);this.pos=0;this.run=false;this.region=-1;this.preview=null;this.serial=0
+  this.compressor=new Compressor3630(sr)
   this.disco=new SPVoice(sr)
   this.sweep=new FilterRack(sr)
   this.vocoder=new Vocalist(sr)
@@ -198,6 +201,7 @@ export class Studio {
   this.clear()
  }
  clear(){
+  this.compressor.clear()
   this.tick=-1;this.vocoder.clear();this.sweep.clear();this.disco.reset()
   this.rhythm=new Rhythm(this.sr,this.kit);this.classic=null;this.poly=null
   if(this.s)this.configure(this.s)
@@ -214,6 +218,10 @@ export class Studio {
   if('preview' in m)this.preview=m.preview
   for(const key of ['run','repeat','region','serial'])if(key in m)this[key]=m[key]
   if(m.state)this.set(m.state)
+  if(m.curves&&this.motion){
+   for(const [n,curves] of m.curves)this.s.bars[n].curves=curves
+   this.motion.index=-1
+  }
   if(m.audio)this.audio=m.audio
   if(m.voice)this.vox=m.voice
   if(m.seek!==undefined)this.seek(m.seek)
@@ -259,24 +267,66 @@ export class Studio {
   else if(this.classic)this.classic.setState(params)
   else this.classic=new BassVoice(this.sr,params)
  }
- set(s){
+ set(project){
+  this.motion=new Playback(project)
+  const s=this.motion.state
+  this.compressor.configure(s.comp,s.fxOn)
   this.configure(s)
   this.sections=sectionsFor(s)
-  const solo=s.solo.some(Boolean)
-  for(let i=0;i<5;i++)this.target[i]=(s.mute[i]||solo&&!s.solo[i])?0:(s.level[i]/100)**1.35
+  this.setLevels(s)
   if(this.route!==s.filterFX?.target)this.sweep.clear()
   this.route=s.filterFX?.target
   this.sweep.pole.configure(s.filterFX?.four,s.bpm)
   this.s=s
-  this.jRel=Math.exp(-1/((.047+s.juno.release*.0046)*this.sr))
-  this.aRel=Math.exp(-1/((.027+s.acid.decay*.0022)*this.sr))
-  this.jFC=1-Math.exp(-tau*245*42**(s.juno.cutoff/100)/this.sr)
-  this.pumpRel=Math.exp(-1/((.036+s.fx.pump*.00099)*this.sr))
+  this.updateParams(groups.fx|groups.acid|groups.juno)
   this.pitch=2**(s.sample.pitch/12)
   this.echoSpan=Math.min(this.sr-1,Math.floor(this.sr*45/s.bpm))
   this.slideSpeed=1-Math.exp(-1/(this.sr*.036))
-  this.dr=1+s.fx.drive*.021
   if(this.tick>=0)this.targets()
+ }
+ setLevels(s){
+  const solo=s.solo.some(Boolean)
+  for(let i=0;i<5;i++)this.target[i]=(s.mute[i]||solo&&!s.solo[i])?0:(s.level[i]/100)**1.35
+ }
+ updateParams(mask){
+  const s=this.s,sr=this.sr
+  if(mask&groups.fx){
+   this.pumpRel=Math.exp(-1/((.036+s.fx.pump*.00099)*sr))
+   this.dr=1+s.fx.drive*.021
+  }
+  if(mask&groups.acid){
+   const a=s.acid
+   this.aRel=Math.exp(-1/((.027+a.decay*.0022)*sr))
+   if(this.classic){
+    const t=this.classic.target
+    t.tune=(a.tuning??50)/50-1;t.q=a.res*.01;t.mod=a.env*.01
+    t.decay=a.decay*.01;t.accent=(a.accent??72)*.01;t.drive=a.drive??0
+   }
+  }
+  if(mask&groups.juno){
+   this.jRel=Math.exp(-1/((.047+s.juno.release*.0046)*sr))
+   this.jFC=1-Math.exp(-tau*245*42**(s.juno.cutoff/100)/sr)
+   if(this.poly)this.poly.configure(s.juno)
+  }
+  if(mask&groups.tr)this.rhythm.configure(s.tr)
+  if(mask&groups.comp)this.compressor.configure(s.comp,s.fxOn)
+  if(mask&groups.sp&&s.sample.sp)this.disco.drive=s.sample.sp.drive*.016
+  if(mask&groups.pole)this.sweep.pole.configure(s.filterFX.four,s.bpm)
+  if(mask&groups.mixer)this.setLevels(s)
+ }
+ automate(step){
+  const m=this.motion
+  m.select(Math.floor(step/16))
+  if(!m.active.length&&!m.dirty)return
+  const mask=m.update(this.pos)
+  this.updateParams(mask)
+  if(step===this.tick){
+   if(mask&groups.mixer)this.levels()
+   if(mask&groups.vocal)this.vocalControl(this.s.bars[this.cell],step%16)
+  }
+ }
+ vocalControl(b,k){
+  this.vocoder.pitch(this.s.vocal,b,k,notesAt(b.juno,k))
  }
  targets(){
   const cell=Math.floor(this.pos/16)%this.s.bars.length
@@ -305,7 +355,11 @@ export class Studio {
   }
   this.fadeVIn=!(cell>first&&part>0&&joins(cell-1,part-1))
   this.fadeVOut=!(cell+1<stop&&part+1<v.bars&&joins(cell+1,part+1))
-  this.vocoder.pitch(this.s.vocal,b,Math.floor(this.pos)%16,notesAt(b.juno,Math.floor(this.pos)%16))
+  this.vocalControl(b,Math.floor(this.pos)%16)
+  this.levels()
+ }
+ levels(){
+  const cell=this.cell
   // Cueing bypasses the arrangement switches, mute and solo, but respects levels.
   if(this.preview&&!this.preview.mix){
    const lane=this.preview.lane
@@ -374,6 +428,7 @@ export class Studio {
     this.pos-=loop?span:end
    }
    const step=Math.floor(this.pos)
+   if(step!==this.tick||!(this.frame&127))this.automate(step)
    if(step!==this.tick)this.trigger(step)
    if(!(this.frame&15)&&(filter||sweep.wet)){
     const value=filter?amount(s.bars[this.cell].sweep,this.pos/16-this.cell):0
@@ -500,10 +555,22 @@ export class Studio {
     const a=this.room[0].get(left),b=this.room[1].get(right),c=this.room[2].get(left),d=this.room[3].get(right)
     left+=deL*fx.delay*.007+(a+b-c+d)*fx.verb*.0019
     right+=deR*fx.delay*.007+(a-b+c+d)*fx.verb*.0019
+    // External key taps the actual kick after shuffle, flam, mute, accent and gain.
+    // The dry drums join after the insert, so the kick does not duck itself.
+    const comp=this.compressor
+    if(comp.key&&(comp.enabled||comp.wet)){
+     comp.process(left,right,this.rhythm.kick*G[1]*.83)
+     left=comp.left;right=comp.right
+    }
     left+=drums;right+=drumsR
    }else{left+=drums+vocals;right+=drumsR+vocalR}
    if(sweep.wet&&route==='mix'){sweep.process(left,right);left=sweep.left;right=sweep.right}
    if(s.fxOn){
+    const comp=this.compressor
+    if(!comp.key&&(comp.enabled||comp.wet)){
+     comp.process(left,right,0)
+     left=comp.left;right=comp.right
+    }
     left=soft(left*this.dr)/Math.sqrt(this.dr)
     right=soft(right*this.dr)/Math.sqrt(this.dr)
    }else{left=soft(left);right=soft(right)}

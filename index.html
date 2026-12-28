@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="console.css">
   <link rel="stylesheet" href="arrange.css">
+  <link rel="stylesheet" href="automation.css">
+  <link rel="stylesheet" href="3630/machine.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -53,6 +55,7 @@
     <button id="paintMode" aria-pressed="false" title="Klik of sleep om blokken aan of uit te zetten" aria-label="Aan of uit"><i data-i="pencil"></i><span>Aan/uit</span></button>
     <button id="rangeMode" aria-pressed="false" aria-controls="copyPanel" title="Eén of meer maten kopiëren" aria-label="Maten kopiëren"><i data-i="copy"></i><span>Kopiëren</span></button>
    </div>
+   <button id="motionOpen" class="bare" aria-expanded="false" aria-controls="motion" aria-pressed="false" aria-label="Automatisering"><i data-i="automation"></i><span>Automatisering</span></button>
    <button id="follow" class="bare" aria-pressed="false" title="Laat de editor het afspelen volgen" aria-label="Volg afspeelkop"><i data-i="follow"></i><span>Volg</span></button>
    <div class="vr"></div>
    <button id="auto" class="bare" aria-pressed="true" title="Automatische samplefilters, TB-303-cutoff, masterfilter en drumfills"><i data-i="automation"></i>Auto FX<span class="switch"></span></button>
@@ -74,16 +77,19 @@
    </div>
   </div>
  </section>
+ <section class="panel" id="motion" aria-label="Automatisering" hidden></section>
  <div class="desk">
   <section id="editor" class="panel" aria-label="Instrument"></section>
   <section id="fx" class="panel">
    <div class="panelTitle"><div class="line"><i data-i="sliders"></i><h2>Master FX</h2></div>
     <button id="power" class="icon" title="Effecten aan of uit" aria-label="Effecten aan of uit" aria-pressed="true"><i data-i="power"></i></button></div>
    <div id="fxRack"></div>
+   <div id="compStrip"></div>
    <div class="master"><i data-i="vol"></i><label for="master">Master</label><input type="range" min="0" max="100" step="1" id="master" class="fader"><div class="levels"><b></b><b></b></div></div>
   </section>
  </div>
 </main>
+<dialog id="compressor" aria-label="Alesis 3630 compressor"></dialog>
 <dialog id="hardware" aria-label="Geavanceerd instrument"><nav id="hardwareNav"></nav><div id="workbench"><div id="surface"></div></div></dialog>
 <dialog id="dialog"></dialog>
 <div id="toast" role="status"></div>

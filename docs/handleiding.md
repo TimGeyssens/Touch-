@@ -13,6 +13,7 @@ Begin met [je eerste 16 maten](#je-eerste-16-maten) als je zelf een track wilt m
 | Drums, akkoorden of een baslijn maken | [TR-909](#tr-909) · [Juno-106](#juno-106) · [TB-303](#tb-303) |
 | Een stem opnemen of harmonieën toevoegen | [Vocal en Vocalist](#vocal-en-vocalist) |
 | Een opbouw tekenen of de mix laten pompen | [Filter FX en 4-Pole](#filter-fx-en-4-pole) · [Master FX](#master-fx) |
+| De mix comprimeren of draaiknoppen opnemen | [Alesis 3630](#alesis-3630) · [Automatisering](#automatisering) |
 | Een project verplaatsen of audio delen | [Opslaan en exporteren](#opslaan-en-exporteren) |
 | Een toets of een oplossing vinden | [Sneltoetsen](#sneltoetsen) · [Problemen oplossen](#problemen-oplossen) |
 
@@ -398,6 +399,45 @@ Drie schakelaars beïnvloeden verschillende delen van de klank. Controleer bij t
 **Luistertest voor de sidechain.** Zet **S** aan op de sampler en de TR-909. Kies een maat met een actieve kick en sample en speel de mix. Vergelijk Sidechain op nul met een hogere stand. In **Solo maat** op de sampler hoor je de kick van je arrangement niet. **Met beat** gebruikt daar een vaste oefenbeat. Zet na de test beide S-knoppen weer uit.
 
 Sleep een draaiknop omhoog of omlaag. Houd **Shift** vast voor kleine wijzigingen. Dubbelklik om de standaardwaarde te herstellen.
+
+### Alesis 3630
+
+Open de [3630 op maat 17 van Pronto, Amore](https://timgeyssens.github.io/Touch-/#3630) en druk op **Speel mix**. Met **Power** hoor je het verschil. In je eigen project vind je de compressor bij **Master FX → 3630 → Geavanceerd**. De kleine aan-uitknop naast 3630 schakelt alleen de compressor om. Een preset zet de compressor en Master FX aan. Oudere projecten starten met de compressor uit.
+
+1. Kies **Disco Glue** voor een zachte samenhang of **Paris Pump** om de mix duidelijk te laten aanzwellen. **Heavy Compression** en **Dirty Club** grijpen sterker in. Een preset herstelt beide kanalen en Stereo Link.
+2. Kies bij **Detectie** voor **Hele mix** om het gecombineerde signaal te comprimeren. Met **TR-909 kick** stuurt de hoorbare basdrum de compressie van de andere sporen en effectstaarten aan. De drums zelf blijven dan buiten de compressor. Zet de gewone **Sidechain** eens op nul om alleen de 3630 te beoordelen.
+3. Verlaag **Threshold** tot de rode leds op de kick 3 tot 6 dB aangeven. Kies **Peak** en probeer **Release** tussen 120 en 200 ms. Verleng de tijd als de mix te snel terugkomt. Regel **Output** tot de mix met en zonder bewerking ongeveer even luid klinkt.
+4. Met **Dry / Wet** meng je het bewerkte signaal onder het origineel. Op 0% hoor je de droge mix. Op 100% hoor je alleen de bewerkte uitgang.
+
+| Bediening | Werking |
+| --- | --- |
+| **Threshold / Ratio** | De drempel bepaalt waar de compressie begint. Bij 4:1 blijft van 4 dB extra boven de drempel ongeveer 1 dB over. Helemaal rechts werkt de compressor als begrenzer. |
+| **Peak / RMS** | Peak reageert op pieken. Attack bepaalt hoeveel van de eerste klap door mag, Release hoe snel het volume terugkeert. RMS volgt het gemiddelde en kiest beide tijden automatisch. |
+| **Hard / Soft** | Hard Knee grijpt vanaf de drempel in. Soft Knee maakt de overgang geleidelijk. |
+| **Stereo Link** | A stuurt links en rechts samen. Zet de koppeling uit om B apart voor rechts in te stellen. Zijn eigen standen blijven bewaard. |
+| **Out / In** en **Comp / Bypass** | Kies het niveau vóór of na de bewerking voor de gekleurde meter. Bypass laat het origineel door. De rode meter en de grafiek tonen de verzwakking. |
+| **Gate / Rate** | De gate dempt stille passages onder de ingestelde grens. Rate bepaalt hoe snel hij sluit. Draai Gate helemaal naar links om uit te schakelen. |
+
+De 3630 is een digitale interpretatie van het apparaat. De vier presets, Dry / Wet en de grafiek horen bij Touché.
+
+## Automatisering
+
+Open [de opbouw van maat 49 tot 56](https://timgeyssens.github.io/Touch-/#automatisering). Druk in **Automatisering** op **Luister lus**. Wissel onder de grafiek tussen **Reverb** en **3630 · Stereo · Dry / Wet**. De galm neemt toe en de compressor komt steeds sterker naar voren. Vanaf maat 57 gelden de vaste knopstanden weer. Beide demonstratielinks gebruiken een tijdelijke kopie van *Pronto, Amore*.
+
+### Tekenen
+
+1. Open **Automatisering** boven de tijdlijn. Kies de parameter in de lijst of klik op een draaiknop in de compacte editor. De beschikbare parameters volgen het geladen instrument en de actieve modus.
+2. Kies de beginmaat en 1, 2, 4, 8 of 16 maten. De selectie stopt aan het einde van je track. Een stip in de lijst markeert een parameter met een curve. De maatnummers met een gekleurde streep tonen waar hij actief is.
+3. Sleep in de grafiek. De stippellijn is de vaste knopstand. Met **Alt** tijdens het tekenen herstel je die stand. Met **← / →** kies je de positie en **↑ / ↓** verandert de waarde. Houd **Shift** vast voor kleinere tijdstappen of grotere waardestappen.
+4. **Stijgen** en **Dalen** vullen het hele bereik. **Puls** herhaalt een beweging per maat. **Vlak** schrijft de huidige vaste stand. **Wis curve** geeft de gekozen maten terug aan de draaiknop. Andere parameters blijven behouden.
+
+### Opnemen tijdens het spelen
+
+Druk op **Opnemen**, start de mix of **Luister lus** en draai aan een knop of beweeg een schuif. Je kunt ook midden in een passage beginnen. De beweging wordt vanaf de eerste wijziging per maat vastgelegd. De laatste waarde blijft staan tot het einde van de bewerkte maat. Draai aan een andere knop om een tweede curve op te nemen. **Stop opname** laat de mix verder spelen.
+
+Ook de geavanceerde panelen hebben **Opnemen**. Op de 3630 opent **Curve bewerken** de parameter die je het laatst aanraakte. Gebruik **Ctrl/⌘ + Z** om een beweging terug te draaien. **Lezen** schakelt de curves tijdelijk uit. De bestaande **Auto FX** en **Filter FX** behouden hun eigen schakelaars. Zet het bijbehorende apparaat aan om zijn curves te horen.
+
+Bij het kopiëren van één spoor gaan de bijbehorende curves en spoorvolumes mee. **Alle sporen** neemt ook de master, Master FX en 3630 mee. Je lokale project en het **.touche**-bestand bewaren de curves. In **Export WAV** hoor je ze als Lezen aanstaat.
 
 ## Opslaan en exporteren
 

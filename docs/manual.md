@@ -13,6 +13,7 @@ The studio controls are in Dutch. This guide uses the labels you see on screen. 
 | Write drums, chords or a bass line | [TR-909](#tr-909) · [Juno-106](#juno-106) · [TB-303](#tb-303) |
 | Record a voice or add harmonies | [Vocal and Vocalist](#vocal-and-vocalist) |
 | Build a filter sweep or make the mix pump | [Filter FX and 4-Pole](#filter-fx-and-4-pole) · [Master FX](#master-fx) |
+| Compress the mix or record knob movements | [Alesis 3630](#alesis-3630) · [Automation](#automation) |
 | Move a project or share the audio | [Saving and exporting](#saving-and-exporting) |
 | Find a key or fix a problem | [Keyboard shortcuts](#keyboard-shortcuts) · [Troubleshooting](#troubleshooting) |
 
@@ -398,6 +399,45 @@ Three switches control different parts of the sound. Check one layer at a time w
 **Listen for sidechain.** Turn **S** on for both sampler and TR-909. Choose a bar with an active kick and sample and play the mix. Compare Sidechain at zero with a higher setting. In the sampler’s **Solo maat** preview, the arrangement’s kick is absent. **Met beat** uses a fixed guide beat there. Turn both S buttons off afterwards.
 
 Drag a knob up or down. Hold **Shift** for smaller changes. Double-click to restore its default.
+
+### Alesis 3630
+
+Open the [3630 at bar 17 of Pronto, Amore](https://timgeyssens.github.io/Touch-/#3630) and click **Speel mix**. Compare with **Power** off and on. In your own project, go to **Master FX → 3630 → Geavanceerd**. The small power button beside 3630 toggles the insert. Choosing a preset enables both the compressor and Master FX. Older projects open with the compressor off.
+
+1. Choose **Disco Glue** for gentle compression or **Paris Pump** for a more audible swell. **Heavy Compression** and **Dirty Club** squeeze harder. A preset resets both channels and restores Stereo Link.
+2. In **Detectie**, choose **Hele mix** to compress the combined mix. With **TR-909 kick**, the audible kick controls compression of the other tracks and effect tails. The drums stay outside the compressor. Turn the original **Sidechain** knob to zero to isolate the 3630.
+3. Lower **Threshold** until the red meter shows 3 to 6 dB of reduction on the kick. Select **Peak** and try **Release** between 120 and 200 ms. Raise it if the mix recovers too quickly. Adjust **Output** so bypass and processed versions sound equally loud.
+4. Use **Dry / Wet** to blend the compressed signal with the original. At 0% you hear the dry signal and at 100% you hear the processed output.
+
+| Control | What it does |
+| --- | --- |
+| **Threshold / Ratio** | Sets where compression starts and its strength. At 4:1, an extra 4 dB above the threshold becomes about 1 dB at the output. Turn fully clockwise for limiting. |
+| **Peak / RMS** | Peak catches peaks. Attack determines how much of the initial hit gets through and Release sets recovery. RMS follows average power and adapts both times automatically. |
+| **Hard / Soft** | Hard Knee engages at the threshold. Soft Knee brings compression in gradually. |
+| **Stereo Link** | Channel A controls both sides. Unlink to set channel B independently for the right side. B retains its own settings. |
+| **Out / In** and **Comp / Bypass** | Display output or input on the coloured level meter. Bypass passes the original signal. The red LEDs and the graph show gain reduction. |
+| **Gate / Rate** | Attenuate quiet sounds below the threshold and set how quickly the gate closes. Turn Gate fully anticlockwise to switch it off. |
+
+This is a digital interpretation of the 3630. The four presets, Dry / Wet and the graph are Touché features.
+
+## Automation
+
+Open [the build from bars 49 to 56](https://timgeyssens.github.io/Touch-/#automatisering). Click **Luister lus** in **Automatisering**. Use the buttons below the graph to switch between **Reverb** and **3630 · Stereo · Dry / Wet**. The reverb rises as the compressor becomes more prominent. At bar 57 the original knob positions take over. Both demonstration links use a temporary copy of *Pronto, Amore*.
+
+### Drawing a curve
+
+1. Open **Automatisering** above the timeline. Pick a parameter from the list or click a knob in the compact editor. The list depends on the loaded instruments and their current modes.
+2. Select your first bar and a span of 1, 2, 4, 8 or 16 bars. The selection stops at the end of the track. A dot marks parameters with curves. Underlines on the time ruler mark bars that use the selected parameter.
+3. Drag in the graph. The dashed line shows the static knob position. Hold **Alt** to restore that value as you draw. Use **← / →** to move and **↑ / ↓** to adjust the value. Hold **Shift** for smaller time steps or larger value changes.
+4. **Stijgen** and **Dalen** apply a rise or fall to the whole selection. **Puls** repeats a pulse per bar. **Vlak** writes a constant value. **Wis curve** gives control back to the knob for the selected bars. Other parameters stay intact.
+
+### Recording movements
+
+Click **Opnemen**, start the mix or **Luister lus** and move a knob or fader. You can also start recording during playback. Touché writes from the first movement and holds the last value to the end of the edited bar. Move another control to write a second curve. **Stop opname** leaves the music running.
+
+The advanced panels also have an **Opnemen** button. On the 3630, **Curve bewerken** opens the last control you touched. Use **Ctrl/⌘ + Z** to undo a movement. Turn **Lezen** off to bypass all curves temporarily. **Auto FX** and **Filter FX** retain their own switches. Enable the corresponding device to hear its automation.
+
+Copying a single track includes its curves and volume. **Alle sporen** also includes the master fader, Master FX and 3630. Local saves and **.touche** files preserve the curves. **Export WAV** renders the active automation when Lezen is on.
 
 ## Saving and exporting
 

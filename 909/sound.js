@@ -21,6 +21,7 @@ export class Rhythm{
   v.flam=hit===3?delay+Math.round(this.sr*(.009+t.flam*.00043)):-1
  }
  sample(){
+  this.kick=0
   let sum=0
   for(let i=0;i<11;i++){
    const v=this.voices[i],data=this.kit[i]
@@ -46,6 +47,7 @@ export class Rhythm{
     v.lp+=.125*(x-v.lp)
     x+=v.lp*(this.t.tone-50)*.018+(x-v.lp)*(this.t.snappy-50)*.018
    }
+   if(i===0)this.kick=x*v.gain*v.level
    sum+=x*v.gain*v.level
    v.n+=v.rate;v.gain*=v.decay
   }

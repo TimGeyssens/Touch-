@@ -14,7 +14,7 @@ Open [Touché](https://timgeyssens.github.io/Touch-/) in a desktop browser and p
 - Build a 16-bar track with the walkthrough in [Dutch](docs/handleiding.md#je-eerste-16-maten) or [English](docs/manual.md#your-first-16-bars).
 - Save an editable **`.touche`** project from the title menu. Choose **Export WAV** to share the audio.
 
-**Geavanceerd** opens one of six hardware-inspired panels — SP-1200, TR-909, Juno-106, TB-303, Vocalist VHM5 or MiniWorks 4-Pole.
+**Geavanceerd** opens the SP-1200, TR-909, Juno-106, TB-303, Vocalist VHM5, MiniWorks 4-Pole or [Alesis 3630 compressor](https://timgeyssens.github.io/Touch-/#3630). Use [Automatisering](https://timgeyssens.github.io/Touch-/#automatisering) to draw curves or record knob movements while the mix plays.
 
 ## Run locally
 

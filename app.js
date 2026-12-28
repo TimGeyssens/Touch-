@@ -1,3 +1,6 @@
+import {automationUI} from './automation-ui.js'
+import {copyCurves,pasteCurves,targets,drawLine,resolution} from './automation.js'
+import {compressorUI} from './3630/panel.js'
 import {projectFiles} from './project-ui.js'
 import {arrangeUI} from './arrange-ui.js'
 import {mountVocalist} from './vocalist/panel.js'
@@ -22,7 +25,18 @@ import {voiceWave,$,all,textSafe,clamp,pretty,pad,icon,fillIcons,picker,fillSamp
 import {recordMic,loadAudio,preset,context,ready,post,storage,hear,stopPreview,modal,closeModal,youtube,trim} from './media.js'
 
 fillIcons()
+// Deep links demonstrate the new controls on a disposable copy only.
+function rackDemo(curves=false){
+ const project=pronto()
+ project.comp.on=true
+ if(curves){
+  drawLine(project,'fx_verb',48*resolution,56*resolution,12,57)
+  drawLine(project,'comp_mix',48*resolution,56*resolution,16,85)
+ }
+ return project
+}
 const projectLinks=new Map([
+ ['#3630',()=>rackDemo()],['#automatisering',()=>rackDemo(true)],
  ['#hot-for-you',hotForYou],['#hot-for-you-build',hotForYou],['#hot-for-you-drop',hotForYou],
  ['#hot-for-you-build-2',hotForYou],['#hot-for-you-drop-2',hotForYou],
  ['#miele-dust-acid-mix',zottegem],['#miele-dust-hook',zottegem],
@@ -38,13 +52,16 @@ const show=(text,ms=3200)=>{
  toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),ms)
 }
 const toggle=(el,val)=>el.setAttribute('aria-pressed',String(!!val))
-function edit(change,key=''){
+function edit(change,key='',curveStart,curveLength){
  const now=performance.now()
  if(!key||key!==lastKey||(!key.startsWith('stroke')&&now-lastEdit>550)){
   undo.push(snapshots())
   if(undo.length>45)undo.shift()
  }
- lastEdit=now;lastKey=key;redo=[];change();post({state:s});disabled()
+ lastEdit=now;lastKey=key;redo=[];change()
+ if(curveStart===undefined)post({state:s})
+ else post({curves:Array.from({length:curveLength},(_,i)=>[curveStart+i,s.bars[curveStart+i].curves])})
+ disabled()
 }
 let bar=0, cue=null, serial=0, follow=false, paint=false, picked=false
 let clipboards=[],sliceScope='loop',beat=false,tapIndex=-1,importVoice=false,phrase=false,kit=null
@@ -68,7 +85,7 @@ function voicePreview(){
  return {bar,vocalLoop:1}
 }
 const cueBar=()=>full()?0:selected===4&&phrase?voicePreview().bar:bar
-const cueStart=()=>cueBar()*16
+const cueStart=()=>(cue?.motion?.bar??cueBar())*16
 const count=()=>s.span*16
 const arrangement=arrangeUI({
  read:()=>s,current:()=>({track:selected,bar}),pin,
@@ -90,14 +107,31 @@ const files=projectFiles({
 })
 const clampBar=n=>clamp(n,0,count()-1)
 const currentBar=()=>clampBar(Math.floor(pos/16))
+const motionLoop=()=>!!cue?.motion
+const clockPos=()=>run?Math.min(songSteps(s)-.00001,pos+clamp(performance.now()-tLast,0,45)*s.bpm/15000):pos
+const uiApi={
+ read:()=>s,bar:()=>bar,edit,paint:paintFader,pin,playing:()=>run,position:clockPos,
+ focus:n=>choose(selected,n),looping:motionLoop,
+ loop(first,length){
+  if(motionLoop()){endCue();return}
+  endCue();pin();launch(true,{bar:first,bars:length})
+ }
+}
+const motion=automationUI(uiApi)
+const compressorPanel=compressorUI({...uiApi,refresh:fx,play(){
+ if(run)return stop(false)
+ if(currentBar()!==bar)jump(bar)
+ launch(false)
+},record:motion.record,valueAt:motion.valueAt,transport:motion.transport,arm:motion.toggle,curve:id=>motion.open(true,id)})
 const startPos=()=>region<0?0:(sectionsFor(s)[region]?.start||0)*16
 function monitor(){
  if(!cue)return null
+ if(cue.motion)return {mix:true,...cue.motion}
  if(selected===5)return {mix:true,bar,bars:range(s,bar)}
  if(selected===4&&phrase)return {lane:4,...voicePreview()}
  return {lane:selected,bar:cueBar(),full:full(),beat:selected===0&&beat}
 }
-const auditionLabel=()=>cue?'Stop solo':'Solo maat'
+const auditionLabel=()=>motionLoop()?'Stop lus':cue?'Stop solo':'Solo maat'
 function restore(from,to){
  if(!from.length)return
  arrangement.close();lastKey='';to.push(snapshots())
@@ -105,6 +139,7 @@ function restore(from,to){
  s=item.s;source=item.source;voice=item.voice;voiceWave(voice)
  if(!sectionsFor(s)[region])region=-1
  bar=clampBar(bar)
+ if(motionLoop()&&cue.motion.bar+cue.motion.bars>count())endCue()
  if(cue)cue.pos=clamp(cue.pos,0,songSteps(s)-1)
  if(cue||old!==s.span||pos>=songSteps(s))seek(cue?cueStart():startPos(),{region})
  post({state:s,audio:source,voice});refresh();if(hw.open){if(old!==s.span)openHardware();else{panel.sync();hardwareStatus()}}
@@ -113,6 +148,8 @@ $('#undo').onclick=()=>restore(undo,redo)
 $('#redo').onclick=()=>restore(redo,undo)
 
 function hud(){
+ motion.transport();compressorPanel.status()
+ if(!run)compressorPanel.meter(null)
  transportButtons()
  if(hw.open)hardwareStatus()
  previousStep=-1
@@ -132,9 +169,11 @@ function hud(){
  }
  mixer()
 }
-function tick([p,l,r,playing,id,pole,vocal]){
+function tick([p,l,r,playing,id,pole,vocal,comp]){
  if(!run||id!==undefined&&id!==serial)return
  pos=p;tLast=performance.now();meters=[l,r]
+ compressorPanel.meter(comp)
+ if(!playing)motion.stop()
  if(hw.open&&selected===5)panel?.meter?.(pole)
  if(hw.open&&selected===4)panel?.meter?.(vocal)
  if(!playing){run=false;cue=null;meters=[0,0];hud()}
@@ -145,13 +184,14 @@ function seek(p,extra={}){
  post({...extra,seek:pos,preview:monitor(),serial:++serial})
 }
 function stop(reset=true){
+ motion.stop()
  if(cue){pos=cue.pos;follow=cue.follow;cue=null;phrase=false}
  run=false;stopPreview();meters=[0,0]
  all('.audition').forEach(b=>b.classList.remove('audition'))
  seek(reset?startPos():pos,{run:false,region,repeat})
  hud()
 }
-async function launch(solo){
+async function launch(solo,motionRange=null){
  if(starting)return
  if(!source||!voice)return show('De sample wordt nog geladen.')
  starting=true
@@ -160,7 +200,7 @@ async function launch(solo){
   const ctx=context();await ctx.resume()
   await ready(tick)
   if(hw.open&&selected===4)panel?.prepare?.()
-  if(solo){cue={pos,run,follow};follow=false;reveal(bar)}
+  if(solo){cue={pos,run,follow,motion:motionRange};follow=false;reveal(bar)}
   run=true
   seek(solo?cueStart():pos,{state:s,audio:source,voice,run:true,region,repeat})
   hud()
@@ -173,6 +213,7 @@ function play(){
 }
 function endCue(){
  if(!cue)return
+ if(!cue.run)motion.stop()
  phrase=false
  const back=cue
  cue=null;run=back.run;meters=[0,0];follow=back.follow
@@ -204,6 +245,7 @@ $('#bpm').onchange=e=>tempo(+e.target.value)
 $('#bpm').onkeydown=e=>{if(e.key==='Enter')e.target.blur()}
 $('#slower').onclick=()=>tempo(s.bpm-1);$('#faster').onclick=()=>tempo(s.bpm+1)
 $('#duration').onchange=e=>{
+ if(motionLoop())endCue()
  arrangement.close()
  const length=+e.target.value
  region=-1
@@ -267,7 +309,15 @@ function paintFader(el,n){
 }
 function fader(el,value,fn,key){
  paintFader(el,value)
- el.oninput=()=>{const v=+el.value;paintFader(el,v);edit(()=>fn(v),key)}
+ const id=({kickPunch:'tr_punch',filterRes:'filter_res'})[key]||key
+ if(targets[id]){
+  el.dataset.motion=id
+  el.onpointerdown=()=>motion.select(id)
+ }
+ el.oninput=()=>{
+  const v=+el.value;paintFader(el,v)
+  if(!motion.record(id,v))edit(()=>fn(v),key)
+ }
 }
 function toggleFilter(){
  edit(()=>s.filterFX.on=!s.filterFX.on)
@@ -303,8 +353,8 @@ function mixer(){
  const solo=s.solo.some(Boolean)
  all('.track').forEach((el,i)=>{
   toggle($('.mute',el),s.mute[i]);toggle($('.solo',el),s.solo[i])
-  el.classList.toggle('cueing',!!cue&&i===selected)
-  all('.cliprow')[i]?.classList.toggle('dim',cue&&selected!==5?i!==selected:s.mute[i]||solo&&!s.solo[i])
+  el.classList.toggle('cueing',!!cue&&!motionLoop()&&i===selected)
+  all('.cliprow')[i]?.classList.toggle('dim',cue&&!motionLoop()&&selected!==5?i!==selected:s.mute[i]||solo&&!s.solo[i])
  })
 }
 function timeline(){
@@ -322,7 +372,7 @@ function timeline(){
  })
  $('#clips').innerHTML=s.clips.map((row,i)=>'<div class="cliprow" style="--a:'+colors[i]+'">'+row.slice(0,count()).map((v,k)=>
   '<button class="clip '+(v?'':'off')+'" data-clip="'+i+'-'+k+'" aria-pressed="'+!!v+'" aria-label="'+names[i]+', maat '+(1+k)+'">'+(v?'<canvas></canvas>':'')+'</button>').join('')+'</div>').join('')
- mixer();drawClips(s,source);markBar();arrangement.update()
+ mixer();drawClips(s,source);markBar();arrangement.update();motion.sync()
 }
 const cellAt=(i,k)=>$('.clip[data-clip="'+i+'-'+k+'"]')
 function markBar(){
@@ -348,13 +398,14 @@ function pin(){
  follow=false;picked=true;toggle($('#follow'),false)
 }
 function choose(i,k,following=false){
+ if(motionLoop()&&!following)endCue()
  if(cue&&i!==selected&&(i===5||selected===5))endCue()
  if(!following){pin();if(i===0)sliceScope='bar'}
  if(selected!==i||bar!==k){phrase=false;tapIndex=-1}
  selected=i;bar=clampBar(k)
  all('.track').forEach((t,n)=>{t.classList.toggle('selected',n===i);toggle($('.name',t),n===i)})
  if(cue){stopPreview();seek(cueStart())}
- markBar();reveal(bar);renderEditor();mixer()
+ markBar();reveal(bar);renderEditor();mixer();if(!following)motion.locate(bar)
 }
 function select(i){
  let k=bar
@@ -410,10 +461,13 @@ $('#clips').onclick=e=>{
 function controls(group){return group==='vhm'?vocalPatch(s.vocal):s[group]}
 function bindDials(root,group){
  all('.knob',root).forEach(el=>{
-  const k=el.dataset.dial
+  const k=el.dataset.dial,id=group+'_'+k
+  el.dataset.motion=id
+  const current=()=>+el.getAttribute('aria-valuenow')
   dial(el,controls(group)[k])
   const change=v=>{
    v=clamp(Math.round(v),0,100)
+   if(motion.record(id,v)){dial(el,v);return}
    if(controls(group)[k]===v)return
    edit(()=>{
     controls(group)[k]=v
@@ -421,15 +475,16 @@ function bindDials(root,group){
    },group+k);dial(el,v)
   }
   el.onpointerdown=e=>{
-   const y=e.clientY,x=e.clientX,from=controls(group)[k]
+   motion.select(id)
+   const y=e.clientY,x=e.clientX,from=current()
    el.setPointerCapture(e.pointerId)
    el.onpointermove=ev=>change(from+(y-ev.clientY+(ev.clientX-x)*.6)*(ev.shiftKey?.2:.81))
    el.onlostpointercapture=()=>el.onpointermove=null
   }
   el.ondblclick=()=>change((group==='vhm'?{vocal:70,effect:65,vibrato:4,glide:24}:defaultState[group])[k])
-  el.onwheel=e=>{if(document.activeElement===el){e.preventDefault();change(controls(group)[k]-Math.sign(e.deltaY)*2)}}
+  el.onwheel=e=>{if(document.activeElement===el){e.preventDefault();change(current()-Math.sign(e.deltaY)*2)}}
   el.onkeydown=e=>{
-   const v=controls(group)[k],option={ArrowUp:v+1,ArrowRight:v+1,ArrowLeft:v-1,ArrowDown:v-1,PageUp:v+10,PageDown:v-10,Home:0,End:100}[e.key]
+   const v=current(),option={ArrowUp:v+1,ArrowRight:v+1,ArrowLeft:v-1,ArrowDown:v-1,PageUp:v+10,PageDown:v-10,Home:0,End:100}[e.key]
    if(option!==undefined){e.preventDefault();change(option)}
   }
  })
@@ -439,6 +494,7 @@ function fx(){
  $('#fxRack').innerHTML=rack('fx',fxs);bindDials($('#fxRack'),'fx')
  $('#fx').classList.toggle('offFX',!s.fxOn);toggle($('#power'),s.fxOn)
  fader($('#master'),s.master,v=>s.master=v,'master')
+ compressorPanel.sync()
 }
 $('#power').onclick=()=>{edit(()=>s.fxOn=!s.fxOn);fx()}
 function refresh(){hud();tracks();timeline();renderEditor();fx();disabled()}
@@ -495,7 +551,7 @@ editor.addEventListener('click',e=>{
  }
  if(id==='copyBar'){
   pin()
-  clipboards[selected]={from:bar,value:barPattern(s,selected,bar),...copySample(s,bar)}
+  clipboards[selected]={from:bar,curves:copyCurves(s.bars[bar],selected),value:barPattern(s,selected,bar),...copySample(s,bar)}
   $('#pasteBar').disabled=false
   $('#pasteBar').title='Plak maat '+(bar+1)
   show(names[selected]+' · maat '+(bar+1)+' gekopieerd',1700)
@@ -504,12 +560,14 @@ editor.addEventListener('click',e=>{
   pin()
   const data=clipboards[selected]
   edit(()=>{
+   pasteCurves(s.bars[bar],selected,data.curves)
    writeBar(s,selected,bar,data.value)
    if(selected===0)pasteSample(s,bar,data)
    s.clips[selected][bar]=1
   })
   if(selected===0)sliceScope='bar'
   redrawBar()
+  motion.sync()
   show('Maat '+(data.from+1)+' geplakt in maat '+(bar+1),1800)
  }
 })
@@ -757,7 +815,7 @@ function transportButtons(){
  const filter=$('#listenFilter')
  if(filter){filter.innerHTML=icon(cue?'stop':'headphones')+(cue?'Stop lus':'Luister lus');toggle(filter,cue)}
  const loop=$('#soloLoop')
- if(loop){loop.innerHTML=icon(cue?'stop':'play')+(cue?'Stop solo':full()?'Speel loop':'Speel maat');toggle(loop,cue)}
+ if(loop){loop.innerHTML=icon(cue?'stop':'play')+(motionLoop()?'Stop lus':cue?'Stop solo':full()?'Speel loop':'Speel maat');toggle(loop,cue)}
  const vocal=$('#vocalCue')
  if(vocal){vocal.innerHTML=icon(cue&&phrase?'stop':'play')+(cue&&phrase?'Stop zang':'Speel zang');toggle(vocal,!!cue&&phrase)}
 }
@@ -947,6 +1005,7 @@ async function openProject(item,active=()=>true){
    if(tag!==loadTag||!active())return
    stop()
    edit(()=>{s=next;source=nextSource;voice=nextVoice;voiceWave(voice);tapIndex=-1})
+   motion.reset()
    bar=0;picked=false;follow=false;clipboards=[];sliceScope='loop';tool(false)
    post({audio:source,voice,region:-1});region=-1;seek(0);selected=isDust(s)?1:0;refresh();reveal(0)
    if(dialog.open)closeModal()
@@ -1040,12 +1099,14 @@ $('#help').onclick=()=>modal('Touché · French Touch Studio',`
  <p><b>TB-303 · Cutoff per maat</b> · Begin en Einde geven aan hoeveel punten de filter afwijkt van de Cutoff-knop. Met Vlak volg je de knop. Schakel Auto FX uit om de filterbewegingen tijdelijk over te slaan.</p>
  <p><b>Filter per maat</b> · Kies een maat in de Disco Sampler. Stel met Begin en Einde in hoe ver de filter opengaat. Alleen de sample verandert. De volledige loop hoor je zonder deze filter. Zet Auto FX aan om de bewegingen te horen in de mix.</p>
  <p><b>Effecten</b> · Sleep een knop omhoog. Houd Shift ingedrukt voor precisie. Dubbelklik om te herstellen. Filter, resonantie en sidechain werken op de melodische sporen. Drive werkt op de mix.</p>
+ <p><b>3630</b> · Open Master FX → Geavanceerd. Kies een preset en vergelijk met Power. Met Hele mix reageert de compressor op het totaal. TR-909 kick gebruikt de basdrum om de rest terug te duwen. Drums blijven dan droog.</p>
+ <p><b>Automatisering</b> · Kies een parameter en een bereik en teken in de grafiek. Je kan ook Opnemen aanzetten en bij het afspelen aan de knoppen draaien. Stop opname bewaart de curve. Lezen schakelt alle curves tijdelijk uit. Wis curve werkt alleen op het gekozen bereik.</p>
  <p><b>Opslaan</b> · Gebruik het diskette-icoon om lokaal op te slaan. Je vindt de projecten onder de tracknaam. Via de tracknaam kan je ook een bewerkbaar .touche-bestand exporteren of importeren.</p>
  <p class="small"><b>Pronto, Amore</b> · De acht gitaarslices komen uit <a href="https://pinodangio.bandcamp.com/track/perdoni-tenente" target="_blank" rel="noopener noreferrer">Perdoni tenente van Pino D’Angiò</a> (vanaf 3:24). De zang is geïsoleerd uit de <a href="https://music.apple.com/gb/song/loves-gonna-get-you/285603403" target="_blank" rel="noopener noreferrer">albumversie van Love’s Gonna Get You van Jocelyn Brown</a>. Je hoort de eerste zin in maat 9. De fragmenten 2 en 3 vormen samen de uithaal.</p>
  <p class="small"><b>Bob Sinclar – I Feel For You</b> · Eigen opbouw met korte zangfragmenten en een discoriff van twee tellen uit de <a href="https://music.apple.com/us/song/1846393119" target="_blank" rel="noopener noreferrer">Original Edit</a> en de albumversie. De riff is aangevuld met gitaar, toetsen, blazers en percussie. De coupletten zijn instrumentaal.</p>
  <p class="small">De instrumenten zijn digitale interpretaties van de Roland TR-909, Juno-106 en TB-303. Lady gebruikt drie gitaarfragmenten uit <a href="https://www.youtube.com/watch?v=f5-9N0DEfmM" target="_blank" rel="noopener noreferrer">Soup for One van Chic</a> en de volledige titelzin uit Lady van Modjo. De audio is geknipt uit de <a href="https://backtooriginal.wordpress.com/2010/12/16/modjo-chic/" target="_blank" rel="noopener noreferrer">bronopnamen op Back to Original</a>. De vocoder staat voor deze opname standaard uit.</p>`)
 document.addEventListener('keydown',e=>{
- if(dialog.open)return
+ if(dialog.open||$('#compressor').open||e.defaultPrevented)return
  if(hw.open)return hardwareKey(e)
  if(e.target.matches('input,select,textarea'))return
  if(arrangement.shortcut(e)){e.preventDefault();return}
@@ -1068,10 +1129,11 @@ let prevCell=-1,previousStep=-1
 const beatLeds=$('#beats')
 function frame(){
  if(!run&&previousStep===-2){requestAnimationFrame(frame);return}
- const out=run?Math.min(songSteps(s),pos+clamp(performance.now()-tLast,0,45)*s.bpm/15000):pos
+ const out=clockPos()
  const step=Math.floor(out),cell=clampBar(Math.floor(step/16))
  const beat=run?String(1+Math.floor(step/4)%4):''
  if(beatLeds.dataset.beat!==beat)beatLeds.dataset.beat=beat
+ motion.frame(out,run);compressorPanel.frame(out,run)
  if(hw.open)panel?.tick(run&&bar===cell?step%16:-1,false,run&&bar===cell?out%16:-1)
  if(selected===5)filterFrame(out,bar,range(s,bar),run)
  if(selected===4)all('.vpart').forEach((el,i)=>el.classList.toggle('now',run&&(cue||s.clips[4][cell])&&i===(cue&&phrase&&s.vocal.id!=='hotforyou'&&!s.bars[bar].vocal.cut?cell-cueBar()+voiceOffset():s.bars[cell].vocal.part)))
@@ -1114,11 +1176,14 @@ function openSPDemo(){jump(16,0);openHardware()}
 async function openProjectLink(event){
  const hash=location.hash
  if(dialog.open)return
+ if($('#compressor').open)$('#compressor').close()
  if(event&&projectLinks.has(hash)){
   if(hw.open)hw.close()
   const next=projectLinks.get(hash)()
   if(!await openProject({state:next})||hash!==location.hash)return
  }
+ if(hash==='#3630'){jump(16,0);compressorPanel.open();return}
+ if(hash==='#automatisering'){jump(48,5);motion.open(true,'fx_verb',8);return}
  if(hash==='#hot-for-you-build')return jump(24,5)
  if(hash==='#hot-for-you-drop')return jump(s.acidStart,3)
  if(hash==='#hot-for-you-build-2')return jump(72,5)
@@ -1185,6 +1250,7 @@ function hardwareStatus(){
  toggle($('#hwSP'),selected===0);toggle($('#hwTB'),selected===3);toggle($('#hwJuno'),selected===2);toggle($('#hwTR'),selected===1)
 }
 function openHardware(){
+ if(motionLoop())endCue()
  arrangement.close()
  panel?.destroy?.()
  panel=null
@@ -1198,13 +1264,16 @@ function openHardware(){
  <div class="navigator"><button class="icon" id="hwPrev" aria-label="Vorige maat">${icon('left')}</button>
  ${picker('hwBar',Array.from({length:count()},(_,i)=>[i,'Maat '+pad(i+1)]),bar,'Maat bewerken')}
  <button class="icon" id="hwNext" aria-label="Volgende maat">${icon('right')}</button></div>
- <button id="hwSolo" class="btn"></button><button class="btn" id="hwMix"></button>
+ <button id="hwRecord" class="btn armTake"></button><button id="hwSolo" class="btn"></button><button class="btn" id="hwMix"></button>
  <button id="hwIn" class="bare"><span class="switch"></span>${filter?'Filter FX':'In track'}</button>
  <div class="line hwEdit">${[['hwCopy','copy','Maat kopiëren'],['hwPaste','paste','Maat plakken'],['hwUndo','undo','Ongedaan maken'],['hwRedo','redo','Opnieuw']].map(([id,k,n])=>'<button class="icon" id="'+id+'" title="'+n+'" aria-label="'+n+'">'+icon(k)+'</button>').join('')}</div>
  <button class="btn" id="hwWav" title="${filter?'Exporteer één maat van de mix met Filter FX':'Exporteer deze maat als WAV'}">${icon('download')} WAV</button>`
  const api={
-  read:()=>s,bar:()=>bar,pattern:()=>filter?structuredClone({sweep:s.bars[bar].sweep,poleSteps:s.bars[bar].poleSteps}):barPattern(s,selected,bar),
-  change(fn,key){edit(()=>fn(s,bar),key);if(!filter)refreshCell(selected,bar);hardwareStatus();$('#bpm').value=s.bpm},
+  read:motion.hardwareState,bar:()=>bar,pattern:()=>filter?structuredClone({sweep:s.bars[bar].sweep,poleSteps:s.bars[bar].poleSteps}):barPattern(s,selected,bar),
+  change(fn,key){
+   if(!motion.machine(key,fn)){edit(()=>fn(s,bar),key);if(!filter)refreshCell(selected,bar)}
+   hardwareStatus();$('#bpm').value=s.bpm
+  },
   solo(){if(cue)endCue();else return launch(true)},playing:()=>!!cue,run:()=>run,
   source:()=>source,tempo,save:saveAs,upload:()=>upload(false),load:loadFactory,openSleeve,
   trim(){if(source){stop(false);trim(source,s.sample.name,s.bpm,(m,a)=>sampleReady(m,a,true),s.sample)}},
@@ -1230,6 +1299,7 @@ function openHardware(){
   if(selected===i)return
   stopPreview();choose(i,bar);openHardware()
  }
+ $('#hwRecord').onclick=motion.toggle;motion.transport()
  $('#hwSolo').onclick=api.solo
  $('#hwMix').onclick=()=>{
   if(run&&!cue){stop(false);return}
@@ -1238,13 +1308,17 @@ function openHardware(){
  }
  $('#hwIn').onclick=()=>{if(filter){toggleFilter();panel.sync()}else setClip(selected,bar,+!s.clips[selected][bar]);hardwareStatus()}
  $('#hwCopy').onclick=()=>{
-  clipboards[selected]={from:bar,value:api.pattern(),...(filter?{}:copySample(s,bar))}
+  clipboards[selected]={from:bar,curves:copyCurves(s.bars[bar],selected),value:api.pattern(),...(filter?{}:copySample(s,bar))}
   hardwareStatus();$('#hwPaste').title='Plak maat '+(bar+1)
   $('#hwCopy').animate([{color:colors[selected],background:'#fff4'},{background:'transparent'}],500)
  }
  $('#hwPaste').onclick=()=>{
-  if(filter)api.change((state,n)=>Object.assign(state.bars[n],structuredClone(clipboards[selected].value)))
-  else api.change((state,n)=>{writeBar(state,selected,n,clipboards[selected].value);if(selected===0)pasteSample(state,n,clipboards[0]);state.clips[selected][n]=1})
+  api.change((state,n)=>{
+   const copy=clipboards[selected]
+   pasteCurves(state.bars[n],selected,copy.curves)
+   if(filter)Object.assign(state.bars[n],structuredClone(copy.value))
+   else{writeBar(state,selected,n,copy.value);if(selected===0)pasteSample(state,n,copy);state.clips[selected][n]=1}
+  })
   panel.sync()
  }
  $('#hwUndo').onclick=()=>restore(undo,redo);$('#hwRedo').onclick=()=>restore(redo,undo)
