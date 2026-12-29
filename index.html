@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="arrange.css">
   <link rel="stylesheet" href="automation.css">
   <link rel="stylesheet" href="3630/machine.css">
+  <link rel="stylesheet" href="1604/machine.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -33,6 +34,7 @@
     <button id="faster" class="icon" aria-label="Sneller"><i data-i="plus"></i></button></div>
   </div>
   <div class="actions">
+   <button id="openMixer" aria-label="Mixer" aria-haspopup="dialog" title="Mixer · Mackie 1604-VLZ"><i data-i="sliders"></i><span>Mixer</span></button>
    <button id="undo" class="icon" title="Ongedaan maken" aria-label="Ongedaan maken" disabled><i data-i="undo"></i></button>
    <button id="redo" class="icon" title="Opnieuw" aria-label="Opnieuw" disabled><i data-i="redo"></i></button>
    <div class="vr"></div>
@@ -89,6 +91,7 @@
   </section>
  </div>
 </main>
+<dialog id="mixdesk" aria-label="Mixer · Mackie 1604-VLZ"></dialog>
 <dialog id="compressor" aria-label="Alesis 3630 compressor"></dialog>
 <dialog id="hardware" aria-label="Geavanceerd instrument"><nav id="hardwareNav"></nav><div id="workbench"><div id="surface"></div></div></dialog>
 <dialog id="dialog"></dialog>

@@ -6,6 +6,7 @@ Begin met [je eerste 16 maten](#je-eerste-16-maten) als je zelf een track wilt m
 
 | Ik wil… | Ga naar |
 | --- | --- |
+| Bas uit de sample halen, pannen of effecten doseren | [1604-VLZ-mixer](#mackie-1604-vlz) |
 | Een instrument apart horen of een sectie herhalen | [Tijdlijn en mixer](#tijdlijn-en-mixer) |
 | Een patroon of een hele passage herhalen | [Maten kopiëren](#maten-kopiëren) |
 | Opzoeken wat één maat of het hele spoor verandert | [Instrumentenoverzicht](#instrumentenoverzicht) |
@@ -55,6 +56,30 @@ De vijf instrumentrijen produceren geluid. De zesde rij, **Filter FX**, bewerkt 
 Het tempo loopt van 75 tot 165 BPM. De beschikbare lengtes zijn 16, 32, 64, 96, 106 en 112 maten. Korter maken verbergt het einde. Kies later opnieuw een langere versie om die maten terug te zien.
 
 **Geavanceerd** opent het bijbehorende apparaat op dezelfde maat. Kies **Solo maat** om een patroon te beluisteren of **Speel mix** om vanaf die maat met alle actieve sporen te luisteren. Met **Studio** keer je terug. Je bewerkingen blijven staan.
+
+### Mackie 1604-VLZ
+
+Klik bovenaan op **Mixer** om je eigen track te mixen. De [mixerdemo met Pronto, Amore](https://timgeyssens.github.io/Touch-/#mixer) opent een aparte versie op maat 17. Druk op **Afspelen** en vergelijk met **Bypass**. De demo heeft minder laag op de sample, wat drive op de drums en een Juno die iets links staat.
+
+**Maak ruimte voor de kick en de TB-303**
+
+1. Zet **Disco Sample**, **TR-909** en **TB-303** samen op **S**.
+2. Schakel **Low Cut** op de sample in. Draai **Lo** naar ongeveer −6 dB als de oude bas nog in de weg zit. Klik op **Byp** in het eerste kanaal om te vergelijken.
+3. Voeg op de TR-909 een beetje **Drive** toe. Compenseer een luider resultaat met de fader en luister met **Solo uit** naar de hele track.
+
+| Bediening | Werking |
+| --- | --- |
+| **Gain** en **Drive** | Gain regelt de ingang van −20 tot +20 dB. Bij oversturing rondt de voorversterker pieken af. Het rode lampje waarschuwt voor sterke pieken. Drive voegt extra verzadiging toe. |
+| **Low Cut**, **Lo** en **Hi** | Low Cut verzwakt frequenties onder 75 Hz met 18 dB per octaaf. Lo en Hi regelen het laag rond 80 Hz en het hoog rond 12 kHz met maximaal 15 dB versterking of verzwakking. |
+| **Mid** en **Freq** | Zet Mid even op +6 dB en draai Freq tussen 100 Hz en 8 kHz om een storende klank te vinden. Draai daarna Mid onder 0 dB. Bij 0 dB heeft Freq geen hoorbaar effect. |
+| **Delay** en **Reverb** | De gouden knoppen sturen een deel van het kanaal na de fader naar de twee effecten. **FX Returns** rechts regelt de totale hoeveelheid per effect en volgt **Master FX**. Zet Master FX aan en controleer beide knoppen als je niets hoort. |
+| **Pan**, **M**, **S** en fader | Regel de stereobalans, demp een kanaal, luister solo of wijzig het volume. Mute, solo en de faders volgen de standen in het arrangement. **Solo uit** heft alle solo’s op. |
+| **Byp** en **Bypass** | Vergelijk één kanaal of alle vijf met de neutrale instellingen. De faders, mute, solo en Master FX blijven werken. Standaard gaan de vier melodische sporen volledig naar de effectingangen en de drums helemaal niet. |
+| **Main mix** en meters | Main mix bedient het mastervolume. De ledmeters volgen het niveau na de faders. De naaldmeters tonen de stereo-uitgang met 0 VU bij −9 dBFS RMS. |
+
+Sleep verticaal, houd **Shift** ingedrukt voor fijne regeling of dubbelklik op een draaiknop voor de beginstand. Gebruik **Opnemen** tijdens het afspelen en kies **Curve bewerken** om de laatste beweging te tekenen. De schakelaars onthouden een vaste stand. **Studio** brengt je terug naar het arrangement.
+
+Touché vertaalt de 1604-VLZ naar vijf stereokanalen voor de bestaande sporen. Filter FX blijft een effectspoor. De mixerstanden en curves worden bewaard in je project en toegepast bij **Export WAV**.
 
 ## Maten kopiëren
 
@@ -435,7 +460,7 @@ Open [de opbouw van maat 49 tot 56](https://timgeyssens.github.io/Touch-/#automa
 
 Druk op **Opnemen**, start de mix of **Luister lus** en draai aan een knop of beweeg een schuif. Je kunt ook midden in een passage beginnen. De beweging wordt vanaf de eerste wijziging per maat vastgelegd. De laatste waarde blijft staan tot het einde van de bewerkte maat. Draai aan een andere knop om een tweede curve op te nemen. **Stop opname** laat de mix verder spelen.
 
-Ook de geavanceerde panelen hebben **Opnemen**. Op de 3630 opent **Curve bewerken** de parameter die je het laatst aanraakte. Gebruik **Ctrl/⌘ + Z** om een beweging terug te draaien. **Lezen** schakelt de curves tijdelijk uit. De bestaande **Auto FX** en **Filter FX** behouden hun eigen schakelaars. Zet het bijbehorende apparaat aan om zijn curves te horen.
+Ook de geavanceerde panelen hebben **Opnemen**. In de mixer en op de 3630 opent **Curve bewerken** de parameter die je het laatst aanraakte. Gebruik **Ctrl/⌘ + Z** om een beweging terug te draaien. **Lezen** schakelt de curves tijdelijk uit. De bestaande **Auto FX** en **Filter FX** behouden hun eigen schakelaars. Zet het bijbehorende apparaat aan om zijn curves te horen.
 
 Bij het kopiëren van één spoor gaan de bijbehorende curves en spoorvolumes mee. **Alle sporen** neemt ook de master, Master FX en 3630 mee. Je lokale project en het **.touche**-bestand bewaren de curves. In **Export WAV** hoor je ze als Lezen aanstaat.
 

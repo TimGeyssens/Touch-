@@ -1,5 +1,6 @@
 // A .touche document contains sequencing data and references, never rendered
 // audio. Store all 112 slots, including the hidden end of shortened songs.
+import {validDesk} from './1604/console.js'
 import {validCompressor} from './3630/compressor.js'
 import {validCurves} from './automation.js'
 import {canLoadSample,chords} from './music.js'
@@ -74,6 +75,7 @@ function validate(s,assets){
  require(int(s.bpm,75,165)&&[1,2,4,6,6.625,7].includes(s.span),'het tempo of de lengte')
  require(num(s.master)&&list(s.level,5,x=>num(x))&&list(s.mute,5,flag)&&list(s.solo,5,flag)&&
   flag(s.fxOn)&&flag(s.auto)&&object(s.fx)&&['filter','drive','res','pump','delay','verb'].every(k=>num(s.fx[k])),'de mixer')
+ require(s.desk===undefined||validDesk(s.desk),'de 1604-mixer')
  require(s.comp===undefined||validCompressor(s.comp),'de 3630')
  require(s.automationOff===undefined||flag(s.automationOff),'de automatisering')
  require(object(s.tr)&&['volume','tune','decay'].every(k=>list(s.tr[k],11,x=>num(x)))&&

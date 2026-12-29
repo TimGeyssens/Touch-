@@ -1,5 +1,6 @@
 import {automationUI} from './automation-ui.js'
 import {copyCurves,pasteCurves,targets,drawLine,resolution} from './automation.js'
+import {mixerUI} from './1604/panel.js'
 import {compressorUI} from './3630/panel.js'
 import {projectFiles} from './project-ui.js'
 import {arrangeUI} from './arrange-ui.js'
@@ -35,7 +36,17 @@ function rackDemo(curves=false){
  }
  return project
 }
+function mixerDemo(){
+ const p=pronto(),[disco,drums,keys,bass,vocal]=p.desk.strips
+ Object.assign(disco,{lowCut:true,low:30,high:55,drive:18,delay:35,verb:40})
+ Object.assign(drums,{low:56,drive:17,verb:6})
+ Object.assign(keys,{lowCut:true,pan:37,verb:85})
+ Object.assign(bass,{delay:12,verb:8,drive:24})
+ Object.assign(vocal,{lowCut:true,mid:56,freq:71,delay:90,verb:85})
+ return p
+}
 const projectLinks=new Map([
+ ['#mixer',mixerDemo],
  ['#3630',()=>rackDemo()],['#automatisering',()=>rackDemo(true)],
  ['#hot-for-you',hotForYou],['#hot-for-you-build',hotForYou],['#hot-for-you-drop',hotForYou],
  ['#hot-for-you-build-2',hotForYou],['#hot-for-you-drop-2',hotForYou],
@@ -123,6 +134,9 @@ const compressorPanel=compressorUI({...uiApi,refresh:fx,play(){
  if(currentBar()!==bar)jump(bar)
  launch(false)
 },record:motion.record,valueAt:motion.valueAt,transport:motion.transport,arm:motion.toggle,curve:id=>motion.open(true,id)})
+const mixerPanel=mixerUI({...uiApi,refresh,play,ready:()=>!!source&&!!voice,
+ undo:()=>restore(undo,redo),redo:()=>restore(redo,undo),motion,
+ beforeOpen(){if(cue&&!motionLoop())endCue();stopPreview();arrangement.close()}})
 const startPos=()=>region<0?0:(sectionsFor(s)[region]?.start||0)*16
 function monitor(){
  if(!cue)return null
@@ -148,7 +162,7 @@ $('#undo').onclick=()=>restore(undo,redo)
 $('#redo').onclick=()=>restore(redo,undo)
 
 function hud(){
- motion.transport();compressorPanel.status()
+ motion.transport();compressorPanel.status();mixerPanel.status()
  if(!run)compressorPanel.meter(null)
  transportButtons()
  if(hw.open)hardwareStatus()
@@ -169,10 +183,10 @@ function hud(){
  }
  mixer()
 }
-function tick([p,l,r,playing,id,pole,vocal,comp]){
+function tick([p,l,r,playing,id,pole,vocal,comp,desk]){
  if(!run||id!==undefined&&id!==serial)return
  pos=p;tLast=performance.now();meters=[l,r]
- compressorPanel.meter(comp)
+ compressorPanel.meter(comp);mixerPanel.meter(desk)
  if(!playing)motion.stop()
  if(hw.open&&selected===5)panel?.meter?.(pole)
  if(hw.open&&selected===4)panel?.meter?.(vocal)
@@ -497,7 +511,7 @@ function fx(){
  compressorPanel.sync()
 }
 $('#power').onclick=()=>{edit(()=>s.fxOn=!s.fxOn);fx()}
-function refresh(){hud();tracks();timeline();renderEditor();fx();disabled()}
+function refresh(){hud();tracks();timeline();renderEditor();fx();disabled();mixerPanel.sync()}
 function openSleeve(art){
  modal('Platenhoes',`<figure class="recordView">
   <div data-record="${art.id}"><img src="${art.src}" alt="Hoes van ${textSafe(art.name)}"></div>
@@ -1099,6 +1113,7 @@ $('#help').onclick=()=>modal('Touché · French Touch Studio',`
  <p><b>TB-303 · Cutoff per maat</b> · Begin en Einde geven aan hoeveel punten de filter afwijkt van de Cutoff-knop. Met Vlak volg je de knop. Schakel Auto FX uit om de filterbewegingen tijdelijk over te slaan.</p>
  <p><b>Filter per maat</b> · Kies een maat in de Disco Sampler. Stel met Begin en Einde in hoe ver de filter opengaat. Alleen de sample verandert. De volledige loop hoor je zonder deze filter. Zet Auto FX aan om de bewegingen te horen in de mix.</p>
  <p><b>Effecten</b> · Sleep een knop omhoog. Houd Shift ingedrukt voor precisie. Dubbelklik om te herstellen. Filter, resonantie en sidechain werken op de melodische sporen. Drive werkt op de mix.</p>
+ <p><b>Mixer</b> · Open bovenaan de 1604-VLZ. Zet Low Cut op de discosample aan om ruimte voor de kick en de bas te maken. Draai aan een knop en kies Curve bewerken om de beweging te tekenen. De twee sends gebruiken de delay en reverb van Master FX.</p>
  <p><b>3630</b> · Open Master FX → Geavanceerd. Kies een preset en vergelijk met Power. Met Hele mix reageert de compressor op het totaal. TR-909 kick gebruikt de basdrum om de rest terug te duwen. Drums blijven dan droog.</p>
  <p><b>Automatisering</b> · Kies een parameter en een bereik en teken in de grafiek. Je kan ook Opnemen aanzetten en bij het afspelen aan de knoppen draaien. Stop opname bewaart de curve. Lezen schakelt alle curves tijdelijk uit. Wis curve werkt alleen op het gekozen bereik.</p>
  <p><b>Opslaan</b> · Gebruik het diskette-icoon om lokaal op te slaan. Je vindt de projecten onder de tracknaam. Via de tracknaam kan je ook een bewerkbaar .touche-bestand exporteren of importeren.</p>
@@ -1106,7 +1121,7 @@ $('#help').onclick=()=>modal('Touché · French Touch Studio',`
  <p class="small"><b>Bob Sinclar – I Feel For You</b> · Eigen opbouw met korte zangfragmenten en een discoriff van twee tellen uit de <a href="https://music.apple.com/us/song/1846393119" target="_blank" rel="noopener noreferrer">Original Edit</a> en de albumversie. De riff is aangevuld met gitaar, toetsen, blazers en percussie. De coupletten zijn instrumentaal.</p>
  <p class="small">De instrumenten zijn digitale interpretaties van de Roland TR-909, Juno-106 en TB-303. Lady gebruikt drie gitaarfragmenten uit <a href="https://www.youtube.com/watch?v=f5-9N0DEfmM" target="_blank" rel="noopener noreferrer">Soup for One van Chic</a> en de volledige titelzin uit Lady van Modjo. De audio is geknipt uit de <a href="https://backtooriginal.wordpress.com/2010/12/16/modjo-chic/" target="_blank" rel="noopener noreferrer">bronopnamen op Back to Original</a>. De vocoder staat voor deze opname standaard uit.</p>`)
 document.addEventListener('keydown',e=>{
- if(dialog.open||$('#compressor').open||e.defaultPrevented)return
+ if(dialog.open||$('#compressor').open||$('#mixdesk').open||e.defaultPrevented)return
  if(hw.open)return hardwareKey(e)
  if(e.target.matches('input,select,textarea'))return
  if(arrangement.shortcut(e)){e.preventDefault();return}
@@ -1133,7 +1148,7 @@ function frame(){
  const step=Math.floor(out),cell=clampBar(Math.floor(step/16))
  const beat=run?String(1+Math.floor(step/4)%4):''
  if(beatLeds.dataset.beat!==beat)beatLeds.dataset.beat=beat
- motion.frame(out,run);compressorPanel.frame(out,run)
+ motion.frame(out,run);compressorPanel.frame(out,run);mixerPanel.frame(out,run)
  if(hw.open)panel?.tick(run&&bar===cell?step%16:-1,false,run&&bar===cell?out%16:-1)
  if(selected===5)filterFrame(out,bar,range(s,bar),run)
  if(selected===4)all('.vpart').forEach((el,i)=>el.classList.toggle('now',run&&(cue||s.clips[4][cell])&&i===(cue&&phrase&&s.vocal.id!=='hotforyou'&&!s.bars[bar].vocal.cut?cell-cueBar()+voiceOffset():s.bars[cell].vocal.part)))
@@ -1177,11 +1192,13 @@ async function openProjectLink(event){
  const hash=location.hash
  if(dialog.open)return
  if($('#compressor').open)$('#compressor').close()
+ if($('#mixdesk').open)$('#mixdesk').close()
  if(event&&projectLinks.has(hash)){
   if(hw.open)hw.close()
   const next=projectLinks.get(hash)()
   if(!await openProject({state:next})||hash!==location.hash)return
  }
+ if(hash==='#mixer'){jump(16,0);mixerPanel.open();return}
  if(hash==='#3630'){jump(16,0);compressorPanel.open();return}
  if(hash==='#automatisering'){jump(48,5);motion.open(true,'fx_verb',8);return}
  if(hash==='#hot-for-you-build')return jump(24,5)

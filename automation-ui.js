@@ -66,6 +66,8 @@ export function automationUI(api){
   const axis=[100,50,0].map(v=>'<span>'+t.format(v)+'</span>').join('')
   if($('#motionAxis').innerHTML!==axis)$('#motionAxis').innerHTML=axis
   const inactive=!available(s,target)?'Deze parameter is in de huidige modus niet actief.':
+   target.startsWith('desk')&&(!s.desk.on||s.desk.strips[t.lane].bypass)?'Zet de bypass van de mixer en het kanaal uit.':
+   /^desk\d+_(verb|delay)$/.test(target)&&!s.fxOn?'Zet Master FX aan voor de sends.':
    target.startsWith('comp')&&!s.comp.on?'Schakel de 3630 in om dit te horen.':
    /^(fx_|comp)/.test(target)&&!s.fxOn?'Zet Master FX aan.':
    target.startsWith('comp')&&s.comp.channels[+target[4]]?.rms&&/_(attack|release)$/.test(target)?'Kies Peak voor handmatige attack en release.':

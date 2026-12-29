@@ -1,3 +1,4 @@
+import {knobs,fmt} from './1604/console.js'
 import {controls,asPercent,asValue,valueText} from './3630/compressor.js'
 import {patch as polePatch,bipolar} from './4pole/programs.js'
 import {patch as harmony} from './vocalist/programs.js'
@@ -6,7 +7,7 @@ import {patch as harmony} from './vocalist/programs.js'
 // so log pots, bipolar pots and faders can share the same pencil and clipboard.
 export const resolution=64
 export const targets=Object.create(null)
-export const groups={fx:1,mixer:2,juno:4,acid:8,tr:16,sp:32,vocal:64,pole:128,comp:256}
+export const groups={fx:1,mixer:2,juno:4,acid:8,tr:16,sp:32,vocal:64,pole:128,comp:256,desk:512}
 const identity=x=>x
 function add(id,group,label,lane,mask,object,key,full=100,offset=0,fallback=0){
  const t=targets[id]={id,group,label,lane,mask,object,key,fallback,
@@ -27,6 +28,10 @@ for(const [i,letter] of ['A','B'].entries())for(const [k,spec] of Object.entries
 }
 add('master','Mixer','Master',-1,mixer,s=>s,'master')
 const names=['Disco Sample','TR-909','Juno-106','TB-303','Vocal']
+names.forEach((name,i)=>{
+ for(const [key,label] of Object.entries(knobs))
+  add('desk'+i+'_'+key,'Mixer · '+name,label,i,groups.desk,s=>s.desk?.strips[i],key).format=v=>fmt(key,v)
+})
 names.forEach((name,i)=>add('level'+i,'Mixer',name,i,mixer,s=>s.level,i))
 add('sp_drive','SP-1200','Drive',0,sp,s=>s.sample.sp,'drive',100,0,21)
 block('tr','TR-909',1,tr,s=>s.tr,{punch:'Kick punch',accent:'Accent',attack:'Kick attack',tone:'Snare tone',snappy:'Snappy',shuffle:'Shuffle',flam:'Flam'})
@@ -115,6 +120,7 @@ export function automationState(s){
  const state={...s,level:s.level.slice(),fx:{...s.fx},acid:{...s.acid},juno:{...s.juno},tr:{...s.tr},
   vocal:{...s.vocal},sample:{...s.sample},filterFX:{...s.filterFX}}
  for(const k of ['volume','tune','decay'])state.tr[k]=s.tr[k].slice()
+ if(s.desk)state.desk={...s.desk,strips:s.desk.strips.map(p=>({...p}))}
  if(s.comp)state.comp={...s.comp,channels:s.comp.channels.map(p=>({...p}))}
  if(s.sample.sp)state.sample.sp={...s.sample.sp}
  const f=s.filterFX.four

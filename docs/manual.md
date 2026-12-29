@@ -6,6 +6,7 @@ The studio controls are in Dutch. This guide uses the labels you see on screen. 
 
 | I want to… | Go to |
 | --- | --- |
+| Clear space for bass, pan tracks or set effect sends | [1604-VLZ mixer](#mackie-1604-vlz) |
 | Hear one part or loop a section | [Timeline and mixer](#timeline-and-mixer) |
 | Repeat a pattern or a complete passage | [Copying bars](#copying-bars) |
 | Check what changes for a bar or the whole track | [Instrument overview](#instrument-overview) |
@@ -55,6 +56,30 @@ The first five rows produce sound. The sixth, **Filter FX**, processes the sound
 Set the tempo between 75 and 165 BPM. Available lengths are 16, 32, 64, 96, 106 and 112 bars. Shortening a track hides the later bars. Increase the length to restore them.
 
 **Geavanceerd** opens the corresponding hardware panel at the same bar. Use **Solo maat** to hear a pattern or **Speel mix** to play the arrangement from that bar. Choose **Studio** to return. Your edits carry over.
+
+### Mackie 1604-VLZ
+
+Click **Mixer** at the top to mix your own track. The [Pronto, Amore mixer demo](https://timgeyssens.github.io/Touch-/#mixer) opens a separate copy at bar 17. Click **Afspelen** and compare with **Bypass**. The demo rolls off the sample bass, adds drive to the drums and places the Juno a little to the left.
+
+**Make room for the kick and the TB-303**
+
+1. Click **S** on **Disco Sample**, **TR-909** and **TB-303** together.
+2. Engage **Low Cut** on the sample. Lower **Lo** to about −6 dB if the original bass still gets in the way. Compare with **Byp** on the first strip.
+3. Add a little **Drive** to the TR-909. Match the volume with the fader, then click **Solo uit** to check the whole track.
+
+| Control | What it does |
+| --- | --- |
+| **Gain** and **Drive** | Gain adjusts the input from −20 to +20 dB. Pushing the preamp rounds off loud peaks. The red lamp warns of high input levels. Drive adds extra saturation. |
+| **Low Cut**, **Lo** and **Hi** | Low Cut rolls off frequencies below 75 Hz at 18 dB per octave. Lo and Hi adjust the shelves at 80 Hz and 12 kHz by up to 15 dB in either direction. |
+| **Mid** and **Freq** | Set Mid to +6 dB and sweep Freq from 100 Hz to 8 kHz to locate a troublesome sound. Then turn Mid below 0 dB. Freq has no audible effect with Mid at 0 dB. |
+| **Delay** and **Reverb** | The gold knobs send part of the channel signal after the fader to each effect. **FX Returns** on the right adjusts the total effect levels and follows **Master FX**. If the effect is silent, check the send, return and Master FX power. |
+| **Pan**, **M**, **S** and fader | Balance the stereo signal, mute, solo or adjust the volume. Mute, solo and faders follow the same controls in the arrangement. **Solo uit** clears all solos. |
+| **Byp** and **Bypass** | Compare one strip or all five with the neutral settings. Faders, mute, solo and Master FX remain active. By default the drums send nothing and the other four channels send their full signal to both effects. |
+| **Main mix** and meters | Main mix controls the master volume. The LED meters follow the signal after the faders. The needles show the stereo output with 0 VU at −9 dBFS RMS. |
+
+Drag vertically, hold **Shift** for fine adjustment or double-click a knob to reset it. Use **Opnemen** during playback and **Curve bewerken** to edit the last movement. Switches keep a fixed setting. Click **Studio** to return to the arrangement.
+
+Touché adapts the 1604-VLZ to the five existing stereo tracks. Filter FX remains an effects lane. Projects store mixer settings and curves. **Export WAV** applies them to the render.
 
 ## Copying bars
 
@@ -435,7 +460,7 @@ Open [the build from bars 49 to 56](https://timgeyssens.github.io/Touch-/#automa
 
 Click **Opnemen**, start the mix or **Luister lus** and move a knob or fader. You can also start recording during playback. Touché writes from the first movement and holds the last value to the end of the edited bar. Move another control to write a second curve. **Stop opname** leaves the music running.
 
-The advanced panels also have an **Opnemen** button. On the 3630, **Curve bewerken** opens the last control you touched. Use **Ctrl/⌘ + Z** to undo a movement. Turn **Lezen** off to bypass all curves temporarily. **Auto FX** and **Filter FX** retain their own switches. Enable the corresponding device to hear its automation.
+The advanced panels also have an **Opnemen** button. On the mixer and the 3630, **Curve bewerken** opens the last control you touched. Use **Ctrl/⌘ + Z** to undo a movement. Turn **Lezen** off to bypass all curves temporarily. **Auto FX** and **Filter FX** retain their own switches. Enable the corresponding device to hear its automation.
 
 Copying a single track includes its curves and volume. **Alle sporen** also includes the master fader, Master FX and 3630. Local saves and **.touche** files preserve the curves. **Export WAV** renders the active automation when Lezen is on.
 
