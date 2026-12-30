@@ -117,6 +117,19 @@ Kies een maat en klik op **Geavanceerd**. De editor en het apparaat bewerken het
 
 ## Disco Sampler en SP-1200
 
+### Italo disco in de Platenbak
+
+Open [de Platenbak met zes Italo-discosamples](https://timgeyssens.github.io/Touch-/#italo-disco) om te beginnen met een leeg arrangement van 16 maten en de basbreak op het samplespoor. Werk je al aan een track, kies dan **Platenbak** bij de plaatnaam in de Disco Sampler of de SP-1200.
+
+Klik op een fragment om het in een lus op je projecttempo te horen. Klik opnieuw om te stoppen. De BPM naast elk fragment is het tempo van de bewerkte loop. Met **Laad sample** vervang je de sample in je project. Sluit de Platenbak zonder te laden om je huidige sample te behouden. Onder **Basisloops** vind je de vijf bestaande loops terug.
+
+| Opname | Fragmenten | Hoes |
+| --- | --- | --- |
+| Gianni Riso · Disco Shy | Basbreak (2 maten), Blazers (4), Strijkers (1), Koor (1) | Single *Disco Shy* |
+| Pino D’Angiò · Perdoni tenente | Slaggitaar (4 maten, gitaar op de voorgrond), Wah-bas (1) | Album *…Balla!* |
+
+Probeer **Blazers** met **Met beat**. Verplaats daarna de eerste twee fragmenten naar het einde van de loop en vergelijk met het origineel via **A/B**.
+
 ### Van opname naar loop
 
 Klik op de plaatnaam om een ingebouwde sample te kiezen. De hoes opent een grotere afbeelding. Voor een eigen bron kies je **Import**. Een WAV-, MP3- of M4A-bestand van minder dan 150 MB is een goed vertrekpunt. Welke formaten werken hangt af van je browser.

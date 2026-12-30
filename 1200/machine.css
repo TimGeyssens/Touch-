@@ -39,7 +39,8 @@ section{min-width:0}
  background:linear-gradient(110deg,#3b454d,#58616a 47%,#39434d);color:#fff;
  box-shadow:inset 0 2px 4px #0006,0 1px 1px #fff9;padding-block:15px 19px}
 .upper h2{color:#f2f4f4}
-.recordPicker{display:grid;grid-template-columns:28px minmax(0,1fr);gap:7px}
+.recordPicker{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:6px}
+.recordPicker #crate{padding:0 7px;font-size:11px;height:28px}
 .recordPicker .sleeve{width:28px;height:28px}
 .picker{display:flex;position:relative}
 .picker:after{content:'';position:absolute;right:10px;top:9px;width:6px;height:6px;border:solid #d2e7ec;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}

@@ -1,3 +1,4 @@
+import {records,italo,releaseFor} from './records.js'
 import {active as spActive,position as spPosition} from './1200/voice.js'
 import {drumHit,notesAt,sliceAt,library} from './music.js'
 export const $=(q,root=document)=>root.querySelector(q),all=(q,root=document)=>Array.from(root.querySelectorAll(q))
@@ -54,19 +55,11 @@ export function icon(name){
  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(d.startsWith('<')?d:'<path d="'+d+'"/>')+'</svg>'
 }
 export function fillIcons(){all('i[data-i]').forEach(i=>i.innerHTML=icon(i.dataset.i))}
-// Art follows the recording rather than the project using it. See covers.md.
-const releases=new Map([
- ['tenente','Album · …Balla!'],
- ['chic','Soundtrack · Soup for One'],
- ['discoshy','Single · Disco Shy'],
- ['elysees','Single · I Feel For You'],
- ['getitright','Album · Get It Right']
-])
 export function sleeveFor(sample){
- const id=sample.id==='custom'?sample.sourceId:sample.id
- const record=library.find(item=>item.id===id)
- if(!record||!releases.has(id))return null
- return {id,name:record.name,release:releases.get(id),src:'./covers/'+id+'.webp'}
+ const record=releaseFor(sample.id==='custom'?sample.sourceId:sample.id)
+ if(!record)return null
+ const {id,artist,title,release}=record
+ return {id,name:artist+' · '+title,release,src:'./covers/'+id+'.webp'}
 }
 function fillSleeve(slot,sample,open){
  const art=sleeveFor(sample)
@@ -95,7 +88,13 @@ export function fillSamples(select,m,sleeve,open){
  const {id,name}=m
  if(select.dataset.source===id&&select.value===id&&
    (id!=='custom'||select.selectedOptions[0]?.textContent===name))return
- const options=library.map(item=>new Option(item.name,item.id))
+ function group(title,items){
+  const g=select.ownerDocument.createElement('optgroup')
+  g.label=title
+  for(const item of items)g.append(new Option(library.find(t=>t.id===item.id).name,item.id))
+  return g
+ }
+ const options=[group('Basisloops',records),group('Italo disco',italo)]
  if(id==='custom')options.unshift(new Option(name,id))
  else if(!library.some(item=>item.id===id)){
   const current=new Option('Projectsample',id)

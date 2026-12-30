@@ -117,6 +117,19 @@ Select a bar and click **Geavanceerd**. The editor and the panel work on the sam
 
 ## Disco Sampler and SP-1200
 
+### Italo disco in the record crate
+
+Open the [six Italo disco samples](https://timgeyssens.github.io/Touch-/#italo-disco) to start with a 16-bar arrangement containing only the bass break. In an existing project, click **Platenbak** by the record name in the Disco Sampler or SP-1200.
+
+Click a cut to hear it loop at your project tempo. Click again to stop. The BPM beside each cut is the tempo of the edited file. **Laad sample** replaces the sample in your project. Close the crate without loading to keep your current sample. **Basisloops** lists the five existing loops.
+
+| Recording | Cuts | Sleeve |
+| --- | --- | --- |
+| Gianni Riso · Disco Shy | Basbreak (2 bars), Blazers (4), Strijkers (1), Koor (1) | *Disco Shy* single |
+| Pino D’Angiò · Perdoni tenente | Slaggitaar (4 bars with the guitar brought forward), Wah-bas (1) | *…Balla!* album |
+
+Try **Blazers** with **Met beat**. Move the first two slices to the end of the loop and use **A/B** to compare with the original.
+
 ### Cut a loop
 
 Click the record name to choose a built-in sample or the sleeve to enlarge its artwork. For your own audio, click **Import**. Try a WAV, MP3 or M4A under 150 MB. Supported formats depend on your browser.

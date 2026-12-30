@@ -1,3 +1,5 @@
+import {library} from './records.js'
+export {library}
 import {Console1604} from './1604/console.js'
 import {Compressor3630} from './3630/compressor.js'
 import {Playback,groups} from './automation.js'
@@ -15,14 +17,6 @@ export const chords={'B♭m7':[53,56,61,65],'B♭m9':[56,60,61,65],'G♭maj7':[5
 export const notesAt=(j,k)=>j.notes?.[k]||chords[j.chord]
 export const tones=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B']
 export const note=m=>tones[(m+120)%12]+(Math.floor(m/12)-1)
-// Only records with a source recording belong in the sampler menus.
-export const library=[
- {id:'tenente',name:'Pino D’Angiò · Perdoni tenente',bars:4},
- {id:'chic',name:'Chic · Soup for One',bars:8},
- {id:'discoshy',name:'Gianni Riso · Disco Shy',bars:8},
- {id:'elysees',name:'Bob Sinclar · I Feel For You (edit)',bars:8},
- {id:'getitright',name:'Aretha Franklin · Get It Right',bars:8}
-]
 // Older browser saves reference these WAVs by ID, without embedded audio.
 const archived=new Set(['riviera','belleville','brass','lune','mirage','satellite','soleil'])
 export const canLoadSample=id=>library.some(x=>x.id===id)||archived.has(id)

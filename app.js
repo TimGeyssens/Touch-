@@ -1,3 +1,5 @@
+import {sampleMeta,italo,releaseFor} from './records.js'
+import {openCrate} from './crate.js'
 import {automationUI} from './automation-ui.js'
 import {copyCurves,pasteCurves,targets,drawLine,resolution} from './automation.js'
 import {mixerUI} from './1604/panel.js'
@@ -45,7 +47,15 @@ function mixerDemo(){
  Object.assign(vocal,{lowCut:true,mid:56,freq:71,delay:90,verb:85})
  return p
 }
+function italoSession(){
+ const p=initial(true),id=italo[0].id
+ p.name='Italo disco';p.span=1;p.bpm=releaseFor(id).bpm
+ p.sample={...initSample(),...library.find(x=>x.id===id)}
+ p.clips[0].fill(1,0,16)
+ return p
+}
 const projectLinks=new Map([
+ ['#italo-disco',italoSession],
  ['#mixer',mixerDemo],
  ['#3630',()=>rackDemo()],['#automatisering',()=>rackDemo(true)],
  ['#hot-for-you',hotForYou],['#hot-for-you-build',hotForYou],['#hot-for-you-drop',hotForYou],
@@ -613,6 +623,14 @@ function sampleReady(m,a,keepPattern=false){
  post({audio:a});if(!hw.open||selected===0)select(0);timeline()
  if(hw.open){hardwareStatus();panel?.sync()}
 }
+function browseRecords(){
+ if(run||cue)stop(false)
+ ++loadTag
+ openCrate(s.bpm,s.sample.id,(record,audio)=>{
+  sampleReady({...initSample(),...record},audio)
+  if(!hw.open)$('#soloLoop')?.focus({preventScroll:true})
+ })
+}
 async function loadFactory(id){
  const tag=++loadTag
  try{
@@ -680,7 +698,7 @@ function showSample(){
  <div class="sampler">
   <div class="sampleTop">
    <div class="sampleInfo"><span class="sleeve"></span><div class="sampleText">${picker('sound',[],m.id,'Kies sample')}
-    <div class="meta">${m.id==='custom'?'Eigen audio':['soleil','chic'].includes(m.id)?'126 BPM <b>·</b> B♭ min':m.id==='elysees'?'130 BPM <b>·</b> E♭ min':m.id==='tenente'?'124 BPM <b>·</b> A9':m.id==='getitright'?'126 BPM':m.id==='discoshy'?'120 BPM':'124 BPM'} <b>·</b> ${m.bars} ${m.bars===1?'bar':'bars'}</div></div>
+    <div class="meta"><span>${textSafe(sampleMeta(m))}</span><button id="openCrate" aria-haspopup="dialog" title="Samples voorbeluisteren">${icon('disc')} Platenbak</button></div></div>
    </div>
    <div class="line sampleTools">
     ${picker('pitch',pitch,m.pitch,'Pitch in halve tonen')}
@@ -723,6 +741,7 @@ function showSample(){
  $('#upload').onclick=upload
  $('#youtube').onclick=()=>{stop(false);youtube({importData,upload})}
  $('#sound').onchange=e=>loadFactory(e.target.value)
+ $('#openCrate').onclick=browseRecords
  $('#pitch').onchange=e=>{edit(()=>s.sample.pitch=+e.target.value);drawClips(s,source)}
  $('#reverse').onclick=e=>{edit(()=>s.sample.reverse=!s.sample.reverse);toggle(e.currentTarget,s.sample.reverse);drawClips(s,source)}
  $('#trim').onclick=()=>{if(source){stop(false);trim(source,m.name,s.bpm,(newSample,a)=>sampleReady(newSample,a,true),m)}}
@@ -1198,6 +1217,7 @@ async function openProjectLink(event){
   const next=projectLinks.get(hash)()
   if(!await openProject({state:next})||hash!==location.hash)return
  }
+ if(hash==='#italo-disco'){jump(0,0);browseRecords();return}
  if(hash==='#mixer'){jump(16,0);mixerPanel.open();return}
  if(hash==='#3630'){jump(16,0);compressorPanel.open();return}
  if(hash==='#automatisering'){jump(48,5);motion.open(true,'fx_verb',8);return}
@@ -1292,7 +1312,7 @@ function openHardware(){
    hardwareStatus();$('#bpm').value=s.bpm
   },
   solo(){if(cue)endCue();else return launch(true)},playing:()=>!!cue,run:()=>run,
-  source:()=>source,tempo,save:saveAs,upload:()=>upload(false),load:loadFactory,openSleeve,
+  source:()=>source,tempo,save:saveAs,upload:()=>upload(false),load:loadFactory,openSleeve,browseRecords,
   trim(){if(source){stop(false);trim(source,s.sample.name,s.bpm,(m,a)=>sampleReady(m,a,true),s.sample)}},
   beat:()=>beat,guide(){beat=!beat;if(cue)post({preview:monitor()})},
   phase:()=>run?(pos+clamp(performance.now()-tLast,0,45)*s.bpm/15000)%16:0,

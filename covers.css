@@ -12,3 +12,94 @@
 .sleeve img,.recordView img{width:100%;height:100%;object-fit:cover;display:block}
 /* Keep the scanner margins on the Balla! sleeve outside the frame. */
 [data-record="tenente"] img{transform:scaleX(1.075)}
+
+/* The compact picker and the SP-1200 open the same record browser. */
+.sampleText .meta{display:flex;align-items:center;gap:4px 11px;flex-wrap:wrap}
+#openCrate{gap:4px;color:#ffb579;min-height:20px;font-size:13px;font-weight:600}
+#openCrate:hover{color:#ffd9ac;text-decoration:underline;text-underline-offset:3px}
+#openCrate svg{width:15px;height:15px}
+#dialog:has(.recordCrate){width:min(752px,96vw);background:#222221;border-radius:12px}
+#dialog:has(.recordCrate) .panelTitle{background:var(--metal);color:var(--ink);height:54px}
+#dialog:has(.recordCrate) h2{display:flex;align-items:center;gap:12px;font:700 22px Grotesk,Inter,sans-serif;letter-spacing:-.05em}
+#dialog:has(.recordCrate) h2:before{content:"";width:25px;height:19px;transform:skewX(-19deg);background:var(--stripes)}
+#dialog:has(.recordCrate) #close{color:inherit}
+#dialog:has(.recordCrate) #close:hover{background:#2725231a}
+.recordCrate{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.crateHead,.crateHead>div,.crateHead>span,.crateFoot{display:flex;align-items:center}
+.crateHead,.crateFoot{justify-content:space-between;gap:12px}
+.crateHead>div{gap:3px;padding:3px;background:#141413;border-radius:8px;box-shadow:0 1px #fff1}
+.crateHead button{padding:9px 13px;color:#c5c1b9;font-size:14px;font-weight:600;border-radius:6px;gap:9px}
+.crateHead button[aria-pressed=true]{background:#413d36;color:white;box-shadow:0 1px 3px #0005,inset 0 1px #fff2}
+.crateHead button:hover{color:white}
+.crateHead button[aria-pressed=true] small{color:#ffb575}
+.crateHead small,.crateHead>span{font:13px Mono,monospace}
+.crateHead>span{color:#dfdacf;gap:8px}
+.crateHead>span svg{width:17px}
+.crateGrid{display:grid;grid-template-columns:minmax(0,272px) minmax(0,1fr);gap:25px;align-items:start}
+.crateFront{min-width:0}
+.crateSleeve{position:relative;display:grid;align-items:center;isolation:isolate;padding:6px 15% 10px 0}
+.crateSleeve:before{
+ content:"";position:absolute;right:0;width:80%;aspect-ratio:1;border-radius:50%;z-index:-1;
+ background:radial-gradient(circle,#38251d 1%,#fea642 2% 25%,#101010 26% 32%,transparent 33% 94%,#070707 95%),
+  repeating-radial-gradient(circle,transparent 0 1px,#020203a1 1px 2px),
+  conic-gradient(from 25deg,#161514,#53514c 8%,#161515 15%,#080909 20%,#545451 32%,#0b0c0c 41%,#151414 65%,#343634 80%,#161514);
+ box-shadow:0 3px 9px #0009,inset 0 0 0 2px #0f0f0f,inset 0 0 0 3px #343434
+}
+.crateSleeve>div{aspect-ratio:1;border-radius:3px;box-shadow:0 4px 12px #0007;overflow:hidden}
+.crateSleeve img{display:block;width:100%;height:100%;object-fit:cover}
+.crateDetails{display:grid;gap:2px;line-height:1.25;margin-top:8px}
+.crateDetails strong{font:700 24px/1.1 Grotesk,Inter,sans-serif;letter-spacing:-.04em}
+.crateDetails span{font-size:16px;color:#ede9e0}
+.crateDetails small{font-size:12px;color:#b9b3aa;margin-top:4px}
+.crateRows{display:grid;gap:5px}
+.crateRow{
+ display:grid;grid-template-columns:31px minmax(0,1fr) 63px 51px;text-align:left;gap:10px;justify-content:stretch;align-items:center;min-height:52px;padding:6px 11px;
+ border:1px solid #40403e;background:linear-gradient(180deg,#30302f,#2b2b2b);border-radius:7px;box-shadow:0 1px 2px #0002
+}
+.crateRow:hover{background:#383836}
+.crateRow.picked{background:#412e23;border-color:#ce763f}
+.crateRow i{display:grid;place-items:center;width:30px;height:30px;background:#1a1a1a;border:1px solid #53524e;color:#e3dfd8;border-radius:50%}
+.crateRow.picked i{color:#201910;background:#ff985b;border-color:#ff985b}
+.crateRow svg{width:15px;height:15px}
+.crateRow span:first-of-type{display:grid;gap:3px}
+.crateRow strong{font-size:14px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis}
+.crateRow span small{font-size:12px;color:#c9c4bd}
+.crateRow>small,.crateRow>span:last-child{font:12px Mono,monospace;text-align:right}
+.crateRow>span:last-child{color:#e1dcd4}
+.crateRow.picked>span:last-child{color:#ffbf89}
+.crateFoot{padding-top:16px;border-top:1px solid #474541}
+#loadCut{height:39px}
+.cratePreview{flex:1;min-width:0;color:#d4d0c7;font-size:13px}
+.cratePreview>div{display:none}
+.cratePreview.listening>div{position:relative;display:block;height:35px;background:#171615;overflow:hidden;border-radius:4px}
+.cratePreview canvas{width:100%;height:100%;display:block}
+.cratePreview.listening>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cratePreview.listening i{position:absolute;top:0;bottom:0;background:#fff9dd;width:2px;animation:recordSeek var(--duration) linear infinite}
+@keyframes recordSeek{from{left:0}to{left:100%}}
+@media(prefers-reduced-motion:reduce){.cratePreview.listening i{display:none}}
+@media(max-width:740px){
+ .crateGrid{grid-template-columns:minmax(0,1fr) minmax(0,1.58fr);gap:16px}
+ .crateRow{gap:7px;grid-template-columns:30px minmax(0,1fr) 54px 43px;padding-inline:7px}
+ .crateRow>small,.crateRow>span:last-child{font-size:11px}
+ .crateDetails strong{font-size:20px}
+}
+@media(max-width:610px){
+ #dialog:has(.recordCrate) .modalBody{padding:13px}
+ .recordCrate{gap:12px}
+ .crateGrid{grid-template-columns:1fr;gap:10px}
+ .crateFront{display:grid;grid-template-columns:95px minmax(0,1fr);gap:12px;align-items:center}
+ .crateSleeve{padding-block:0}
+ .crateDetails{margin:0}
+ .crateDetails small{margin-top:0}
+ .crateHead button{padding:9px 8px;gap:6px;font-size:13px}
+ .crateHead,.crateFoot{gap:8px}
+ .crateRow{min-height:45px;padding-block:5px}
+ .crateHead>span{font-size:11px;gap:5px}
+ .cratePreview{font-size:12px}
+ .crateFoot{padding-top:10px}
+}
+@media(max-width:410px){
+ .crateHead>span svg,.crateHead small{display:none}
+ .crateRow{grid-template-columns:30px minmax(0,1fr) 60px 42px}
+ .crateHead button{padding-inline:7px}
+}

@@ -14,6 +14,8 @@ Open [Touché](https://timgeyssens.github.io/Touch-/) in a desktop browser and p
 - Build a 16-bar track with the walkthrough in [Dutch](docs/handleiding.md#je-eerste-16-maten) or [English](docs/manual.md#your-first-16-bars).
 - Save an editable **`.touche`** project from the title menu. Choose **Export WAV** to share the audio.
 
+Audition six [Italo disco loops](https://timgeyssens.github.io/Touch-/#italo-disco) in **Platenbak**. Click **Laad sample** to use a loop in your project.
+
 Open the [1604-VLZ mixer](https://timgeyssens.github.io/Touch-/#mixer) to cut bass from the disco loop, drive the drums and place each track in stereo.
 
 **Geavanceerd** opens the SP-1200, TR-909, Juno-106, TB-303, Vocalist VHM5, MiniWorks 4-Pole or [Alesis 3630 compressor](https://timgeyssens.github.io/Touch-/#3630). Use [Automatisering](https://timgeyssens.github.io/Touch-/#automatisering) to draw curves or record knob movements while the mix plays.

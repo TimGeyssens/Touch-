@@ -1,6 +1,8 @@
 # Disco Sampler sleeve credits
 
-The Disco Sampler and SP-1200 use the same [record list](../view.js) and [local WebP images](../covers/). Select a record and click its sleeve to see the artwork at a larger size.
+The Disco Sampler and SP-1200 use the same [record list](../records.js) and [local WebP images](../covers/). Select a record and click its sleeve to see the artwork at a larger size.
+
+The Italo disco bank groups six edits by source recording. Basbreak, Blazers, Strijkers and Koor come from the supplied 7″ recording of *Disco Shy*. Slaggitaar and Wah-bas use the existing *Perdoni tenente* loop. All cuts use their parent release’s sleeve, including after trimming.
 
 | Sample | Release and image source |
 | --- | --- |

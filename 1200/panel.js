@@ -22,7 +22,7 @@ const frame=`<link rel="stylesheet" href="./1200/machine.css">
   <div class="makers"><b>E-mu</b> <span>Systems</span></div>
  </header>
  <div class="upper">
-  ${panel('Sample',`<div class="recordPicker"><span class="sleeve"></span><label class="picker"><select aria-label="Kies sample" id="sample"></select></label></div>
+  ${panel('Sample',`<div class="recordPicker"><span class="sleeve"></span><label class="picker"><select aria-label="Kies sample" id="sample"></select></label><button class="key" id="crate" aria-haspopup="dialog" title="Samples voorbeluisteren">Platenbak</button></div>
    <div id="sourceWave"><canvas></canvas><i class="sliceZone"></i><i class="needle" hidden></i>${eight.map(i=>`<button aria-label="Bronfragment ${i+1}" title="Wijs fragment ${i+1} toe aan deze pad">${i+1}</button>`).join('')}</div>
    <div class="actions">${button('load','Import','Importeer een audiobestand')+button('trim','Trim','Knip de volledige bronloop')+button('save','Save','Sla het hele project op')}</div>`,'source')}
   ${panel('Master control',`<div class="control">
@@ -207,6 +207,7 @@ export function mount1200(root,api){
  $('#guide').onclick=()=>{api.guide();sync()}
  $('#load').onclick=api.upload
  $('#save').onclick=api.save
+ $('#crate').onclick=api.browseRecords
  $('#trim').onclick=api.trim
  $('#sample').onchange=async e=>{await api.load(e.target.value);sync()}
  $('#tempo').onchange=e=>{api.tempo(+e.target.value);sync()}
